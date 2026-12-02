@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watchEffect, onUnmounted } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   ShieldAlert,
@@ -22,41 +22,6 @@ const displayedCategories = computed(() => {
     return FAQ_CATEGORIES
   }
   return FAQ_CATEGORIES.filter((category) => category.id === selectedCategoryId.value)
-})
-
-// 動態注入 FAQPage Schema.org 結構化資料，支援語系切換動態更新
-watchEffect(() => {
-  if (typeof document === 'undefined') return
-  const existingScript = document.head.querySelector('#faq-schema-jsonld')
-  if (existingScript) existingScript.remove()
-
-  const isEn = locale.value === 'en'
-  const allFaqs = getAllFaqs()
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: allFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: isEn && faq.questionEn ? faq.questionEn : faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: (isEn && faq.paragraphsEn?.length ? faq.paragraphsEn : faq.paragraphs).join(' '),
-      },
-    })),
-  }
-
-  const script = document.createElement('script')
-  script.id = 'faq-schema-jsonld'
-  script.type = 'application/ld+json'
-  // 安全轉義：將 < 替換為 \u003c，杜絕腳本提前閉合破口（使用 replaceAll 避免 SFC parser 誤判標籤）
-  script.text = JSON.stringify(schemaData).replaceAll('<', '\\u003c')
-  document.head.appendChild(script)
-})
-
-// 元件卸載時主動清理動態注入的 Schema 標籤，杜絕全域 Head 污染
-onUnmounted(() => {
-  if (typeof document === 'undefined') return
-  document.head.querySelector('#faq-schema-jsonld')?.remove()
 })
 </script>
 
