@@ -17,6 +17,8 @@ export default {
     guidesLong: "Camino Prep Guides",
     weather: "Past Weather",
     weatherLong: "Historical Weather",
+    calendar: "Calendar",
+    calendarLong: "Camino Calendar & Holidays",
     history: "History",
     historyLong: "History & Heritage",
     routes: "Routes",
@@ -1103,5 +1105,37 @@ export default {
         { to: "/guides/pyrenees-crossing", label: "Read: Crossing the Pyrenees Safety Guide" },
       ],
     },
+    calendarGuide: {
+      title: "Spanish & Portuguese Holidays, Xacobeo 2027 & Practical Notes",
+      subtitle: "",
+      blocks: [
+        {
+          heading: "1. Why Pay Attention to Spanish & Portuguese Holidays?",
+          paragraphs: [
+            "In major cities (such as Pamplona, Burgos, León, or Porto), some restaurants, supermarkets, and tourist shops remain open on public holidays. In small rural villages across Spain and Portugal, however, national, regional, or municipal holidays often mean reduced hours or closures for the local grocery store, pharmacy, and Correos post office—directly affecting resupply and luggage transfer.",
+            "Watch out for Spanish 'Puente' bridge weekends: when a holiday falls on Tuesday or Thursday, many locals take Monday or Friday off to form a 4-day weekend (or 3 days when a holiday lands on Monday or Friday). Domestic travel and short-distance pilgrims surge during these windows, especially along the final 100 km from Sarria to Santiago.",
+          ],
+        },
+        {
+          heading: "2. What Makes the 2027 Holy Year (Año Santo Jacobeo) Special?",
+          paragraphs: [
+            "Whenever July 25 (Feast of St. James) falls on a Sunday, the year becomes a Holy Year (Año Santo Jacobeo / Xacobeo). The previous Holy Year was 2021 (extended through 2022 due to COVID-19), making 2027 the next regular cycle.",
+            "The Holy Door (Puerta Santa) at Santiago Cathedral opens at 11:30 AM on December 31, 2026. Key periods to plan ahead in 2027 include Holy Week (March 21–28), the days around July 25, and the July–August summer peak—book early in popular towns such as Sarria, Portomarín, Palas de Rei, Arzúa, and Santiago.",
+          ],
+        },
+        {
+          heading: "3. Route Differences: Francés, Portugués, and del Norte",
+          paragraphs: [
+            "Camino Portugués: The first half from Porto follows Portugal's national calendar (such as April 25 Freedom Day and June 10 Portugal Day) plus Porto's municipal São João festival on June 24 before crossing the Minho River into Galicia, Spain.",
+            "Camino Francés: Passing through Navarra, Pamplona's San Fermín festival (July 6–14, 2027) drives sharp price increases and lodging shortages; book well ahead or adjust stages to sleep outside Pamplona. Camino del Norte crosses País Vasco, Cantabria, Asturias, and Galicia, each with distinct regional and municipal holidays worth checking for your specific arrival towns.",
+          ],
+        },
+      ],
+      links: [
+        { to: "/weather", label: "Historical Weather & Rainfall Tool" },
+        { to: "/guides/best-seasons", label: "Best Months & Crowd Analysis" },
+      ],
+    },
+    relatedGuides: "Related Guides",
   },
 };

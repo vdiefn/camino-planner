@@ -8,10 +8,12 @@ import {
   Coffee,
   TrendingUp,
   TrendingDown,
-  AlertTriangle
+  AlertTriangle,
+  Calendar
 } from 'lucide-vue-next'
 import type { UserStage, Waypoint } from '@/types/camino'
 import { useScheduleStore } from '@/stores/schedule'
+import { getEventsForStage } from '@/utils/calendarHelper'
 
 const props = defineProps<{
   stage: UserStage
@@ -36,6 +38,15 @@ const startWaypoint = computed<Waypoint | undefined>(() => {
 
 const endWaypoint = computed<Waypoint | undefined>(() => {
   return scheduleStore.getWaypoint(props.stage.endWaypointId)
+})
+
+// 當日與抵達航點所對應的朝聖日曆假日／節慶提醒
+const stageCalendarEvents = computed(() => {
+  return getEventsForStage(
+    scheduleStore.currentRouteId,
+    props.stage.date,
+    props.stage.endWaypointId
+  )
 })
 
 // 日期格式化 (MM/DD 星期幾)
@@ -189,6 +200,45 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
         <span>{{ $t('schedule.facilities.noAlbergueAlert') }}</span>
       </div>
 
+      <!-- 朝聖日曆假日／節慶警示橫條 -->
+      <div
+        v-for="ev in stageCalendarEvents"
+        :key="ev.id"
+        class="mt-2.5 p-2.5 rounded-xl border text-xs sm:text-sm flex items-start justify-between gap-2 font-normal"
+        :class="
+          ev.severity === 'critical'
+            ? 'bg-rose-50 border-rose-200 text-rose-900'
+            : ev.severity === 'warning'
+              ? 'bg-amber-50 border-amber-200 text-amber-900'
+              : 'bg-sky-50 border-sky-200 text-sky-900'
+        "
+      >
+        <div class="flex items-start gap-2 min-w-0">
+          <Calendar class="w-4 h-4 shrink-0 mt-0.5" />
+          <div class="min-w-0">
+            <div class="font-semibold">
+              {{ isEnglish ? ev.titleEn : ev.title }}
+            </div>
+            <div class="text-xs opacity-90 mt-0.5">
+              {{ isEnglish ? ev.pilgrimTipEn : ev.pilgrimTip }}
+            </div>
+          </div>
+        </div>
+        <LocaleLink
+          :to="{
+            path: '/calendar',
+            query: {
+              route: scheduleStore.currentRouteId,
+              month: stage.date.slice(0, 7),
+              highlight: stage.date,
+            },
+          }"
+          class="text-xs font-semibold underline underline-offset-2 shrink-0 hover:opacity-80"
+        >
+          {{ isEnglish ? 'Calendar' : '日曆詳情' }}
+        </LocaleLink>
+      </div>
+
       <!-- 中段：機能標籤與操作按鈕 -->
       <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-4">
         <div class="flex items-center gap-2 flex-wrap text-xs sm:text-sm font-normal">
@@ -297,6 +347,20 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
                 >
                   {{ $t('schedule.badges.restDay') }}
                 </span>
+                <span
+                  v-if="stageCalendarEvents.length > 0"
+                  class="px-1.5 py-0.5 rounded text-xs font-medium inline-flex items-center gap-1"
+                  :class="
+                    stageCalendarEvents[0]?.severity === 'critical'
+                      ? 'bg-rose-100 text-rose-800'
+                      : stageCalendarEvents[0]?.severity === 'warning'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-sky-100 text-sky-800'
+                  "
+                >
+                  <Calendar class="w-3 h-3" />
+                  {{ isEnglish ? 'Holiday' : '節慶' }}
+                </span>
               </div>
 
               <!-- 右側：公里數與折疊箭頭 -->
@@ -339,6 +403,40 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
             >
               <AlertTriangle class="w-3.5 h-3.5 shrink-0 text-orange-600" />
               <span>{{ $t('schedule.facilities.noAlbergueAlert') }}</span>
+            </div>
+
+            <div
+              v-for="ev in stageCalendarEvents"
+              :key="`m-${ev.id}`"
+              class="p-2.5 rounded-lg border text-xs font-normal space-y-1"
+              :class="
+                ev.severity === 'critical'
+                  ? 'bg-rose-50 border-rose-200 text-rose-900'
+                  : ev.severity === 'warning'
+                    ? 'bg-amber-50 border-amber-200 text-amber-900'
+                    : 'bg-sky-50 border-sky-200 text-sky-900'
+              "
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold flex items-center gap-1">
+                  <Calendar class="w-3.5 h-3.5 shrink-0" />
+                  {{ isEnglish ? ev.titleEn : ev.title }}
+                </span>
+                <LocaleLink
+                  :to="{
+                    path: '/calendar',
+                    query: {
+                      route: scheduleStore.currentRouteId,
+                      month: stage.date.slice(0, 7),
+                      highlight: stage.date,
+                    },
+                  }"
+                  class="font-semibold underline underline-offset-2 shrink-0"
+                >
+                  {{ isEnglish ? 'Calendar' : '日曆' }}
+                </LocaleLink>
+              </div>
+              <p class="opacity-90">{{ isEnglish ? ev.pilgrimTipEn : ev.pilgrimTip }}</p>
             </div>
 
             <div class="flex items-center justify-between text-xs text-slate-700 pt-1 font-normal font-mono">
