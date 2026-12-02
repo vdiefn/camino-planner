@@ -168,6 +168,22 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
         'Camino de Santiago weather, Camino historical weather, Camino climate by month, Camino packing weather, AEMET IPMA Camino',
     },
   },
+  calendar: {
+    'zh-TW': {
+      title: '2026–2027 朝聖之路日曆：聖年・西班牙葡萄牙假日與休市預警 | Camino Plan',
+      description:
+        '依西班牙 BOE 與葡萄牙官方假日整理之朝聖之路節慶避坑日曆，涵蓋 2027 聖年、聖週、聖費爾明節與沿途小鎮超市 Correos 休市提醒，支援依路線篩選並直接帶入排程器。',
+      keywords:
+        '朝聖之路日曆, 2027聖年, 西班牙國定假日, 聖週朝聖, Pamplona奔牛節, Camino calendar, Xacobeo 2027, Spain holidays Camino',
+    },
+    en: {
+      title: '2026–2027 Camino Calendar: Holy Year, Holidays & Closures | Camino Plan',
+      description:
+        'Route-filtered Camino de Santiago calendar for Spain and Portugal: Xacobeo 2027 Holy Year dates, Semana Santa, San Fermín, and village shop / Correos closure alerts.',
+      keywords:
+        'Camino de Santiago calendar, Xacobeo 2027, Camino holidays, Semana Santa Camino, Spain Portugal public holidays',
+    },
+  },
   about: {
     'zh-TW': {
       title: '關於我們 | Camino Plan 朝聖之路規劃工具',
@@ -333,6 +349,11 @@ const router = createRouter({
           path: 'weather',
           name: 'weather',
           component: () => import('@/views/WeatherView.vue'),
+        },
+        {
+          path: 'calendar',
+          name: 'calendar',
+          component: () => import('@/views/CalendarView.vue'),
         },
         {
           path: 'about',

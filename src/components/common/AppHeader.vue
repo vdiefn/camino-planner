@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { Menu as HeadlessMenu, MenuButton, MenuItems, MenuItem } from '@headlessui/vue'
 import {
   MessageSquarePlus,
@@ -9,19 +10,22 @@ import {
   Sparkles,
   BookOpen,
   CloudSun,
+  CalendarDays,
   ChevronDown,
   Menu,
 } from 'lucide-vue-next'
 import { useFeedbackModal } from '@/composables/useFeedbackModal'
 import { useSyncBackup } from '@/composables/useSyncBackup'
 import { useScheduleStore } from '@/stores/schedule'
+import { extractLocaleFromPath, localizePath, stripLocalePrefix } from '@/utils/localeRoute'
 import MobileMenuDrawer from '@/components/common/MobileMenuDrawer.vue'
 import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 
 type TabType = 'schedule' | 'packing' | 'transport' | 'budget'
 
 interface Props {
-  currentTab: TabType
+  currentTab?: TabType
+  highlightGuide?: boolean
 }
 
 const props = defineProps<Props>()
@@ -29,11 +33,14 @@ const emit = defineEmits<{
   (e: 'update:currentTab', tab: TabType): void
 }>()
 
+const route = useRoute()
+const router = useRouter()
 const isMobileMenuOpen = ref(false)
 
 const { openFeedback } = useFeedbackModal()
 const { openSyncModal } = useSyncBackup()
 const scheduleStore = useScheduleStore()
+const currentLocale = computed(() => extractLocaleFromPath(route.path))
 const currentRouteSlug = computed(() => {
   const routeId = scheduleStore.currentRouteId || 'frances'
   const branchId = scheduleStore.currentDraft?.branchId
@@ -43,12 +50,25 @@ const currentRouteSlug = computed(() => {
   return routeId
 })
 
-// 點擊分頁：若已在該分頁則平滑回到頂端，反之切換分頁
+function getTabPath(tab: TabType): string {
+  if (tab === 'schedule') return `/schedule/${currentRouteSlug.value}`
+  if (tab === 'transport') return `/transport/${currentRouteSlug.value}`
+  return `/${tab}`
+}
+
+function isGuideActive(prefix: string): boolean {
+  const basePath = stripLocalePrefix(route.path)
+  return basePath === prefix || basePath.startsWith(`${prefix}/`)
+}
+
+// 點擊分頁：若在工作區則切換分頁或回頂端，若在其他頁面則直接導向該工具路由
 function handleTabClick(tab: TabType) {
   if (props.currentTab === tab) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  } else {
+  } else if (props.currentTab !== undefined) {
     emit('update:currentTab', tab)
+  } else {
+    router.push(localizePath(getTabPath(tab), currentLocale.value))
   }
 }
 </script>
@@ -80,7 +100,7 @@ function handleTabClick(tab: TabType) {
       <!-- 中間：桌面頂部 Tab 導覽列（>= 1024px 展開，居中對齊） -->
       <nav aria-label="主要功能導覽" class="hidden lg:flex items-center gap-0.5 lg:gap-1 rounded-xl bg-slate-100 p-0.5 lg:p-1 absolute left-1/2 -translate-x-1/2">
         <a
-          :href="`/schedule/${currentRouteSlug}`"
+          :href="localizePath(getTabPath('schedule'), currentLocale)"
           :class="[
             'rounded-lg px-2.5 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm font-normal transition-all cursor-pointer',
             currentTab === 'schedule'
@@ -93,7 +113,7 @@ function handleTabClick(tab: TabType) {
         </a>
 
         <a
-          href="/packing"
+          :href="localizePath(getTabPath('packing'), currentLocale)"
           :class="[
             'rounded-lg px-2.5 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm font-normal transition-all cursor-pointer',
             currentTab === 'packing'
@@ -106,7 +126,7 @@ function handleTabClick(tab: TabType) {
         </a>
 
         <a
-          :href="`/transport/${currentRouteSlug}`"
+          :href="localizePath(getTabPath('transport'), currentLocale)"
           :class="[
             'rounded-lg px-2.5 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm font-normal transition-all cursor-pointer',
             currentTab === 'transport'
@@ -119,7 +139,7 @@ function handleTabClick(tab: TabType) {
         </a>
 
         <a
-          href="/budget"
+          :href="localizePath(getTabPath('budget'), currentLocale)"
           :class="[
             'rounded-lg px-2.5 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm font-normal transition-all cursor-pointer',
             currentTab === 'budget'
@@ -137,7 +157,12 @@ function handleTabClick(tab: TabType) {
         <!-- 桌面與平板（>= 768px）：統一收合為「朝聖指南 ▾」下拉選單，避免與中央工具切換列重疊 -->
         <HeadlessMenu as="div" class="relative inline-block text-left">
           <MenuButton
-            class="text-xs text-slate-700 hover:text-amber-600 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            :class="[
+              'text-xs px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer',
+              highlightGuide
+                ? 'bg-white hover:bg-slate-50 text-amber-700 font-medium'
+                : 'text-slate-700 hover:text-amber-600 bg-white hover:bg-slate-50',
+            ]"
           >
             <BookOpen class="w-4 h-4 text-amber-500" />
             <span>{{ $t('nav.guide') }}</span>
@@ -158,8 +183,10 @@ function handleTabClick(tab: TabType) {
               <MenuItem v-slot="{ active }">
                 <LocaleLink
                   to="/history"
+                  :aria-current="isGuideActive('/history') ? 'page' : undefined"
                   :class="[
-                    active ? 'bg-amber-50 text-amber-700' : 'text-slate-700',
+                    active || isGuideActive('/history') ? 'bg-amber-50 text-amber-700' : 'text-slate-700',
+                    isGuideActive('/history') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >
@@ -170,8 +197,10 @@ function handleTabClick(tab: TabType) {
               <MenuItem v-slot="{ active }">
                 <LocaleLink
                   to="/routes"
+                  :aria-current="isGuideActive('/routes') ? 'page' : undefined"
                   :class="[
-                    active ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700',
+                    active || isGuideActive('/routes') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700',
+                    isGuideActive('/routes') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >
@@ -182,8 +211,10 @@ function handleTabClick(tab: TabType) {
               <MenuItem v-slot="{ active }">
                 <LocaleLink
                   to="/guides"
+                  :aria-current="isGuideActive('/guides') ? 'page' : undefined"
                   :class="[
-                    active ? 'bg-violet-50 text-violet-700' : 'text-slate-700',
+                    active || isGuideActive('/guides') ? 'bg-violet-50 text-violet-700' : 'text-slate-700',
+                    isGuideActive('/guides') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >
@@ -194,8 +225,10 @@ function handleTabClick(tab: TabType) {
               <MenuItem v-slot="{ active }">
                 <LocaleLink
                   to="/weather"
+                  :aria-current="isGuideActive('/weather') ? 'page' : undefined"
                   :class="[
-                    active ? 'bg-teal-50 text-teal-700' : 'text-slate-700',
+                    active || isGuideActive('/weather') ? 'bg-teal-50 text-teal-700' : 'text-slate-700',
+                    isGuideActive('/weather') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >
@@ -205,9 +238,25 @@ function handleTabClick(tab: TabType) {
               </MenuItem>
               <MenuItem v-slot="{ active }">
                 <LocaleLink
-                  to="/faq"
+                  to="/calendar"
+                  :aria-current="isGuideActive('/calendar') ? 'page' : undefined"
                   :class="[
-                    active ? 'bg-sky-50 text-sky-700' : 'text-slate-700',
+                    active || isGuideActive('/calendar') ? 'bg-amber-50 text-amber-800' : 'text-slate-700',
+                    isGuideActive('/calendar') ? 'font-semibold' : '',
+                    'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
+                  ]"
+                >
+                  <CalendarDays class="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>{{ $t('nav.calendarLong') }}</span>
+                </LocaleLink>
+              </MenuItem>
+              <MenuItem v-slot="{ active }">
+                <LocaleLink
+                  to="/faq"
+                  :aria-current="isGuideActive('/faq') ? 'page' : undefined"
+                  :class="[
+                    active || isGuideActive('/faq') ? 'bg-sky-50 text-sky-700' : 'text-slate-700',
+                    isGuideActive('/faq') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >

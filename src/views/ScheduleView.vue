@@ -14,9 +14,11 @@ import GoogleAd from "@/components/common/GoogleAd.vue";
 import type { UserStage } from "@/types/camino";
 import type { RouteId, FinisterreOption } from "@/types/route";
 import { calculateRouteDistance } from "@/utils/scheduleCalculator";
+import { summarizeItineraryEvents } from "@/utils/calendarHelper";
 import { finisterreOptionLabels } from "@/data/routes/finisterre";
 import {
   AlertTriangle,
+  Calendar,
   Plus,
   Minus,
   RotateCcw,
@@ -504,7 +506,39 @@ const updateSidebarLayout = () => {
   }
 };
 
+// 行程期間撞期的假日與宗教節慶彙整
+const itineraryCalendarMatches = computed(() =>
+  summarizeItineraryEvents(scheduleStore.currentRouteId, scheduleStore.stages),
+);
+
+const calendarLinkQuery = computed(() => {
+  const startMonth = (scheduleStore.config.startDate || "").slice(0, 7);
+  return {
+    route: scheduleStore.currentRouteId,
+    ...( /^\d{4}-\d{2}$/.test(startMonth) ? { month: startMonth } : {} ),
+  };
+});
+
+// 從朝聖日曆帶入 ?start=YYYY-MM-DD 時自動套用出發日
+const applyStartDateFromQuery = () => {
+  const rawStart = Array.isArray(route.query.start) ? route.query.start[0] : route.query.start;
+  if (typeof rawStart === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rawStart)) {
+    if (scheduleStore.config.startDate !== rawStart) {
+      scheduleStore.updateDraftConfig({ startDate: rawStart });
+    }
+    draftConfig.value.startDate = rawStart;
+  }
+};
+
+watch(
+  () => route.query.start,
+  () => {
+    applyStartDateFromQuery();
+  },
+);
+
 onMounted(() => {
+  applyStartDateFromQuery();
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
@@ -989,6 +1023,51 @@ onUnmounted(() => {
 
       <!-- 中欄：每日分段時間軸清單 (lg: 8 欄，全域原生平滑滾動) -->
       <div class="lg:col-span-8 space-y-3 sm:space-y-4">
+        <!-- 行程期間朝聖日曆撞期總覽橫條 -->
+        <div
+          class="rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm"
+          :class="
+            itineraryCalendarMatches.some((m) => m.event.severity === 'critical')
+              ? 'border-rose-200 bg-rose-50/70 text-rose-950'
+              : itineraryCalendarMatches.length > 0
+                ? 'border-amber-200 bg-amber-50/70 text-amber-950'
+                : 'border-slate-200 bg-white text-slate-700'
+          "
+        >
+          <div class="flex items-start sm:items-center gap-2">
+            <Calendar
+              class="w-4 h-4 shrink-0 mt-0.5 sm:mt-0"
+              :class="
+                itineraryCalendarMatches.some((m) => m.event.severity === 'critical')
+                  ? 'text-rose-600'
+                  : itineraryCalendarMatches.length > 0
+                    ? 'text-amber-600'
+                    : 'text-slate-500'
+              "
+            />
+            <span v-if="itineraryCalendarMatches.length > 0">
+              {{
+                isEnglish
+                  ? `${itineraryCalendarMatches.length} holiday / festival overlap(s) during your trip (first on Day ${itineraryCalendarMatches[0]?.dayIndex}: ${itineraryCalendarMatches[0]?.event.titleEn}).`
+                  : `行程期間共遇到 ${itineraryCalendarMatches.length} 項假日／節慶提醒（首筆於 Day ${itineraryCalendarMatches[0]?.dayIndex}：${itineraryCalendarMatches[0]?.event.title}）。`
+              }}
+            </span>
+            <span v-else>
+              {{
+                isEnglish
+                  ? 'No major Spanish/Portuguese holiday overlaps detected for this start date.'
+                  : '目前出發日期區間未撞到西班牙或葡萄牙重大國定假日與大型慶典。'
+              }}
+            </span>
+          </div>
+          <LocaleLink
+            :to="{ path: '/calendar', query: calendarLinkQuery }"
+            class="inline-flex items-center gap-1 font-semibold text-amber-800 hover:text-amber-950 whitespace-nowrap shrink-0 underline-offset-2 hover:underline"
+          >
+            <span>{{ isEnglish ? 'Open Camino Calendar' : '查看完整朝聖日曆' }}</span>
+          </LocaleLink>
+        </div>
+
         <!-- 每日分段卡片清單與那一天之精準提醒 -->
         <template
           v-for="(stage, index) in scheduleStore.stages"

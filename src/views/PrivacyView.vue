@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ShieldCheck, ArrowLeft, ExternalLink, MessageSquare } from 'lucide-vue-next'
+import { ShieldCheck, ExternalLink, MessageSquare } from 'lucide-vue-next'
 import { useFeedbackModal } from '@/composables/useFeedbackModal'
+import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
-import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 
 const { t } = useI18n()
 const { openFeedback } = useFeedbackModal()
@@ -11,41 +11,7 @@ const { openFeedback } = useFeedbackModal()
 
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-    <!-- 頂部獨立標準導覽列（對齊主站統一規格） -->
-    <header class="sticky top-0 z-40 h-14 sm:h-16 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div class="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-6">
-        <!-- 品牌標誌 -->
-        <LocaleLink
-          to="/"
-          class="flex items-center gap-2.5 sm:gap-3 shrink-0 hover:opacity-85 transition-opacity"
-        >
-          <img
-            src="/favicon.svg"
-            :alt="$t('app.logoAlt')"
-            width="36"
-            height="36"
-            class="h-8 w-8 sm:h-9 sm:w-9 shrink-0 drop-shadow-2xs"
-          />
-          <div>
-            <span class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900">
-              Camino Plan
-            </span>
-          </div>
-        </LocaleLink>
-
-        <!-- 右側控制組：語言切換 ＋ 返回規劃工具按鈕 -->
-        <div class="flex items-center gap-2">
-          <LanguageSwitcher />
-          <LocaleLink
-            to="/"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200/90 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors shadow-2xs"
-          >
-            <ArrowLeft class="w-4 h-4" />
-            <span>{{ t('privacy.backToPlanner') }}</span>
-          </LocaleLink>
-        </div>
-      </div>
-    </header>
+    <AppHeader />
 
     <!-- 隱私權政策主體內容 -->
     <main class="flex-1 py-8 sm:py-12 px-4 sm:px-6">

@@ -47,6 +47,7 @@ const PUBLIC_ROUTES = [
   { path: '/guides/pilgrim-menu-and-food', lastmod: '2026-11-25' },
   { path: '/guides/sim-card-and-navigation', lastmod: '2026-11-25' },
   { path: '/weather', lastmod: '2026-11-23' },
+  { path: '/calendar', lastmod: '2026-12-02' },
   // 關於、聯絡與隱私權
   { path: '/about', lastmod: '2026-11-23' },
   { path: '/contact', lastmod: '2026-11-23' },
