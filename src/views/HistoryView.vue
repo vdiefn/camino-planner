@@ -104,17 +104,28 @@ function updateArticleSchema() {
   const currentLocale = locale.value === 'en' ? 'en' : 'zh-TW'
   const historyUrl = `https://camino-plan.com${localizePath('/history', currentLocale)}`
   const homeUrl = `https://camino-plan.com${localizePath('/', currentLocale)}`
+  const ogImageUrl = `https://camino-plan.com/${currentLocale === 'en' ? 'og-cover-en.png' : 'og-cover.png'}`
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: t('history.pageTitle'),
     description: t('history.pageDescription'),
+    image: [ogImageUrl],
+    datePublished: '2026-11-23T00:00:00+08:00',
+    dateModified: '2026-11-23T00:00:00+08:00',
     inLanguage: currentLocale,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': historyUrl,
     },
+    author: [
+      {
+        '@type': 'Organization',
+        name: 'Camino Plan',
+        url: homeUrl,
+      },
+    ],
     publisher: {
       '@type': 'Organization',
       name: 'Camino Plan',

@@ -629,9 +629,17 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description)
   upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl)
 
-  // 同步更新全站 WebApplication JSON-LD 語系與內容
-  const appSchemaEl = document.head.querySelector<HTMLScriptElement>('#webapp-schema-jsonld')
-  if (appSchemaEl) {
+  // 同步更新全站 WebApplication JSON-LD 語系與內容（noindex 頁面則移除以保持語意純淨）
+  let appSchemaEl = document.head.querySelector<HTMLScriptElement>('#webapp-schema-jsonld')
+  if (activeRoute.meta?.robots) {
+    appSchemaEl?.remove()
+  } else {
+    if (!appSchemaEl) {
+      appSchemaEl = document.createElement('script')
+      appSchemaEl.id = 'webapp-schema-jsonld'
+      appSchemaEl.type = 'application/ld+json'
+      document.head.appendChild(appSchemaEl)
+    }
     appSchemaEl.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
