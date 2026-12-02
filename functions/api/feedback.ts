@@ -57,6 +57,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return jsonResponse({ success: false, error: '非法請求來源' }, 403)
     }
 
+    const contentType = request.headers.get('Content-Type') || ''
+    if (!contentType.includes('application/json')) {
+      return jsonResponse({ success: false, error: '不支援的媒體類型' }, 415)
+    }
+
     const contentLength = Number(request.headers.get('Content-Length') || 0)
     if (contentLength > MAX_BODY_CHARS) {
       return jsonResponse({ success: false, error: '回饋內容超過長度上限' }, 413)
@@ -69,7 +74,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     let body: FeedbackPayload
     try {
-      body = JSON.parse(rawText) as FeedbackPayload
+      const parsed: unknown = JSON.parse(rawText)
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return jsonResponse({ success: false, error: '無效的請求格式' }, 400)
+      }
+      body = parsed as FeedbackPayload
     } catch {
       return jsonResponse({ success: false, error: '無效的 JSON 格式' }, 400)
     }
