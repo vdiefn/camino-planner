@@ -270,6 +270,22 @@ function handleOpenFeedback() {
                     </div>
                   </button>
 
+                  <!-- 朝聖日曆 -->
+                  <button
+                    type="button"
+                    @click="navigateTo('/calendar')"
+                    class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-amber-50/70 text-slate-700 hover:text-amber-700 transition-colors text-left group cursor-pointer"
+                  >
+                    <div class="flex items-center gap-2.5">
+                      <div class="p-1.5 rounded-md text-amber-600 shrink-0">
+                        <CalendarDays class="w-4.5 h-4.5" />
+                      </div>
+                      <div class="text-sm text-slate-800 group-hover:text-amber-700">
+                        {{ $t('nav.calendarLong') }}
+                      </div>
+                    </div>
+                  </button>
+
                   <!-- 常見問題 -->
                   <button
                     type="button"

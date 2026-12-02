@@ -10,15 +10,9 @@ import {
   Sparkles,
   MapPin,
   CheckCircle2,
-  Compass,
-  HelpCircle,
-  BookOpen,
-  CloudSun,
-  Menu,
 } from 'lucide-vue-next'
+import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
-import MobileMenuDrawer from '@/components/common/MobileMenuDrawer.vue'
-import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 import {
   ROUTES_GUIDE_LIST,
   FINISTERRE_GUIDE,
@@ -42,8 +36,6 @@ function parseRouteId(param: unknown): RouteId {
 
 // 當前選取之路線（與網址參數 /routes/:routeId 雙向同步，預設為法國之路 'frances'）
 const activeRouteId = ref<RouteId>(parseRouteId(route.params.routeId))
-// 手機版全站漢堡選單抽屜開關狀態
-const isMenuDrawerOpen = ref(false)
 
 watch(
   () => route.params.routeId,
@@ -62,102 +54,7 @@ const currentRoute = computed<RouteGuideItem>(() => {
 
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-    <!-- 頂部獨立標準導覽列 -->
-    <header class="sticky top-0 z-40 h-14 sm:h-16 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div class="mx-auto flex h-full max-w-360 items-center justify-between px-4 sm:px-6">
-        <!-- 品牌標誌 -->
-        <LocaleLink to="/" class="flex items-center gap-2.5 sm:gap-3 shrink-0 hover:opacity-85 transition-opacity">
-          <img
-            src="/favicon.svg"
-            :alt="$t('app.logoAlt')"
-            width="36"
-            height="36"
-            class="h-8 w-8 sm:h-9 sm:w-9 shrink-0 drop-shadow-2xs"
-          />
-          <div>
-            <span class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900">
-              Camino Plan
-            </span>
-          </div>
-        </LocaleLink>
-
-        <!-- 右側傳送門（電腦版完整展示） -->
-        <div class="hidden lg:flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
-          <LocaleLink
-            to="/history"
-            active-class="!text-slate-800 bg-amber-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-amber-600 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <Sparkles class="w-4 h-4 text-amber-500" />
-            <span>{{ t('routesGuide.historyLink') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/routes/frances"
-            active-class="!text-slate-800 bg-emerald-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-emerald-600 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <Compass class="w-4 h-4 text-emerald-600" />
-            <span>{{ t('nav.routes') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/guides"
-            active-class="!text-slate-800 bg-violet-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-violet-600 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <BookOpen class="w-4 h-4 text-violet-400" />
-            <span>{{ t('nav.guides') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/weather"
-            active-class="!text-slate-800 bg-teal-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-teal-600 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <CloudSun class="w-4 h-4 text-teal-600" />
-            <span>{{ t('nav.weather') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/faq"
-            active-class="!text-slate-800 bg-sky-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-sky-600 px-2.5 sm:px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <HelpCircle class="w-4 h-4 text-sky-600" />
-            <span>{{ t('routesGuide.faqLink') }}</span>
-          </LocaleLink>
-          <LanguageSwitcher />
-          <LocaleLink
-            :to="`/schedule/${activeRouteId}`"
-            @click="scheduleStore.switchRoute(activeRouteId)"
-            class="text-xs sm:text-sm font-medium bg-amber-500 hover:bg-amber-600 text-white px-3 sm:px-4 py-1.5 rounded-xl shadow-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>{{ t('routesGuide.startPlanning') }}</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </LocaleLink>
-        </div>
-
-        <!-- 右側傳送門（手機與平板：開始規劃 ＋ 漢堡選單） -->
-        <div class="flex lg:hidden items-center gap-1.5">
-          <LocaleLink
-            :to="`/schedule/${activeRouteId}`"
-            @click="scheduleStore.switchRoute(activeRouteId)"
-            class="text-xs font-medium bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 rounded-lg shadow-xs transition-colors inline-flex items-center gap-1 cursor-pointer"
-          >
-            <span>{{ t('routesGuide.startPlanning') }}</span>
-            <ArrowRight class="w-3 h-3" />
-          </LocaleLink>
-          <button
-            type="button"
-            @click="isMenuDrawerOpen = true"
-            class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
-            :aria-label="t('nav.openMenu')"
-          >
-            <Menu class="w-5 h-5" />
-          </button>
-        </div>
-      </div>
-
-      <!-- 全站手機版漢堡選單抽屜 -->
-      <MobileMenuDrawer v-model:is-open="isMenuDrawerOpen" />
-    </header>
+    <AppHeader highlight-guide />
 
     <!-- 主體內容 -->
     <main class="flex-1 py-8 sm:py-14 px-4 sm:px-6">

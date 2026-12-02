@@ -2,7 +2,6 @@
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  CloudSun,
   Thermometer,
   CloudRain,
   Umbrella,
@@ -10,19 +9,13 @@ import {
   Mountain,
   Calendar,
   ArrowRight,
-  Sparkles,
-  Compass,
-  BookOpen,
-  HelpCircle,
-  Menu,
   AlertTriangle,
   Info,
   ExternalLink,
   ChevronDown,
 } from 'lucide-vue-next'
+import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
-import MobileMenuDrawer from '@/components/common/MobileMenuDrawer.vue'
-import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 import ClimateChart from '@/components/weather/ClimateChart.vue'
 import EditorialGuideSection from '@/components/common/EditorialGuideSection.vue'
 import { getClimateZonesByRoute } from '@/data/climate'
@@ -32,7 +25,6 @@ import type { ClimateRouteId, ClimateZone, MonthlyClimateStats } from '@/types/c
 
 const { t, locale } = useI18n()
 const isEn = computed(() => locale.value.startsWith('en'))
-const isMenuDrawerOpen = ref(false)
 const isAdvisoryMobileOpen = ref(false)
 const scheduleStore = useScheduleStore()
 
@@ -127,88 +119,7 @@ function toggleMobileZone(zoneId: string) {
 
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-    <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-40 h-14 sm:h-16 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div class="mx-auto flex h-full max-w-360 items-center justify-between px-4 sm:px-6">
-        <LocaleLink
-          to="/"
-          class="flex items-center gap-2.5 sm:gap-3 shrink-0 hover:opacity-85 transition-opacity"
-        >
-          <img
-            src="/favicon.svg"
-            :alt="$t('app.logoAlt')"
-            width="36"
-            height="36"
-            class="h-8 w-8 sm:h-9 sm:w-9 shrink-0 drop-shadow-2xs"
-          />
-          <span class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900">
-            Camino Plan
-          </span>
-        </LocaleLink>
-
-        <div class="hidden lg:flex items-center gap-2 whitespace-nowrap">
-          <LocaleLink
-            to="/history"
-            active-class="!text-slate-800 bg-amber-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-amber-600 px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <Sparkles class="w-4 h-4 text-amber-500" />
-            <span>{{ t('nav.history') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/routes/frances"
-            active-class="!text-slate-800 bg-emerald-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-emerald-600 px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <Compass class="w-4 h-4 text-emerald-600" />
-            <span>{{ t('nav.routes') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/guides"
-            active-class="!text-slate-800 bg-violet-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-violet-600 px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <BookOpen class="w-4 h-4 text-violet-500" />
-            <span>{{ t('nav.guides') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/weather"
-            active-class="!text-slate-800 bg-teal-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-teal-600 px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <CloudSun class="w-4 h-4 text-teal-600" />
-            <span>{{ t('nav.weather') }}</span>
-          </LocaleLink>
-          <LocaleLink
-            to="/faq"
-            active-class="!text-slate-800 bg-sky-50/80 font-semibold"
-            class="text-xs sm:text-sm font-medium text-slate-600 hover:text-sky-600 px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1.5"
-          >
-            <HelpCircle class="w-4 h-4 text-sky-600" />
-            <span>{{ t('nav.faq') }}</span>
-          </LocaleLink>
-          <LanguageSwitcher mode="dropdown" />
-          <LocaleLink
-            to="/schedule/frances"
-            class="ml-1 inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium text-white shadow-xs transition-colors"
-          >
-            <span>{{ t('landing.startPlanning') }}</span>
-            <ArrowRight class="w-3.5 h-3.5" />
-          </LocaleLink>
-        </div>
-
-        <button
-          type="button"
-          class="lg:hidden inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100"
-          :aria-label="t('nav.openMenu')"
-          @click="isMenuDrawerOpen = true"
-        >
-          <Menu class="w-5 h-5" />
-        </button>
-      </div>
-    </header>
-
-    <MobileMenuDrawer v-model:is-open="isMenuDrawerOpen" />
+    <AppHeader highlight-guide />
 
     <!-- 主內容區 -->
     <main class="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 sm:py-10 space-y-6">

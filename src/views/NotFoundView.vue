@@ -1,31 +1,15 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { ArrowRight, Home } from 'lucide-vue-next'
+import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
-import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 
 const { t } = useI18n()
 </script>
 
 <template>
   <div class="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans">
-    <!-- 頂部簡約導覽列 -->
-    <header class="h-14 sm:h-16 border-b border-slate-200/80 bg-white/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between">
-      <LocaleLink to="/" class="flex items-center gap-2.5 sm:gap-3 shrink-0 hover:opacity-85 transition-opacity">
-        <img
-          src="/favicon.svg"
-          :alt="$t('app.logoAlt')"
-          width="36"
-          height="36"
-          class="h-8 w-8 sm:h-9 sm:w-9 shrink-0 drop-shadow-2xs"
-        />
-        <span class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900">
-          Camino Plan
-        </span>
-      </LocaleLink>
-
-      <LanguageSwitcher />
-    </header>
+    <AppHeader />
 
     <!-- 404 核心提示區塊 -->
     <main class="flex-1 flex items-center justify-center px-4 py-12 sm:py-16">
