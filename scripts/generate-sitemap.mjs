@@ -13,28 +13,28 @@ const SITE_ORIGIN = 'https://camino-plan.com'
  */
 const PUBLIC_ROUTES = [
   // 網站核心首頁
-  { path: '/', lastmod: '2026-11-23' },
+  { path: '/', lastmod: '2026-12-02' },
   // 行程規劃三大路線專屬著陸頁
-  { path: '/schedule/frances', lastmod: '2026-11-23' },
-  { path: '/schedule/portugues', lastmod: '2026-11-23' },
-  { path: '/schedule/portugues/costa', lastmod: '2026-11-23' },
-  { path: '/schedule/norte', lastmod: '2026-11-23' },
+  { path: '/schedule/frances', lastmod: '2026-12-02' },
+  { path: '/schedule/portugues', lastmod: '2026-12-02' },
+  { path: '/schedule/portugues/costa', lastmod: '2026-12-02' },
+  { path: '/schedule/norte', lastmod: '2026-12-02' },
   // 起點交通三大路線專屬著陸頁
   { path: '/transport/frances', lastmod: '2026-11-23' },
   { path: '/transport/portugues', lastmod: '2026-11-23' },
   { path: '/transport/portugues/costa', lastmod: '2026-11-23' },
   { path: '/transport/norte', lastmod: '2026-11-23' },
   // 核心工具與知識庫
-  { path: '/packing', lastmod: '2026-11-23' },
+  { path: '/packing', lastmod: '2026-12-03' },
   { path: '/budget', lastmod: '2026-11-23' },
-  { path: '/faq', lastmod: '2026-11-23' },
-  { path: '/history', lastmod: '2026-11-23' },
+  { path: '/faq', lastmod: '2026-12-02' },
+  { path: '/history', lastmod: '2026-12-02' },
   { path: '/routes/frances', lastmod: '2026-11-23' },
   { path: '/routes/portugues', lastmod: '2026-11-23' },
   { path: '/routes/norte', lastmod: '2026-11-23' },
   // 實戰攻略文章專區
   { path: '/guides', lastmod: '2026-11-23' },
-  { path: '/guides/best-seasons', lastmod: '2026-11-23' },
+  { path: '/guides/best-seasons', lastmod: '2026-12-03' },
   { path: '/guides/pyrenees-crossing', lastmod: '2026-11-23' },
   { path: '/guides/last-100km-guide', lastmod: '2026-11-23' },
   { path: '/guides/albergue-guide', lastmod: '2026-11-23' },
