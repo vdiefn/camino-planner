@@ -78,7 +78,7 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
   },
   packing: {
     'zh-TW': {
-      title: '裝備清單與負重計算機 (10% 體重法則) | Camino Plan',
+      title: '朝聖之路裝備清單與負重計算機 (10% 體重法則) | Camino Plan',
       description:
         '科學化朝聖者背包負重計算機，嚴格把關 10% 體重負重警戒線，內建九大必備裝備分類與減重避坑指南。',
       keywords:
@@ -274,7 +274,7 @@ const router = createRouter({
           name: 'packing',
           component: HomeView,
           meta: {
-            title: '裝備清單與負重計算機 (10% 體重法則) | Camino Plan',
+            title: '朝聖之路裝備清單與負重計算機 (10% 體重法則) | Camino Plan',
             description:
               '科學化朝聖者背包負重計算機，嚴格把關 10% 體重負重警戒線，內建九大必備裝備分類與減重避坑指南。',
           },

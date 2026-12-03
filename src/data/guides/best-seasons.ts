@@ -3,21 +3,21 @@ import type { GuideArticle } from "./types";
 export const bestSeasonsGuide: GuideArticle = {
   slug: "best-seasons",
   category: "route-strategy",
-  title: "2026 朝聖之路適合月份：5月/9月最佳時機與四季氣候比較",
+  title: "2027 聖年朝聖之路適合月份：5月/9月最佳出發時機與四季降雨比較",
   titleEn: "When to Walk the Camino de Santiago: Seasonal Weather & Best Months",
   subtitle:
     "比較春、夏、秋、冬四季氣溫、降雨、人潮與庇護所營運狀況，了解不同季節的徒步優勢與風險，找出最適合你的出發月份。",
   subtitleEn:
     "Compare seasonal temperatures, rainfall, pilgrim numbers, and albergue availability to understand the advantages and challenges of each season and choose your ideal departure window.",
   seoDescription:
-    "完整解析聖雅各朝聖之路四季氣候與最佳出發月份：比較 5 月與 9 月熱門時段、7–8 月梅塞塔高溫風險、加利西亞秋季降雨，以及冬季 11–3 月庇護所營運與庇里牛斯山封路規定。",
+    "規劃 2027 聖雅各聖年（Xacobeo）必看！完整比較朝聖之路四季氣候、5 月與 9 月最佳窗口、7–8 月梅塞塔高溫與加利西亞雨季，附冬季庇護所營運與封路提醒。",
   seoDescriptionEn:
     "A seasonal guide to the Camino de Santiago: compare the popular May and September periods, Meseta summer heat, autumn rainfall in Galicia, and winter albergue availability and Pyrenees route restrictions.",
   keywords: "朝聖之路最佳月份, 朝聖之路天氣, 法國之路季節, 朝聖之路冬天, 朝聖之路庇護所, Camino best months",
   keywordsEn:
     "best time to walk Camino, Camino de Santiago weather, Camino winter closures, Camino albergues, Camino seasonal guide",
   readingMinutes: 6,
-  updatedAt: "2026-11-16",
+  updatedAt: "2026-12-03",
   sections: [
     {
       heading: "春季（4 月至 6 月）：百花盛開與舒適的徒步氣候",
