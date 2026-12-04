@@ -2256,7 +2256,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 681 017 416',
     },
-    notes: '純獨立房無上下舖（共 9 間），全年開放，與公立庇護所為當地唯二合法過夜點，房間數少建議提早預訂。',
+    notes: '純獨立房無上下舖（共 9 間），全年開放，與公立庇護所為當地唯二合法過夜點，房間數少建議提早預訂（市話 +34 982 545 303，亦支援 Booking.com 線上預訂）。',
   },
   {
     id: 'ACC_VENTAS_NARON_CASA_MOLAR',
@@ -2334,13 +2334,13 @@ export const accommodations: Accommodation[] = [
     chineseName: '帕拉斯德雷伊官方公立庇護所',
     type: 'MUNICIPAL',
     priceEur: 10,
-    bedCount: 60,
+    bedCount: 24,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 660 396 820',
       officialWebsiteUrl: 'https://www.caminodesantiago.gal',
     },
-    notes: '市中心公立庇護所，全年開放、先到先得不可預約；備有微波爐與冰箱但無鍋具。注意：Gronze 2025/2026 更新指出整修後實務容量曾限縮為 12–24 床（Xunta 名義 60 床），旺季建議預備備案。',
+    notes: '市中心公立庇護所，全年開放、先到先得不可預約；備有微波爐與冰箱但無鍋具。整修後實務開放 5 間房共 24 床（Xunta 名義登記 60 床），旺季建議預備備案（副電話 +34 699 912 855）。',
   },
   {
     id: 'ACC_PALAS_OS_CHACOTES',
@@ -2360,7 +2360,7 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_PALAS_SAN_MARCOS',
     operatingStatus: 'SEASONAL',
-    openMonths: [4, 12],
+    openMonths: [3, 12],
     waypointId: 'PALAS_DE_REI',
     name: 'Albergue San Marcos',
     chineseName: '聖馬科斯私立庇護所',
@@ -2373,7 +2373,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://alberguesanmarcos.es/',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-san-marcos.html',
     },
-    notes: '共用上下舖 60 床（含私人房約 74 床），靠近鎮上主要超市與餐廳。',
+    notes: '共用上下舖 60 床（含私人房約 74 床，淡旺季床位約 €15–20），每年 3 月初至 12 月中開放，靠近鎮上主要超市與餐廳。',
   },
   {
     id: 'ACC_PALAS_BUEN_CAMINO',
@@ -2438,7 +2438,7 @@ export const accommodations: Accommodation[] = [
       whatsapp: '+34 640 723 903',
       officialWebsiteUrl: 'https://albergueacasina.com/',
     },
-    notes: '僅 14 床之家庭式溫馨庇護所（限持朝聖者護照入住），以屋主自製義式共餐晚餐聞名。',
+    notes: '僅 14 床之家庭式溫馨庇護所（限持朝聖者護照入住），以屋主自製義式共餐晚餐聞名；每年 11 月 1 日至 12 月中旬（約 12/19）固定休館，淡季週四公休（8 月 €20、聖週 €25）。',
   },
   {
     id: 'ACC_PALAS_ZENDOIRA',
@@ -2453,8 +2453,9 @@ export const accommodations: Accommodation[] = [
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 608 490 075',
+      officialWebsiteUrl: 'https://zendoira.com/',
     },
-    notes: '50 床隱私膠囊式上下舖＋6 間獨立房共 68 床，公共區備微波爐與冰箱。',
+    notes: '50 床隱私膠囊式上下舖＋6 間獨立房共 68 床，公共區備微波爐與冰箱；每年 3 月 1 日至 12 月 10 日開放，冬季僅接大型團體預約且淡季週日公休。',
   },
   {
     id: 'ACC_PALAS_VALIN_LAMA',
@@ -2467,6 +2468,8 @@ export const accommodations: Accommodation[] = [
     hasKitchen: true,
     bookingChannels: {
       phone: '+34 646 479 235',
+      whatsapp: '+34 646 479 235',
+      officialWebsiteUrl: 'https://alberguevalinlama.es/',
     },
     notes: '87 床新穎設施齊全庇護所，附設完整廚房（電磁爐、烤箱、鍋具）及手工披薩咖啡廳。',
   },
@@ -2551,6 +2554,8 @@ export const accommodations: Accommodation[] = [
   },
   {
     id: 'ACC_BOENTE_OS_ALBERGUES',
+    operatingStatus: 'TEMPORARILY_CLOSED',
+    lastVerifiedAt: '2026-12',
     waypointId: 'BOENTE',
     name: 'Albergue Fuente Saleta',
     chineseName: '薩萊塔之泉私立庇護所',
@@ -2561,7 +2566,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 981 50 18 53',
     },
-    notes: '原名 Albergue Os Albergues，已更名並轉由新團隊營運；全年開放（僅聖誕假期休館），附設餐廳。',
+    notes: '原名 Albergue Os Albergues；Gronze 2026 標記 Cerrado（關閉中），但官署登記與 Google Maps 未標示永久停業，出發前務必致電 +34 981 50 18 53 / +34 648 836 213 確認實際營業狀況。',
   },
   {
     id: 'ACC_BOENTE_EL_ALEMAN',
@@ -2569,7 +2574,7 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue El Alemán',
     chineseName: '德國人現代花園庇護所',
     type: 'PRIVATE',
-    priceEur: 16,
+    priceEur: 18,
     bedCount: 40,
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
@@ -2578,7 +2583,23 @@ export const accommodations: Accommodation[] = [
       phone: '+34 981 501 984',
       officialWebsiteUrl: 'https://albergueelaleman.com',
     },
-    notes: '位於 Boente 入口處之現代化私立庇護所，每年 4 月至 10 月開放（週六公休），隔音佳並附花園、酒吧與餐廳（提供純素及無麩質選項）。',
+    notes: '位於 Boente 入口處之現代化私立庇護所，每年 4 月至 10 月開放（週六公休），隔音佳並附花園、酒吧與餐廳（提供純素及無麩質選項，備用手機 +34 677 251 300）。',
+  },
+  {
+    id: 'ACC_BOENTE_ALBERGUE_SANTIAGO',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 11],
+    waypointId: 'BOENTE',
+    name: 'Albergue Santiago',
+    chineseName: '卡斯塔涅達聖地牙哥庇護所',
+    type: 'PRIVATE',
+    priceEur: 15,
+    bedCount: 6,
+    hasKitchen: false,
+    bookingChannels: {
+      phone: '+34 699 761 698',
+    },
+    notes: '位於 Boente 與 Ribadiso 之間之 Castañeda（A Fraga Alta）聚落，提供 4 床宿舍與 1 間雙人房（約 €45），每年 3 月至 11 月開放，僅備微波爐並附酒吧餐廳（備用市話 +34 981 501 711）。',
   },
 
   // ==========================================
@@ -2594,10 +2615,10 @@ export const accommodations: Accommodation[] = [
     bedCount: 56,
     hasKitchen: false,
     bookingChannels: {
-      phone: '+34 660 396 813',
+      phone: '+34 660 396 824',
       officialWebsiteUrl: 'https://www.caminodesantiago.gal',
     },
-    notes: '北方之路與法國之路會流點，全年開放、13:00 開放登記、不可預約；附微波爐與冰箱但無鍋具（Gronze 最新登錄電話：+34 660 396 824）。',
+    notes: '北方之路與法國之路會流點，全年開放、13:00 開放登記、不可預約；附微波爐與冰箱但無鍋具。',
   },
   {
     id: 'ACC_ARZUA_VIA_LACTEA',
@@ -2648,7 +2669,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 981 508 132',
       officialWebsiteUrl: 'https://www.alberguesantiagoapostol.com',
     },
-    notes: '三層現代化電梯庇護所，附設共用廚房、自有餐廳、交誼廳壁爐與室內自行車停放區，幾乎全年開放。',
+    notes: '三層現代化電梯庇護所，附設共用廚房、自有餐廳、交誼廳壁爐與室內自行車停放區；每年 3 至 11 月常態開放，冬季（12–2 月）僅接待事先預約團體。',
   },
   {
     id: 'ACC_ARZUA_SELMO',
@@ -2689,7 +2710,7 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_ARZUA_O_SANTO',
     operatingStatus: 'SEASONAL',
-    openMonths: [4, 11],
+    openMonths: [3, 11],
     waypointId: 'ARZUA',
     name: 'Albergue O Santo',
     chineseName: '聖徒市中心庇護所',
@@ -2702,7 +2723,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'http://albergueosanto.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-o-santo-arzua.html',
     },
-    notes: '市中心精緻庇護所，含 22 宿舍床與 1 間 3 人房，設共用廚房，每年 3 月至 11 月中旬開放。',
+    notes: '市中心精緻庇護所，含 22 宿舍床與 1 間 3 人房，設共用廚房（參考價 €15–18），每年 3 月至 11 月中旬開放。',
   },
   {
     id: 'ACC_ARZUA_AMODINO',
@@ -2712,13 +2733,13 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue Amodiño',
     chineseName: '慢活時光市中心庇護所',
     type: 'PRIVATE',
-    priceEur: 16,
-    bedCount: 24,
+    priceEur: 17,
+    bedCount: 22,
     hasKitchen: true,
     bookingChannels: {
       phone: '+34 697 72 07 59',
     },
-    notes: '位於市中心 Rúa do Carme 18（前身為 Albergue Da Fonte），每年 3 月至 11 月中開放，提供宿舍床位與獨立雙人房，設共用廚房。',
+    notes: '位於市中心 Rúa do Carme 18（前身為 Albergue Da Fonte，2025 年翻新重開），每年 3 月至 11 月中開放，提供 20 宿舍床位與 1 間雙人房，設共用廚房。',
   },
   {
     id: 'ACC_CALLE_PONTE_FERREIROS',
@@ -2745,13 +2766,14 @@ export const accommodations: Accommodation[] = [
     chineseName: '舊酒館溫馨私立庇護所',
     type: 'PRIVATE',
     priceEur: 18,
-    bedCount: 10,
+    bedCount: 8,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
     bookingChannels: {
       phone: '+34 687 543 810',
       whatsapp: '+34687543810',
+      officialWebsiteUrl: 'https://www.tabernavella.com',
     },
     notes: '實體位於 Arzúa 與 Calle 之間的 As Quintas/Burres（距 Calle 約 2.5–3 公里），4 月至 10 月開放（週六公休），設自由廚房與溫暖共餐，未上架 Booking.com。',
   },
@@ -2761,7 +2783,8 @@ export const accommodations: Accommodation[] = [
     name: 'Hotel Rural A Casa do Hórreo',
     chineseName: '穀倉之家鄉村旅館',
     type: 'HOTEL',
-    priceEur: 60,
+    priceEur: 100,
+    bedCount: 14,
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [4, 11],
@@ -2769,7 +2792,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://hotelruralcasadohorreo.com',
       phone: '+34 626 616 758',
     },
-    notes: '純獨立房無上下舖，位於 A Calle, 6 步道正線上，為週日庇護所公休或客滿時之重要救援宿點。',
+    notes: '純獨立房無上下舖（6 間客房合計 14 床，淡旺季約 €60–100+），位於 A Calle, 6 步道正線上，為週日庇護所公休或客滿時之重要救援宿點。',
   },
   {
     id: 'ACC_CALLE_MIRADOR_ROURIS',
@@ -2780,7 +2803,10 @@ export const accommodations: Accommodation[] = [
     priceEur: 55,
     bedCount: 16,
     hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 11],
     bookingChannels: {
+      officialWebsiteUrl: 'https://pensionmiradorderouris.com',
       phone: '+34 609 36 13 00',
     },
     notes: '純獨立房無上下舖（8 間雙人房），距步道約 250 公尺，房間數少建議提早預訂（週日庇護所公休之替代救援選擇）。',
@@ -2807,7 +2833,7 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue-Pensión Alborada',
     chineseName: '黎明古磨坊庇護所',
     type: 'PRIVATE',
-    priceEur: 16,
+    priceEur: 18,
     bedCount: 19,
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
@@ -2857,7 +2883,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '聖伊蓮娜官方公立庇護所',
     type: 'MUNICIPAL',
     priceEur: 10,
-    bedCount: 32,
+    bedCount: 36,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 981 51 13 30',
@@ -2929,8 +2955,9 @@ export const accommodations: Accommodation[] = [
     hasKitchen: true,
     bookingChannels: {
       phone: '+34 686 744 055',
+      officialWebsiteUrl: 'https://www.caminodesantiago.gal',
     },
-    notes: '全年開放，2022 年翻新；僅限持朝聖護照者入住，採先到先得不可預約（13:00–22:00），備用電話 +34 649 880 954。',
+    notes: '全年開放，2022 年翻新；僅限持朝聖護照者入住，採先到先得不可預約（13:00–22:00），廚房備有爐台、微波爐與冰箱但無鍋具餐具（備用電話 +34 649 880 954）。',
   },
   {
     id: 'ACC_PEDROUZO_PORTA_SANTIAGO',
@@ -2954,7 +2981,7 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue Edreira',
     chineseName: '艾德維拉私立青年旅館',
     type: 'PRIVATE',
-    priceEur: 16,
+    priceEur: 17,
     bedCount: 44,
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
@@ -2971,14 +2998,14 @@ export const accommodations: Accommodation[] = [
     name: 'Hotel Amenal',
     chineseName: '阿梅納爾花園景觀飯店',
     type: 'HOTEL',
-    priceEur: 110,
+    priceEur: 75,
     bedCount: 26,
     hasKitchen: false,
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/amenal.html',
       phone: '+34 981 51 04 31',
     },
-    notes: '聖地牙哥大教堂前最後 15 公里指標飯店，附設靜謐花園客房與優質加利西亞菜色。',
+    notes: '聖地牙哥大教堂前最後 15 公里指標飯店，共 13 間獨立客房（淡旺季參考房價約 €65–110），附設靜謐花園與優質加利西亞菜色。',
   },
   {
     id: 'ACC_LAVACOLLA_GARCES',
@@ -3003,12 +3030,13 @@ export const accommodations: Accommodation[] = [
     chineseName: '拉瓦科利亞朝聖者庇護所',
     type: 'PRIVATE',
     priceEur: 17,
-    bedCount: 36,
+    bedCount: 40,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
     openMonths: [3, 12],
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-lavacolla.html',
+      officialWebsiteUrl: 'https://alberguelavacolla.com/',
       phone: '+34 981 897 274',
     },
     notes: '專為偏好青旅與結伴氛圍設計的現代庇護所，進大教堂最後衝刺前的理想落腳處；每年 3 月 1 日至 12 月 22 日開放（冬季短暫休館），備用手機 +34 653 630 300。',
@@ -3035,6 +3063,8 @@ export const accommodations: Accommodation[] = [
   },
   {
     id: 'ACC_SANTIAGO_LAST_STAMP',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 12],
     waypointId: 'SANTIAGO_DE_COMPOSTELA',
     name: 'Albergue The Last Stamp',
     chineseName: '最後一枚印章現代青旅',
@@ -3047,7 +3077,7 @@ export const accommodations: Accommodation[] = [
       bookingComUrl: 'https://www.booking.com/hotel/es/the-last-stamp.html',
       phone: '+34 981 563 525',
     },
-    notes: '舊城區心臟地帶，設計感現代，提供電梯與電子門禁。',
+    notes: '舊城區心臟地帶，設計感現代，提供電梯與電子門禁；每年約 3 月 1 日至 12 月中旬開放（12 月中至 2 月底冬季休館）。',
   },
 
   // ==========================================
@@ -3102,6 +3132,7 @@ export const accommodations: Accommodation[] = [
     openMonths: [4, 10],
     bookingChannels: {
       officialWebsiteUrl: 'https://campingurrobi.com',
+      phone: '+34 948 760 200',
     },
     notes: '位於 Espinal 附近 N-135 公路（距主線約 1.6 公里），每年 4 月至 10 月開放，提供 36 張上下舖朝聖宿舍床位（限住 2 晚）。',
   },
@@ -3186,6 +3217,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       officialWebsiteUrl: 'https://alberguezariquiegui.com/',
       phone: '+34 948 35 38 76',
+      whatsapp: '+34626161183',
     },
     notes: '登頂寬恕之峰前的最後落腳點，提供朝聖者共餐與雜貨販售；每年復活節／3 月至 10 月底開放（冬季休館）；無共用自炊廚房，但附設酒吧餐廳提供朝聖者餐。',
   },
@@ -3199,11 +3231,31 @@ export const accommodations: Accommodation[] = [
     priceEur: 16,
     bedCount: 29,
     hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [2, 11],
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/casa-baztan.html',
-      phone: '+34 948 34 45 74',
+      phone: '+34 689 357 550',
     },
-    notes: '越過寬恕之峰後的第一個小鎮，後院花園與戶外休閒區極佳。',
+    notes: '越過寬恕之峰後的第一個小鎮，後院花園與戶外休閒區極佳；每年 2 月中旬至 11 月下旬開放（冬季休館，備用 +34 602 525 497 / 市話 +34 948 34 45 28）。',
+  },
+  {
+    id: 'ACC_UTERGA_CAMINO_PERDON',
+    waypointId: 'UTERGA',
+    name: 'Albergue Camino del Perdón',
+    chineseName: '寬恕之路私立庇護所',
+    type: 'PRIVATE',
+    priceEur: 15,
+    bedCount: 26,
+    hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 10],
+    bookingChannels: {
+      officialWebsiteUrl: 'https://www.caminodelperdon.es',
+      phone: '+34 948 344 598',
+      whatsapp: '+34690841980',
+    },
+    notes: '位於 Uterga 主街（Calle Mayor, 61），提供 16 張附閱讀燈與插座之共享上下舖及雙人／三人獨立套房；無自由烹飪廚房（備有冰箱、咖啡機與附設餐廳早餐／朝聖餐）；每年 3 月 1 日至 10 月 31 日開放（冬季與 7 月聖費爾明節期間常休館）。',
   },
   
   {
@@ -3251,13 +3303,13 @@ export const accommodations: Accommodation[] = [
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
-    lastVerifiedAt: '2026-11',
+    lastVerifiedAt: '2026-12',
     bookingChannels: {
       officialWebsiteUrl: 'https://alberguelacasamagica.com',
       phone: '+34 948 43 96 89',
       whatsapp: '+34620281829',
     },
-    notes: '充滿藝術氣息與靈性氛圍，庭院有吊床，朝聖者評價極高；每年 4/1 至 10/31 開放（冬季休館），全數單人床無上下舖；未設自由廚房，提供餐廳付費早晚餐。（註：原官網網域疑失效且部分指南顯示暫時關閉，旺季入住前務必先透過電話／WhatsApp 確認開放。）',
+    notes: '充滿藝術氣息與靈性氛圍，庭院有吊床，朝聖者評價極高；每年 4/1 至 10/31 開放（冬季休館），全數單人床無上下舖；未設自由廚房，提供餐廳付費早晚餐。（註：已於 2026 年 12 月交叉確認正常季節性營運，原官網網域失效請優先透過電話／WhatsApp 預約。）',
   },
   {
     id: 'ACC_AYEGUI_SAN_CIPRIANO',
@@ -3281,15 +3333,15 @@ export const accommodations: Accommodation[] = [
     chineseName: '和平綠洲基督徒庇護所',
     type: 'PRIVATE',
     priceEur: 13,
-    bedCount: 21,
-    hasKitchen: false,
+    bedCount: 24,
+    hasKitchen: true,
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
     bookingChannels: {
       officialWebsiteUrl: 'https://albergueoasistrails.com/',
       phone: '+34 623 428 216',
     },
-    notes: '原稱 Oasis de Paz / Hogar Monjardín，由國際基督教志工基金會 Oasis Trails 運營；每年 4/1–10/31 開放（冬季休館），無自由廚房但提供志工共餐。',
+    notes: '原稱 Oasis de Paz / Hogar Monjardín，由國際基督教志工基金會 Oasis Trails 運營；每年 4/1–10/31 開放（冬季休館），備有共用廚房並提供志工共餐。',
   },
   {
     id: 'ACC_TORRES_RIO_MARIELA',
@@ -3332,15 +3384,15 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 15,
     bedCount: 26,
-    hasKitchen: true,
+    hasKitchen: false,
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 11],
+    openMonths: [3, 10],
     bookingChannels: {
       phone: '+34 941 441 180',
       officialWebsiteUrl: 'https://www.albergueelcantaro.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-el-cantaro.html',
     },
-    notes: '僅限持朝聖者護照入住，現代舒適設計，每年 3 月 1 日至 10 月底／11 月開放。',
+    notes: '僅限持朝聖者護照入住，現代舒適設計，僅提供微波爐與冰箱（無明火或電陶爐具）；每年 3 月 1 日至 10 月底開放。',
   },
   {
     id: 'ACC_NAVARRETE_IKIGAI',
@@ -3369,7 +3421,7 @@ export const accommodations: Accommodation[] = [
     bedCount: 42,
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
-    openMonths: [4, 11],
+    openMonths: [2, 11],
     bookingChannels: {
       phone: '+34 647 061 714',
       officialWebsiteUrl: 'https://www.elrefugionavarrete.es',
@@ -3430,17 +3482,17 @@ export const accommodations: Accommodation[] = [
     chineseName: '拉斯阿格達斯鄉村客棧',
     type: 'HOTEL',
     priceEur: 75,
-    bedCount: 14,
+    bedCount: 28,
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 12],
+    openMonths: [3, 11],
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/hotel-rural-las-aguedas.html',
       officialWebsiteUrl: 'https://www.hotellasaguedas.com',
       phone: '+34 941 44 17 74',
       whatsapp: '+34636220629',
     },
-    notes: '文托薩知名歷史石造鄉村旅館，坐落於葡萄園旁，提供精緻客房與在地葡萄酒品鑑體驗。',
+    notes: '文托薩知名歷史石造鄉村旅館，坐落於葡萄園旁，提供精緻客房（7 間雙人房含加床最多 28 床）與在地葡萄酒品鑑體驗；3–11 月對外開放，冬季僅接團體預約。',
   },
   {
     id: 'ACC_AZOFRA_MUNICIPAL',
@@ -3484,6 +3536,7 @@ export const accommodations: Accommodation[] = [
     priceEur: 0,
     bedCount: 40,
     hasKitchen: true,
+    operatingStatus: 'OPEN',
     bookingChannels: {
       phone: '+34 633 915 800',
     },
@@ -3549,6 +3602,8 @@ export const accommodations: Accommodation[] = [
     priceEur: 13,
     bedCount: 34,
     hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [2, 12],
     bookingChannels: {
       officialWebsiteUrl: 'https://alberguelafabrica.com/',
       phone: '+34 620 111 939',
@@ -3596,21 +3651,22 @@ export const accommodations: Accommodation[] = [
     chineseName: '西德雷斯泉太陽能生態庇護所',
     type: 'PRIVATE',
     priceEur: 20,
-    bedCount: 15,
-    hasKitchen: false,
+    bedCount: 17,
+    hasKitchen: true,
     operatingStatus: 'SEASONAL',
     openMonths: [3, 11],
     bookingChannels: {
       officialWebsiteUrl: 'https://alberguefuentesidres.es/',
+      phone: '+34 614 362 736',
     },
-    notes: '進鎮前約 1.5 公里之太陽能生態私立庇護所（價格含洗衣服務），每年 3 月至 11 月開放（冬季休館）。',
+    notes: '進鎮前約 1.5 公里之太陽能生態私立庇護所（價格含洗衣服務），備有共用廚房；2024 年完成經營權轉換後正常營運，每年 3 月至 11 月開放（冬季休館，週日公休唯 5 月與 9 月除外）。',
   },
   {
     id: 'ACC_HONTANAS_BRIGIDA',
     operatingStatus: 'SEASONAL',
     openMonths: [3, 10],
     waypointId: 'HONTANAS',
-    name: 'Albergue Santa Brígida',
+    name: 'Albergue Real 1 - Santa Brígida',
     chineseName: '聖布麗吉達庇護所',
     type: 'PRIVATE',
     priceEur: 17,
@@ -3639,6 +3695,22 @@ export const accommodations: Accommodation[] = [
       phone: '+34 947 37 85 97',
     },
     notes: '村莊中心老石屋，附設餐館與自產葡萄酒。',
+  },
+  {
+    id: 'ACC_ITERO_MUNICIPAL',
+    waypointId: 'ITERO_DE_LA_VEGA',
+    operatingStatus: 'TEMPORARILY_CLOSED',
+    lastVerifiedAt: '2026-12',
+    name: 'Albergue Municipal de Itero de la Vega',
+    chineseName: '伊特羅德拉維加公立庇護所',
+    type: 'MUNICIPAL',
+    priceEur: 5,
+    bedCount: 13,
+    hasKitchen: false,
+    bookingChannels: {
+      phone: '+34 979 151 826',
+    },
+    notes: '位於教堂廣場（Plaza de la Iglesia），限持朝聖者護照者且不可預約。2026 年查證西班牙朝聖者協會聯盟名錄標記為「暫時關閉（Cerrado temporalmente）」，抵達前請先電洽市政廳確認，或優先選擇村內私立庇護所。',
   },
   {
     id: 'ACC_ITERO_PUENTE_FITERO',
@@ -3824,7 +3896,7 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_SAN_MARTIN_HUELLA',
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 11],
+    openMonths: [2, 11],
     waypointId: 'SAN_MARTIN_DEL_CAMINO',
     name: 'Albergue La Huella',
     chineseName: '足跡私立庇護所',
@@ -3838,7 +3910,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 640 84 60 63',
       whatsapp: '+34640846063',
     },
-    notes: '氛圍悠閒，花園草皮有吊床，提供朝聖者自製甜點；設有季節性戶外鹽水泳池與寬敞花園草皮，提供共餐與私人房，全年開放（淡季部分平日公休）。',
+    notes: '氛圍悠閒，花園草皮有吊床，提供朝聖者自製甜點；設有季節性戶外鹽水泳池與寬敞花園草皮，提供共餐與私人房，每年 2/22 至 11/20 開放（冬季休館）。',
   },
   {
     id: 'ACC_SAN_MARTIN_SANTA_ANA',
@@ -3868,6 +3940,7 @@ export const accommodations: Accommodation[] = [
     openMonths: [2, 11],
     bookingChannels: {
       officialWebsiteUrl: 'https://www.dormero.de/',
+      phone: '+34 683 59 83 64',
     },
     notes: '位於 C/ Álvarez Vega, 36，提供 18 床共用宿舍與 2 間私人房，無共用廚房，每年 2 月中至 11 月中開放（冬季休館）。',
   },
@@ -3953,8 +4026,6 @@ export const accommodations: Accommodation[] = [
   },
   {
     id: 'ACC_FONCEBADON_DOMUS_DEI',
-    operatingStatus: 'SEASONAL',
-    openMonths: [4, 10],
     waypointId: 'FONCEBADON',
     name: 'Albergue Parroquial Domus Dei',
     chineseName: '神之居所堂區庇護所 (鐵十字架前哨)',
@@ -3965,7 +4036,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 665 36 19 27',
     },
-    notes: '海拔近 1500m 荒原古村，離鐵十字架僅 2 公里（已整併原重複堂區資料）。傳統堂區隨喜接待（Donativo），每年 4 月至 10 月開放（冬季休館），先到先得不可預約，僅備微波爐與志工共餐。',
+    notes: '海拔近 1500m 荒原古村，離鐵十字架僅 2 公里（已整併原重複堂區資料）。傳統堂區隨喜接待（Donativo），全年開放（僅 12/29–1/2 聖誕跨年短休，冬季視志工排班運作請行前電洽確認），先到先得不可預約，僅備微波爐與志工共餐。',
   },
   {
     id: 'ACC_EL_ACEBO_CASA_PEREGRINO',
@@ -4052,20 +4123,6 @@ export const accommodations: Accommodation[] = [
     notes: '實為純獨立房客棧（4 間客房共 8 床、無上下舖），房間數少建議提前預訂；提供在地起司與家常晚餐（手機 +34 616 491 553）。',
   },
   {
-    id: 'ACC_LA_FABA_CASA_EL_ARBOL',
-    waypointId: 'LA_FABA',
-    name: 'Albergue Casa El Árbol',
-    chineseName: '樹屋餐酒館庇護所',
-    type: 'PRIVATE',
-    priceEur: 15,
-    bedCount: 10,
-    hasKitchen: false,
-    bookingChannels: {
-      phone: '+34 603 168 302',
-    },
-    notes: '位於 C/ Camino de Santiago, 10（約 10 床，非整棟出租），附設 Gastrobar 供餐，適合爬坡中途補給歇腳。',
-  },
-  {
     id: 'ACC_LA_FABA_ALBERGUE',
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
@@ -4094,7 +4151,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 982 367 172',
     },
-    notes: '法國之路加利西亞全段最高峰頂點（16 上下舖＋4 雙人房），迎風面壯麗雲海景觀（備用手機 +34 690 757 441）。',
+    notes: '法國之路加利西亞全段最高峰頂點（16 上下舖＋4 雙人房），迎風面壯麗雲海景觀；高海拔冬季惡劣天候可能臨時休業，淡季務必電洽確認（備用手機 +34 690 757 441）。',
   },
   {
     id: 'ACC_FONFRIA_CASA_LUCAS',
@@ -4123,12 +4180,12 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 660 571 609',
     },
-    notes: '純獨立套房無上下舖（3 星鄉村旅宿），位於 Lugar Fonfría, 9，房間數少建議提早預訂。',
+    notes: '純獨立套房無上下舖（3 星鄉村旅宿，共 5 間套房，可透過 Booking.com 預訂），位於 Lugar Fonfría, 9，房間數少建議提早預訂（備用 +34 627 474 783）。',
   },
   {
     id: 'ACC_FONFRIA_REBOLEIRA',
     operatingStatus: 'SEASONAL',
-    openMonths: [4, 10],
+    openMonths: [4, 11],
     waypointId: 'FONFRIA',
     name: 'Albergue A Reboleira',
     chineseName: '雷波萊拉傳統圓形草屋庇護所',
@@ -4142,7 +4199,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.reboleirafonfria.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/a-reboleira.html',
     },
-    notes: '傳統加利西亞石造圓頂草屋（Palloza）改建，供應柴燒餐與共餐（另設獨立房）。每年 4 月初至 11 月初開放（冬季休館）。',
+    notes: '傳統加利西亞石造圓頂草屋（Palloza）改建，供應柴燒餐與共餐（宿舍 50 床，含聯營獨立房總容納約 84 床）。每年 4 月初至 11 月初開放（冬季休館）。',
   },
   {
     id: 'ACC_SARRIA_ALMA',
@@ -4192,6 +4249,7 @@ export const accommodations: Accommodation[] = [
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 982 541 240',
+      whatsapp: '+34 639 020 064',
       officialWebsiteUrl: 'https://www.casacruceirodeferreiros.com',
     },
     notes: '位於距離聖地牙哥 100 公里里程碑村落（24 床上下舖＋獨立房）。每年 3 月中旬至 11 月初開放（冬季休館，手機 +34 639 020 064）。',
@@ -4299,8 +4357,6 @@ export const accommodations: Accommodation[] = [
   // ==========================================
   {
     id: 'ACC_AZQUETA_PEREGRINO',
-    operatingStatus: 'SEASONAL',
-    openMonths: [4, 10],
     waypointId: 'AZQUETA',
     name: 'Casa de peregrinos La Perla Negra',
     chineseName: '黑珍珠朝聖者之家',
@@ -4311,7 +4367,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 627 11 47 97',
     },
-    notes: '原名登錄為 Albergue de Azqueta，現存唯一實體為黑珍珠朝聖者之家（8 張低床無上下舖，常含共餐）；季節性開放至 10 月 31 日（冬季休館），需預約。',
+    notes: '原名登錄為 Albergue de Azqueta，現存唯一實體為黑珍珠朝聖者之家（8 張低床無上下舖，常含共餐）；幾乎全年開放（僅冬季休館數週），需預約（支援 Booking.com 預訂）。',
   },
   {
     id: 'ACC_SANSOL_PALACIO',
@@ -4345,7 +4401,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 947 58 50 26',
     },
-    notes: '修正原與私立館名稱交叉錯置；鎮立核心公立庇護所，僅憑朝聖護照先到先得入住，不可預約。近年多數回報廚房與微波爐關閉未開放使用。每年 3 月 1 日至 9 月 30 日開放（備用電話 +34 947 58 52 21）。',
+    notes: '修正原與私立館名稱交叉錯置；鎮立核心公立庇護所，僅憑朝聖護照先到先得入住，不可預約。近年多數回報廚房與微波爐關閉未開放使用。每年 3 月 1 日至 9 月 30 日開放（管理員手機 +34 686 56 35 48、備用電話 +34 947 58 52 21）。',
   },
   {
     id: 'ACC_CASTILDELGADO_EL_CHOCOLATERO',
@@ -4354,12 +4410,12 @@ export const accommodations: Accommodation[] = [
     chineseName: '巧克力師客棧',
     type: 'HOSTEL',
     priceEur: 44,
-    bedCount: 74,
+    bedCount: 60,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 947 588 063',
     },
-    notes: '原 Albergue Bideluze 永久停業後當地唯一過夜救援點；純獨立房無上下舖（37 間套房，單人 €44 起、雙人 €65 起），附設酒吧餐廳，週六、週日可能公休務必提前確認。',
+    notes: '原 Albergue Bideluze 永久停業後當地唯一過夜救援點；純獨立房無上下舖（37 間套房合計 60 床，單人 €44 起、雙人 €65 起，可於 Booking.com 預訂），附設酒吧餐廳，週六、週日可能公休務必提前確認（備用手機 +34 646 570 430）。',
   },
   {
     id: 'ACC_VILORIA_ACACIO',
@@ -4375,7 +4431,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 947 58 52 20',
     },
-    notes: '築路聖人多明哥誕生地，主打溫馨隨喜共餐晚餐。每年 4 月 1 日至 10 月 31 日開放（冬季休館），可透過 Booking.com 或電話預約（手機 +34 660 90 95 79）。',
+    notes: '築路聖人多明哥誕生地，主打溫馨隨喜共餐晚餐。每年 4 月 1 日至 10 月 31 日開放（冬季休館），可透過 Booking.com 或電話預約（手機 +34 679 941 123 / +34 660 90 95 79，Email: casaperegrina@yahoo.es）。',
   },
   {
     id: 'ACC_VILLAMBISTIA_SAN_ROQUE',
@@ -4383,7 +4439,7 @@ export const accommodations: Accommodation[] = [
     openMonths: [3, 1],
     waypointId: 'VILLAMBISTIA',
     name: 'Albergue San Roque',
-    chineseName: '聖洛克私立庇護所',
+    chineseName: '聖洛克公立庇護所',
     type: 'MUNICIPAL',
     priceEur: 15,
     bedCount: 12,
@@ -4391,7 +4447,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 670 74 26 77',
     },
-    notes: '市政公立產權委託村內酒吧管理（單一 12 床通鋪，無共用廚房但附設酒吧與 €15 共餐晚餐）。幾乎全年開放，僅 2 月例行休館（備用 +34 680 39 45 85）。',
+    notes: '市政公立產權委託村內酒吧管理（2024 年 7 月起新團隊接管，單一 12 床通鋪，無共用廚房但附設酒吧與 €15 共餐晚餐，酒吧餐廳每週三公休）。幾乎全年開放，僅 2 月例行休館（備用 +34 680 39 45 85）。',
   },
   {
     id: 'ACC_CARDENUELA_SAN_TOMAS',
@@ -4517,13 +4573,13 @@ export const accommodations: Accommodation[] = [
     type: 'PAROCHIAL',
     priceEur: 0,
     bedCount: 44,
-    hasKitchen: true,
+    hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
     bookingChannels: {
       phone: '+34 692 858 498',
     },
-    notes: '泥磚建造傳統老房，志工與朝聖者共備晚餐。純隨喜（Donativo），每年 4 月 1 日至 10 月 31 日開放（冬季休館），不可預約（備用市話 +34 987 784 008）。',
+    notes: '泥磚建造傳統老房，無自由使用廚房，由志工與朝聖者協作共備早晚餐。純隨喜（Donativo），每年 4 月 1 日至 10 月 31 日開放（冬季休館），不可預約（備用市話 +34 987 784 008）。',
   },
   {
     id: 'ACC_BERCIANOS_PERALA',
@@ -4642,12 +4698,12 @@ export const accommodations: Accommodation[] = [
     chineseName: '小布達拉宮靈性庇護所',
     type: 'PRIVATE',
     priceEur: 25,
-    bedCount: 14,
+    bedCount: 12,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 987 56 13 22',
     },
-    notes: '全年開放，帶有喜馬拉雅靈修色彩的溫馨木造屋，費用已含蔬食共餐晚餐與早餐（無住客自助廚房），建議提前致電預約。',
+    notes: '全年開放（12 床位，淡季強制或強烈建議提前致電預約），帶有喜馬拉雅靈修色彩的溫馨木造屋，費用已含蔬食共餐晚餐與早餐（無住客自助廚房）。',
   },
   {
     id: 'ACC_LINARES_LINAR_DO_REI',
@@ -4675,7 +4731,7 @@ export const accommodations: Accommodation[] = [
     bedCount: 8,
     hasKitchen: false,
     operatingStatus: 'TEMPORARILY_CLOSED',
-    lastVerifiedAt: '2026-11',
+    lastVerifiedAt: '2026-12',
     bookingChannels: {
       phone: '+34 982 367 166',
     },
@@ -4822,12 +4878,12 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_MELIDE_SAN_ANTON',
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 10],
+    openMonths: [3, 11],
     waypointId: 'MELIDE',
     name: 'Albergue San Antón Melide',
     chineseName: '聖安東私立庇護所',
     type: 'PRIVATE',
-    priceEur: 16,
+    priceEur: 15,
     bedCount: 39,
     hasKitchen: true,
     bookingChannels: {
@@ -4835,7 +4891,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://albergueanton.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/san-anton-melide.html',
     },
-    notes: '位置優越（28 宿舍床＋11 獨立房），步行至傳統水煮章魚店僅 2 分鐘。每年 3 月 1 日至 10 月 31 日開放（冬季僅接預約團體）。',
+    notes: '位置優越（28 宿舍床＋11 獨立房），步行至傳統水煮章魚店僅 2 分鐘，附設夏季泳池。每年 3 月至 11 月常態開放（11–3 月僅接預約團體，手機 +34 698 153 672）。',
   },
   {
     id: 'ACC_ARZUA_ULTREIA',
@@ -4865,13 +4921,13 @@ export const accommodations: Accommodation[] = [
     bedCount: 78,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 11],
+    openMonths: [3, 10],
     bookingChannels: {
       officialWebsiteUrl: 'https://albergueotrisquel.es',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-o-trisquel.es.html',
       phone: '+34 616 644 740',
     },
-    notes: '最後一晚舒適休憩點，以加利西亞塞爾特三曲螺旋圖騰設計；每年 3 月 1 日至 11 月 30 日開放（冬季休館）。',
+    notes: '最後一晚舒適休憩點，以加利西亞塞爾特三曲螺旋圖騰設計；每年 3 月 1 日至 10 月 31 日開放（冬季休館）。',
   },
   {
     id: 'ACC_SANTIAGO_MUNDO_ALBERGUE',
@@ -5832,11 +5888,11 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 16,
     bedCount: 52,
-    hasKitchen: true,
+    hasKitchen: false,
     bookingChannels: {
       phone: '+34 646 941 887',
     },
-    notes: '現代簡約風設計，床位配備隱私簾與充電座。每年復活節至 10 月 31 日開放（冬季休館，市話 +34 981 507 337）。',
+    notes: '現代簡約風設計，床位配備隱私簾與充電座，僅備微波爐與冰箱（無正式煮食爐具）。每年復活節至 10 月 31 日開放（冬季休館，市話 +34 981 507 337）。',
   },
   {
     id: 'ACC_ARZUA_DE_CAMINO',
@@ -5862,7 +5918,7 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue Los Tres Abetos',
     chineseName: '三冷杉花園庇護所',
     type: 'PRIVATE',
-    priceEur: 17,
+    priceEur: 20,
     bedCount: 42,
     hasKitchen: true,
     bookingChannels: {
@@ -5879,7 +5935,7 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 17,
     bedCount: 35,
-    hasKitchen: true,
+    hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [3, 11],
     bookingChannels: {
@@ -5887,7 +5943,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.albergueoburgo.es',
       phone: '+34 630 404 138',
     },
-    notes: '位於安靜巷弄內，睡眠品質良好，附設完整廚房供自行料理；提供 14 宿舍床位與 10 間獨立套房（固網 +34 981 51 14 06）。',
+    notes: '位於安靜巷弄內，睡眠品質良好，僅設簡易餐區（備微波爐、冰箱與基本餐具，無開火爐具）；提供 14 宿舍床位與 10 間獨立套房（固網 +34 981 51 14 06）。',
   },
   {
     id: 'ACC_SANTIAGO_FIN_DEL_CAMINO',
@@ -5897,14 +5953,14 @@ export const accommodations: Accommodation[] = [
     type: 'PAROCHIAL',
     priceEur: 16,
     bedCount: 112,
-    hasKitchen: true,
+    hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
     bookingChannels: {
       officialWebsiteUrl: 'https://www.alberguefindelcamino.com',
       phone: '+34 981 58 73 24',
     },
-    notes: '進入聖地牙哥市區前段之大型庇護所，床位眾多且公共區域寬廣；堂區非營利基金會營運，每年復活節至 10 月中旬開放（冬季休館），須持朝聖護照入住。',
+    notes: '進入聖地牙哥市區前段之大型庇護所，床位眾多且公共區域寬廣；堂區非營利基金會營運，每年復活節至 10 月中旬開放（冬季休館），僅備微波爐與冰箱（無電磁爐或明火爐具），須持朝聖護照入住。',
   },
   {
     id: 'ACC_SANTIAGO_BLANCO_HOSTEL',
@@ -5912,7 +5968,7 @@ export const accommodations: Accommodation[] = [
     name: 'Blanco Albergue',
     chineseName: '布蘭科精品朝聖者青旅',
     type: 'PRIVATE',
-    priceEur: 22,
+    priceEur: 26,
     bedCount: 20,
     hasKitchen: false,
     bookingChannels: {
@@ -6011,7 +6067,7 @@ export const accommodations: Accommodation[] = [
       whatsapp: '+34 665 755 208',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-hostal-moratinos.html',
     },
-    notes: '泥磚地窖村莊複合式庇護所與客棧（含原 Hostal Moratinos），全年開放，提供上下舖（€12.5–€14）與私人房（€42–€60），附設酒吧餐廳（手機 +34 665 755 208）。',
+    notes: '泥磚地窖村莊複合式庇護所與客棧（含原 Hostal Moratinos），全年開放，提供上下舖（€12.5–€17）與私人房（€42–€60），附設酒吧餐廳（手機 +34 665 755 208）。',
   },
 
   // ==========================================
@@ -6029,7 +6085,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 667 348 551',
     },
-    notes: '位於 Camponaraya 鎮中心主步道旁（Av. Camino de Santiago 85），備有 18 個上下舖床位與獨立客房，附設餐廳供應朝聖者套餐與早餐（市話 +34 987 463 962）。',
+    notes: '位於 Camponaraya 鎮中心主步道旁（Av. Camino de Santiago 85），備有 18 個上下舖床位與獨立客房，附設餐廳供應朝聖者套餐與早餐（週二公休，冬季低峰建議提前電洽預約，市話 +34 987 463 962）。',
   },
   {
     id: 'ACC_ALTO_POIO_SANTA_MARIA',
@@ -6044,7 +6100,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'http://www.pensionsantamariadopoio.com',
       phone: '+34 982 367 096',
     },
-    notes: '位於海拔 1,337 公尺高點，純獨立客房無上下舖（約 17–20 間），附設溫暖熱食餐廳與經典朝聖印章。',
+    notes: '位於海拔 1,337 公尺高點，純獨立客房無上下舖（約 17–20 間），附設溫暖熱食餐廳與經典朝聖印章；高海拔冬季可能調整營業，建議行前確認（備用電話 +34 982 367 167）。',
   },
   {
     id: 'ACC_GONZAR_MUNICIPAL',
@@ -6075,7 +6131,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 679 816 061',
       officialWebsiteUrl: 'https://www.caminodesantiago.gal',
     },
-    notes: '舊小學改建之公立庇護所，每年約 4 月 1 日至 11 月 1 日開放，憑朝聖護照登記入住（不可預約）。',
+    notes: '舊小學改建之公立庇護所，憑朝聖護照登記入住（不可預約）。部分指南記載 4 月 1 日至 11 月 1 日開放，Gronze 則標示全年開放，冬季前往建議先電詢確認；廚房設備主要為微波爐與冰箱。',
   },
 
   // ==========================================
@@ -6096,7 +6152,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 982 099 416',
       officialWebsiteUrl: 'https://www.albergueortiz.com',
     },
-    notes: 'Castromaior 步道旁主力庇護所（12 床上下舖＋獨立房），每年 3 月至 11 月開放，附設餐廳與露台。',
+    notes: 'Castromaior 步道旁主力庇護所（12 床上下舖＋獨立房），每年 3 月至 11 月開放，附設餐廳與露台；出發前建議先致電確認當日接待狀況（備用手機 +34 625 668 991）。',
   },
   {
     id: 'ACC_CASTROMAIOR_CASA_MARUJA',
@@ -6665,7 +6721,7 @@ export const accommodations: Accommodation[] = [
     name: 'Loop INN Hostel Santiago de Compostela',
     chineseName: 'Loop INN 聖地牙哥青年旅舍 (原拉薩爾庇護所)',
     type: 'HOSTEL',
-    priceEur: 22,
+    priceEur: 30,
     bedCount: 84,
     hasKitchen: true,
     bookingChannels: {
@@ -6673,7 +6729,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 981 585 667',
       whatsapp: '+34682158011',
     },
-    notes: '原名 Albergue La Salle，現由連鎖青年旅舍 Loop INN 接手更名營運，備有共用廚房。',
+    notes: '原名 Albergue La Salle，現由連鎖青年旅舍 Loop INN 接手更名營運，備有共用廚房；每年約 1 月中旬至 12 月中旬開放（12 月中～1 月中冬季短暫休館）。',
   },
 
   // ==========================================
@@ -6781,11 +6837,13 @@ export const accommodations: Accommodation[] = [
     priceEur: 15,
     bedCount: 32,
     hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 11],
     bookingChannels: {
       phone: '+34 616 06 60 91',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-compostela-molinaseca.html',
     },
-    notes: '梅魯埃洛河畔小徑旁，僅備微波爐無自由煮食廚房（20 床模組上下舖＋12 單人床），全年開放（市話 +34 987 45 30 57）。',
+    notes: '梅魯埃洛河畔小徑旁，僅備微波爐無自由煮食廚房（20 床模組上下舖＋12 單人床），每年 3 月至 11 月開放（冬季休館，市話 +34 987 45 30 57）。',
   },
   {
     id: 'ACC_CACABELOS_MUNICIPAL',
@@ -6904,7 +6962,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 658 064 917',
     },
-    notes: '古戰場遺址旁（26 上下舖＋私人房），每年 3 月 1 日至 11 月 30 日開放，附設 Bar-Restaurante（無客用廚房）。',
+    notes: '古戰場遺址旁（26 上下舖＋私人房），每年 3 月 1 日至 11 月 30 日開放，附設 Bar Plaza 與餐廳（無客用廚房，亦支援 Booking.com 預訂）。',
   },
   {
     id: 'ACC_MELIDE_APALPADOR',
@@ -6947,13 +7005,13 @@ export const accommodations: Accommodation[] = [
     chineseName: '聖帕約河畔傳統客棧',
     type: 'HOSTEL',
     priceEur: 49,
-    bedCount: 60,
+    bedCount: 80,
     hasKitchen: false,
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/san-paio.html',
       phone: '+34 981 888 205',
     },
-    notes: '中世紀朝聖者入聖城前淨身之溪流旁，客房溫馨整潔，附設熱鬧鄉村小酒館；純獨立套房客棧（32 間客房，無共用上下舖）。',
+    notes: '中世紀朝聖者入聖城前淨身之溪流旁，客房溫馨整潔，附設熱鬧鄉村小酒館；純獨立套房客棧（45 間獨立套房，無共用上下舖）。',
   },
   {
     id: 'ACC_RIBADISO_MILPES',
@@ -7175,9 +7233,10 @@ export const accommodations: Accommodation[] = [
     operatingStatus: 'SEASONAL',
     openMonths: [3, 12],
     bookingChannels: {
+      phone: '+34 661 633 669',
       officialWebsiteUrl: 'https://acimadolugar.com',
     },
-    notes: '位於市中心 Rúa Cima do Lugar 22（緊鄰 Xunta 公立庇護所），含 14 床宿舍與 8 間私人房，每年 3 月至 12 月開放。',
+    notes: '位於市中心 Rúa Cima do Lugar 22（緊鄰 Xunta 公立庇護所），含 14 床宿舍與 8 間私人房，每年 3 月至 12 月開放；僅提供微波爐無廚房（市話 +34 981 500 559）。',
   },
   {
     id: 'ACC_ARZUA_DEL_PEREGRINO',
@@ -7196,6 +7255,21 @@ export const accommodations: Accommodation[] = [
     notes: '位於 Rúa Ramón Franco 7（距主線約 100 公尺），提供 20 床宿舍床位（上層另有 Pensión 私人房），每年 3 月至 10 月開放，附微波爐與冰箱。',
   },
   {
+    id: 'ACC_ARZUA_CH_PILGRIM_HOSTEL',
+    waypointId: 'ARZUA',
+    name: 'CH Arzúa Pilgrim Hostel',
+    chineseName: 'CH 阿爾蘇阿朝聖青旅',
+    type: 'PRIVATE',
+    priceEur: 25,
+    bedCount: 16,
+    hasKitchen: false,
+    bookingChannels: {
+      phone: '+34 628 635 947',
+      bookingComUrl: 'https://www.booking.com/hotel/es/ch-arzua.html',
+    },
+    notes: '2026 年新開幕精品朝聖青旅（Rúa Padre Pardo 49），房價含歐陸早餐，提供附隱私簾上下舖與四人房選項，全年開放，備微波爐與冰箱（無開火爐具）。',
+  },
+  {
     id: 'ACC_SANTIAGO_MEIGA',
     waypointId: 'SANTIAGO_DE_COMPOSTELA',
     name: 'Meiga Backpackers Hostel',
@@ -7205,13 +7279,13 @@ export const accommodations: Accommodation[] = [
     bedCount: 30,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 10],
+    openMonths: [3, 11],
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/meiga-backpackers.html',
       officialWebsiteUrl: 'https://www.meigahostel.com',
       phone: '+34 981 57 08 46',
     },
-    notes: '擁有戶外綠色花園與吊床區，氣氛自由友善，世界朝聖者交流首選青旅；每年 3 月 1 日至 10 月 31 日開放（冬季休館）。',
+    notes: '擁有戶外綠色花園與吊床區，氣氛自由友善，世界朝聖者交流首選青旅；每年 3 月 1 日至 11 月 30 日開放（冬季休館）。',
   },
 
   // ==========================================
@@ -7352,7 +7426,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '聖克拉拉土坯傳統庇護所',
     type: 'PRIVATE',
     priceEur: 15,
-    bedCount: 10,
+    bedCount: 19,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 605 839 993',
@@ -7447,6 +7521,8 @@ export const accommodations: Accommodation[] = [
     priceEur: 45,
     bedCount: 10,
     hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 12],
     bookingChannels: {
       phone: '+34 987 05 38 77',
       officialWebsiteUrl: 'https://www.eltrasgudefoncebadon.com/',
@@ -7469,7 +7545,7 @@ export const accommodations: Accommodation[] = [
       whatsapp: '+34 630 728 864',
       officialWebsiteUrl: 'https://www.alberguecasadomingo.com/',
     },
-    notes: '實際位於 Palas de Rei 轄區 Ponte Campaña（距 San Xulián 約 1.1 km），提供朝聖者溫馨共餐晚餐（無自由廚房）。',
+    notes: '實際位於 Palas de Rei 轄區 Ponte Campaña（距 San Xulián 約 1.1 km，ID 沿用早期前綴但未與 PORTOMARIN 重複），參考價格 €15–17，提供朝聖者溫馨共餐晚餐（無自由廚房）。',
   },
   {
     id: 'ACC_PALAS_HORTAS',
@@ -7477,14 +7553,14 @@ export const accommodations: Accommodation[] = [
     name: 'Pensión Casa As Hortas',
     chineseName: '帕拉斯德雷花園客棧',
     type: 'HOSTEL',
-    priceEur: 75,
+    priceEur: 80,
     bedCount: 14,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 626 518 388',
       officialWebsiteUrl: 'https://pensionashortas.com/',
     },
-    notes: '2019 年翻修轉型為三星級 Pensión（7 間純獨立房無上下舖，無共用廚房），附設後院草坪與露天休息區。',
+    notes: '2019 年翻修轉型為三星級 Pensión（7 間純獨立房無上下舖，無共用廚房），參考房價 €80–115，附設後院草坪與露天休息區。',
   },
   {
     id: 'ACC_PEDROUZO_RURAL_MESON',
@@ -7542,12 +7618,12 @@ export const accommodations: Accommodation[] = [
     bedCount: 24,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 12],
+    openMonths: [3, 11],
     bookingChannels: {
       officialWebsiteUrl: 'https://www.alberguescq.com',
       phone: '+34 622 037 300',
     },
-    notes: '位於法國之路東側進城路段 Rúa da Fonte dos Concheiros 2C（距大教堂約 1.2 公里），備有共用廚房。',
+    notes: '位於法國之路東側進城路段 Rúa da Fonte dos Concheiros 2C（距大教堂約 1.2 公里），備有共用廚房；每年約 3 月中旬至 11 月上旬開放（冬季休館）。',
   },
   {
     id: 'ACC_SANTIAGO_ALDA_PORTA_REAL',
@@ -7599,6 +7675,22 @@ export const accommodations: Accommodation[] = [
     notes: '原誤植為 San Buenaventura；傳統隨喜（Donativo）含共餐晚早餐，每晚帶領朝聖者前往岩窟聖母聖殿祈福，每年 3 月中至 11 月中開放，不接受預約。',
   },
   {
+    id: 'ACC_TOSANTOS_LOS_ARANCONES',
+    waypointId: 'TOSANTOS',
+    name: 'Albergue Los Arancones',
+    chineseName: '洛斯阿蘭科內斯私立庇護所',
+    type: 'PRIVATE',
+    priceEur: 15,
+    bedCount: 16,
+    hasKitchen: false,
+    operatingStatus: 'TEMPORARILY_CLOSED',
+    lastVerifiedAt: '2026-12',
+    bookingChannels: {
+      phone: '+34 947 581 485',
+    },
+    notes: '緊鄰酒吧餐廳之私立庇護所（備用手機 +34 693 299 063），自 2023 年起於 Gronze 與 Google Maps 長期標示暫時關閉（Cerrado temporalmente），行前請務必先電洽確認是否已重啟。',
+  },
+  {
     id: 'ACC_MOLINASECA_CASA_DEL_RELOJ',
     waypointId: 'MOLINASECA',
     name: 'Casa Rural La Casa del Reloj',
@@ -7617,7 +7709,7 @@ export const accommodations: Accommodation[] = [
     id: 'ACC_PEDROUZO_CAMINO_DAS_OCAS',
     waypointId: 'CALLE',
     name: 'Albergue-Pensión Camiño das Ocas',
-    chineseName: '佩德羅烏索野鵝之路庇護所',
+    chineseName: '貝貝代羅野鵝之路庇護所',
     type: 'PRIVATE',
     priceEur: 15,
     bedCount: 30,
@@ -7628,7 +7720,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://caminodasocas.com',
       phone: '+34 648 404 780',
     },
-    notes: '實體位於 Os Penedos（距 Calle 約 2.5–3 公里、距主線約 800 公尺），每年 3/15 至 10/15 開放（冬季休館），提供上下舖床位與獨立雙人房。',
+    notes: '實體位於 Os Penedos / Bebedeiro（出 Arzúa 約 4.8 km、距 Calle 前約 2.7 km），每年 3/15 至 10/15 開放（冬季休館），提供上下舖床位與獨立雙人房。',
   },
 
   // ==========================================
@@ -7706,7 +7798,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '烏爾特雷亞現代庇護所',
     type: 'PRIVATE',
     priceEur: 16,
-    bedCount: 28,
+    bedCount: 39,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
     openMonths: [3, 10],
@@ -7810,9 +7902,10 @@ export const accommodations: Accommodation[] = [
     operatingStatus: 'SEASONAL',
     openMonths: [3, 12],
     bookingChannels: {
+      phone: '+34 661 633 669',
       officialWebsiteUrl: 'https://acimadolugar.com',
     },
-    notes: '位於市中心 Rúa Cima do Lugar 22（緊鄰 Xunta 公立庇護所），含 14 床宿舍與 8 間私人房，每年 3 月至 12 月開放。',
+    notes: '位於市中心 Rúa Cima do Lugar 22（緊鄰 Xunta 公立庇護所），含 14 床宿舍與 8 間私人房，每年 3 月至 12 月開放（備用市話 +34 981 500 559）。',
   },
   {
     id: 'ACC_NORTE_ARZUA_O_SANTO',
@@ -7820,7 +7913,7 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue O Santo',
     chineseName: '聖徒市中心庇護所',
     type: 'PRIVATE',
-    priceEur: 16,
+    priceEur: 17,
     bedCount: 25,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
@@ -7830,7 +7923,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'http://albergueosanto.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-o-santo-arzua.html',
     },
-    notes: '市中心精緻庇護所，含 22 宿舍床與 1 間 3 人房，設共用廚房，每年 3 月至 11 月中旬開放。',
+    notes: '市中心精緻庇護所，含 22 宿舍床與 1 間 3 人房，設共用廚房，每年 4 月 1 日至 11 月中旬開放。',
   },
   {
     id: 'ACC_NORTE_ARZUA_SAN_FRANCISCO',
@@ -7855,15 +7948,15 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue Amodiño',
     chineseName: '慢活時光市中心庇護所',
     type: 'PRIVATE',
-    priceEur: 16,
-    bedCount: 24,
+    priceEur: 17,
+    bedCount: 22,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 11],
+    openMonths: [4, 11],
     bookingChannels: {
       phone: '+34 697 72 07 59',
     },
-    notes: '位於市中心 Rúa do Carme 18（前身為 Albergue Da Fonte），每年 3 月至 11 月中開放，提供宿舍床位與獨立雙人房，設共用廚房。',
+    notes: '位於市中心 Rúa do Carme 18（前身為 Albergue Da Fonte），每年 4 月 1 日至 11 月中旬開放，提供宿舍床位與獨立雙人房，設共用廚房。',
   },
   {
     id: 'ACC_NORTE_ARZUA_DEL_PEREGRINO',
@@ -7880,6 +7973,23 @@ export const accommodations: Accommodation[] = [
       phone: '+34 981 500 145',
     },
     notes: '位於 Rúa Ramón Franco 7（距主線約 100 公尺），提供 20 床宿舍床位（上層另有 Pensión 私人房），每年 3 月至 10 月開放，附微波爐與冰箱。',
+  },
+  {
+    id: 'ACC_NORTE_ARZUA_A_CONDA',
+    waypointId: 'norte:arzua',
+    name: 'Albergue A Conda',
+    chineseName: '孔達私立朝聖庇護所',
+    type: 'PRIVATE',
+    priceEur: 20,
+    bedCount: 18,
+    hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [4, 10],
+    bookingChannels: {
+      phone: '+34 670 385 351',
+      officialWebsiteUrl: 'https://www.pensionvilarino.com',
+    },
+    notes: '位於 Rúa da Calexa 92（距鎮中心約 800 公尺，與 Pensión Vilariño Moscoso 共營），提供 18 床宿舍床位與共用廚房（另設獨立房），每年 4 月 1 日至 10 月 30 日開放，建議預約。',
   },
   {
     id: 'ACC_NORTE_SALCEDA_TURISTICO',
@@ -7925,8 +8035,25 @@ export const accommodations: Accommodation[] = [
     openMonths: [4, 10],
     bookingChannels: {
       phone: '+34 620 151 209',
+      officialWebsiteUrl: 'https://www.pensionalberguealborada.com',
     },
     notes: '19 世紀老宅翻修，位於步道旁（10 床宿舍＋9 床獨立房），每年 4 月中至 10 月開放，僅備微波爐與冰箱（無自炊爐具廚房，市話 +34 981 502 956）。',
+  },
+  {
+    id: 'ACC_NORTE_SALCEDA_EL_CHALET',
+    waypointId: 'norte:salceda',
+    name: 'Albergue El Chalet',
+    chineseName: '布雷亞木屋朝聖庇護所',
+    type: 'PRIVATE',
+    priceEur: 12,
+    bedCount: 20,
+    hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [4, 10],
+    bookingChannels: {
+      phone: '+34 629 693 921',
+    },
+    notes: '位於 Salceda 往 Santa Irene 之間 A Brea 聚落（距 Salceda 約 2.6 公里），每年 4 月 1 日至 10 月 31 日開放（限持朝聖護照者，備用電話 +34 659 380 723），提供 18 床宿舍與 1 間雙人房（無自炊廚房，鄰近酒吧可供餐）。',
   },
   {
     id: 'ACC_NORTE_SANTA_IRENE_MUNICIPAL',
@@ -7935,7 +8062,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '聖伊蓮娜官方公立庇護所',
     type: 'MUNICIPAL',
     priceEur: 10,
-    bedCount: 32,
+    bedCount: 36,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 981 51 13 30',
@@ -7952,12 +8079,10 @@ export const accommodations: Accommodation[] = [
     priceEur: 20,
     bedCount: 15,
     hasKitchen: false,
-    operatingStatus: 'SEASONAL',
-    openMonths: [4, 10],
     bookingChannels: {
       phone: '+34 981 51 10 00',
     },
-    notes: '公立庇護所對面之小型私立庇護所（每年 3 月底至 10 月底開放），無住客自炊廚房但提供付費共餐早晚餐與花園。',
+    notes: '公立庇護所對面之小型私立庇護所（全年開放，須事先電話預約），無住客自炊廚房但提供付費共餐早晚餐與花園。',
   },
   {
     id: 'ACC_NORTE_SANTA_IRENE_ANDAINA',
@@ -7983,14 +8108,14 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 14,
     bedCount: 24,
-    hasKitchen: true,
+    hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [3, 11],
     bookingChannels: {
       phone: '+34 690 105 299',
       officialWebsiteUrl: 'https://www.albergueruralastrar.com',
     },
-    notes: '位於 Santa Irene 距主徑約 700 公尺（提供接駁與晚餐協助），備宿舍床位與獨立房及共用廚房，每年 3 月下旬至 11 月中開放（市話 +34 981 511 463）。',
+    notes: '位於 Santa Irene 距主徑約 700 公尺（提供接駁與晚餐協助），備宿舍床位與獨立房，僅備微波爐、冰箱與簡易茶水餐具（無開火爐具），每年 3 月下旬至 11 月中開放（市話 +34 981 511 463，備用 +34 608 092 820）。',
   },
   {
     id: 'ACC_NORTE_PEDROUZO_MUNICIPAL',
@@ -8000,12 +8125,12 @@ export const accommodations: Accommodation[] = [
     type: 'MUNICIPAL',
     priceEur: 10,
     bedCount: 150,
-    hasKitchen: false,
+    hasKitchen: true,
     bookingChannels: {
       phone: '+34 686 744 055',
       officialWebsiteUrl: 'https://www.caminodesantiago.gal',
     },
-    notes: '聖地牙哥前最後一宿大型公立館（全年開放、不可預約，13:00 起現場排隊入住），廚房配備微波爐與冰箱（無廚具）。',
+    notes: '聖地牙哥前最後一宿大型公立館（全年開放，2022 年翻新；不可預約，13:00 起現場排隊入住），廚房備有爐台、微波爐與冰箱但無鍋具餐具（備用電話 +34 649 880 954）。',
   },
   {
     id: 'ACC_NORTE_PEDROUZO_PORTA_SANTIAGO',
@@ -8054,8 +8179,9 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 981 511 371',
       officialWebsiteUrl: 'https://www.alberguecruceirodepedrouzo.com',
+      bookingComUrl: 'https://www.booking.com/hotel/es/albergue-spa-cruceiro-de-pedrouzo.html',
     },
-    notes: '備 94 床大型容量、共用廚房與付費 SPA／三溫暖設施，旺季訂房重要據點。',
+    notes: '備 94 床大型容量、共用廚房與付費 SPA／三溫暖設施（淡季 €14／旺季 7–9 月 €16，備用手機 +34 629 518 204），旺季訂房重要據點。',
   },
   {
     id: 'ACC_NORTE_PEDROUZO_MIRADOR',
@@ -8143,7 +8269,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.albergueotero.com',
       phone: '+34 671 663 374',
     },
-    notes: '位於鎮內之核心私立朝聖庇護所。',
+    notes: '位於鎮公所旁之核心私立朝聖庇護所，每年 3 月中至 11 月底開放（冬季休館）；僅備微波爐與冰箱（無完整爐火廚房）。',
   },
   {
     id: 'ACC_NORTE_PEDROUZO_ESPIRITU_XACOBEO',
@@ -8152,12 +8278,47 @@ export const accommodations: Accommodation[] = [
     chineseName: '雅各精神前哨庇護所',
     type: 'PRIVATE',
     priceEur: 18,
-    bedCount: 32,
-    hasKitchen: false,
+    bedCount: 50,
+    hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [4, 10],
     bookingChannels: {
-      phone: '+34 679 180 792',
+      phone: '+34 620 63 52 84',
+      officialWebsiteUrl: 'https://espirituxacobeo.com/',
     },
-    notes: '位於 O Pedrouzo 東側前哨聚落 A Rúa（距鎮中心約 1.5 公里），僅備微波爐與冰箱（無完整爐具廚房），旺季床位充足之緩衝據點。',
+    notes: '位於 O Pedrouzo 東側前哨聚落 A Rúa（距鎮中心約 1.5 公里），備 32 床宿舍與 3 間獨立房（合計約 50 床），設 2 間完整共用廚房（電磁爐、微波爐與冰箱），每年 4 月至 10 月對散客開放（冬季僅接預約團體）。',
+  },
+  {
+    id: 'ACC_NORTE_PEDROUZO_AZUL_CIELO',
+    waypointId: 'norte:o-pedrouzo',
+    name: 'Hostel Azul Cielo',
+    chineseName: '藍天朝聖青旅',
+    type: 'PRIVATE',
+    priceEur: 17,
+    bedCount: 38,
+    hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 10],
+    bookingChannels: {
+      phone: '+34 604 092 576',
+    },
+    notes: '位於 Av. de Lugo 28，每年 3 月 1 日至 10 月 31 日開放（參考價 €16–19），備微波爐與冰箱（無完整開火爐具），支援 Booking.com 線上預訂。',
+  },
+  {
+    id: 'ACC_NORTE_PEDROUZO_KAMPAOH_CASTINEIRO',
+    waypointId: 'norte:o-pedrouzo',
+    name: 'Camping Peregrino O Castiñeiro (Kampaoh O Pedrouzo)',
+    chineseName: '栗樹林朝聖營地庇護所 (Kampaoh)',
+    type: 'PRIVATE',
+    priceEur: 13,
+    bedCount: 112,
+    hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [4, 10],
+    bookingChannels: {
+      phone: '+34 981 197 125',
+    },
+    notes: 'Gronze 與 REAT 登錄之季節性營地住宿（每年 4 月至 10 月開放，備用手機 +34 626 624 720），提供木平台預搭帳篷床位（無自炊廚房），支援 Kampaoh 官網與 Booking.com 預訂。',
   },
   {
     id: 'ACC_NORTE_AMENAL_HOTEL',
@@ -8219,7 +8380,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.hotelgarcas.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/garces-lavacolla.html',
     },
-    notes: '歷史淨身溪流畔經典 1 星級飯店（共 61 間客房，距步道約 100 公尺），進大教堂最後衝刺前的舒適休憩處。',
+    notes: '歷史淨身溪流畔經典 1 星級飯店（合計 61 床，約 30 餘間客房，距步道約 100 公尺），進大教堂最後衝刺前的舒適休憩處。',
   },
   {
     id: 'ACC_NORTE_LAVACOLLA_ALBERGUE',
@@ -8251,6 +8412,7 @@ export const accommodations: Accommodation[] = [
     hasKitchen: true,
     bookingChannels: {
       phone: '+34 681 075 647',
+      officialWebsiteUrl: 'https://albergueafabrica.com/',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-a-fabrica-santiago-de-compostela.html',
     },
     notes: 'Lavacolla 僅有兩間私立庇護所之一（距路線約 80 公尺），全年開放且配備共用廚房與隔簾床位。',
@@ -8268,7 +8430,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 981 888 205',
       bookingComUrl: 'https://www.booking.com/hotel/es/san-paio.html',
     },
-    notes: '純獨立套房客棧（32 間客房，無共用上下舖），附設傳統小酒館。',
+    notes: '純獨立套房客棧（32 間客房，無共用上下舖），附設傳統小酒館。⚠️ Gronze 目前標示 Cerrado，惟 Google Maps 與 Booking.com 仍正常開放預訂；近年旅客評論指出訂房對接偶有疏失，入住前建議致電確認。',
   },
   {
     id: 'ACC_NORTE_LAVACOLLA_DOROTEA',
@@ -8277,13 +8439,13 @@ export const accommodations: Accommodation[] = [
     chineseName: '多羅泰亞平價客棧',
     type: 'HOSTEL',
     priceEur: 50,
-    bedCount: 18,
+    bedCount: 36,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 619 424 969',
       bookingComUrl: 'https://www.booking.com/hotel/es/pension-dorotea-santiago-de-compostela1.html',
     },
-    notes: '位於 Lavacolla 中心步徑旁，純獨立套房無上下舖（雙人房 €50–55 起）。',
+    notes: '位於 Lavacolla 中心步徑旁，純獨立套房無上下舖（共 18 間獨立套房，雙人房 €50 起、三人房 €75、四人房 €80）。',
   },
   {
     id: 'ACC_NORTE_MONTE_DO_GOZO_PUBLICO',
@@ -8313,7 +8475,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.montedogozo.com',
       phone: '+34 881 25 53 86',
     },
-    notes: '歡喜山園區下方大型私立複合基地（逾 620 床），可線上預約；無自煮廚房（提供微波爐、餐廳與自助早餐）。',
+    notes: '歡喜山園區下方大型私立複合基地（逾 620 床，另含近百間獨立雙人／四人房 €60 起），可線上預約；無自煮廚房（提供微波爐、餐廳與自助早餐）。',
   },
   {
     id: 'ACC_NORTE_MONTE_GOZO_XOAN_PAULO_II',
@@ -8345,7 +8507,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 981 571 488',
       officialWebsiteUrl: 'https://www.caminodesantiago.gal/recurso/280380519/',
     },
-    notes: 'Xunta de Galicia 公立網絡駐聖地牙哥庇護所（位於北方/法國之路東側進城路段，距大教堂 3.3 公里），全年開放、不可預約；廚房僅設微波爐與冰箱（無廚具，13:00–22:00 報到）。',
+    notes: 'Xunta de Galicia 公立網絡駐聖地牙哥庇護所（位於北方/法國之路東側進城路段，距大教堂 3.3 公里），全年開放、不可預約（最長限住 3 晚）；廚房僅設微波爐與冰箱（無廚具，13:00–22:00 報到）。',
   },
   {
     id: 'ACC_NORTE_SANTIAGO_FIN_DEL_CAMINO',
@@ -8371,21 +8533,21 @@ export const accommodations: Accommodation[] = [
     chineseName: '小修院壯麗歷史朝聖庇護所',
     type: 'PRIVATE',
     priceEur: 20,
-    bedCount: 200,
+    bedCount: 256,
     hasKitchen: true,
     bookingChannels: {
       phone: '+34 881 031 768',
       officialWebsiteUrl: 'https://seminariomenorsantiago.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-seminario-menor.es.html',
     },
-    notes: '總主教區小修院建築改設，座落 Belvís 公園山丘（200 床含大型宿舍與單人房），備有共用廚房。',
+    notes: '總主教區小修院建築改設，座落 Belvís 公園山丘（256 床含大型宿舍與單人房），備有共用廚房。',
   },
   {
     id: 'ACC_NORTE_SANTIAGO_SEMINARIO_MAYOR',
     waypointId: 'norte:santiago',
     name: 'Hospedería San Martín Pinario / Seminario Mayor',
     chineseName: '聖馬丁皮納里奧古修道院朝聖者旅館',
-    type: 'HOSTEL',
+    type: 'PAROCHIAL',
     priceEur: 35,
     bedCount: 80,
     hasKitchen: false,
@@ -8455,6 +8617,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '聖帕約德安特阿爾塔雷斯修道院客棧',
     type: 'PAROCHIAL',
     priceEur: 35,
+    bedCount: 30,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 981 560 623',
@@ -8484,14 +8647,16 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue Santiago Km.0',
     chineseName: '零公里朝聖者庇護所',
     type: 'PRIVATE',
-    priceEur: 22,
+    priceEur: 26,
     bedCount: 52,
     hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 12],
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/santiago-km-0-santiago-de-compostela.html',
       phone: '+34 881 974 992',
     },
-    notes: '位於 Rúa das Carretas 11（19 世紀歷史建築翻修），緊鄰朝聖者辦公室與大教堂（備用 +34 604 029 410）。',
+    notes: '位於 Rúa das Carretas 11（19 世紀歷史建築翻修），緊鄰朝聖者辦公室與大教堂；每年 3 月 1 日至 12 月 9 日開放（冬季僅接預約團體，備用 +34 604 029 410）。',
   },
   {
     id: 'ACC_NORTE_SANTIAGO_AZABACHE',
@@ -8503,12 +8668,12 @@ export const accommodations: Accommodation[] = [
     bedCount: 20,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
-    openMonths: [2, 10],
+    openMonths: [2, 11],
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-azabache-santiago-de-compostela.html',
       phone: '+34 981 071 254',
     },
-    notes: '位於 Rúa Azabachería 15，距大教堂僅 50 公尺，小規模 4–6 人宿舍安靜舒適。',
+    notes: '位於 Rúa Azabachería 15，距大教堂僅 50 公尺，每年 2 月 1 日至 11 月 30 日開放，小規模 4–6 人宿舍安靜舒適。',
   },
   {
     id: 'ACC_NORTE_SANTIAGO_LA_ESTACION',
@@ -8525,6 +8690,37 @@ export const accommodations: Accommodation[] = [
       phone: '+34 981 594 624',
     },
     notes: '近火車與巴士轉運站，每年 3 月至 10 月開放，備有共用廚房。',
+  },
+  {
+    id: 'ACC_NORTE_SANTIAGO_A_FONTE',
+    waypointId: 'norte:santiago',
+    name: 'Albergue A Fonte de Compostela',
+    chineseName: '孔波斯特拉之泉庇護所 (原 Acuario)',
+    type: 'PRIVATE',
+    priceEur: 18,
+    bedCount: 30,
+    hasKitchen: true,
+    bookingChannels: {
+      phone: '+34 604 019 115',
+    },
+    notes: '位於東側進城走廊 Rúa Estocolmo 172–174（前身為 Albergue Acuario，現更名由新團隊接手營運），全年開放（建議預約，備用電話 +34 881 290 468），備有共用廚房與無障礙設施。',
+  },
+  {
+    id: 'ACC_NORTE_SANTIAGO_LA_ESTRELLA',
+    waypointId: 'norte:santiago',
+    name: 'Albergue La Estrella de Santiago',
+    chineseName: '聖地牙哥之星庇護所',
+    type: 'PRIVATE',
+    priceEur: 18,
+    bedCount: 24,
+    hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 11],
+    bookingChannels: {
+      phone: '+34 617 882 529',
+      officialWebsiteUrl: 'https://www.laestrelladesantiago.es',
+    },
+    notes: '位於東側進城主軸 Rúa dos Concheiros 36–38（距大教堂約 1 公里），提供隱私隔間式上下舖床位，每年 3 月至 11 月中旬開放（備用電話 +34 881 973 926）。',
   },
 
   // ==========================================
@@ -8544,7 +8740,7 @@ export const accommodations: Accommodation[] = [
       whatsapp: '+351962150991',
       officialWebsiteUrl: 'https://www.albergueperegrinosporto.pt/',
     },
-    notes: '位於 Rua Barão de Forrester 954，由仁愛之家與志工協辦，專收持朝聖護照者，全年開放、附完整廚房與單車停放區。',
+    notes: '位於 Rua Barão de Forrester 954，由仁愛之家與志工協辦，專收持朝聖護照者，全年開放、附完整廚房與單車停放區（2027 年 4 月起預計調漲至 €22）。',
   },
   {
     id: 'ACC_PORT_PORTO_VIA_PORTUS_CALE',
@@ -8660,12 +8856,26 @@ export const accommodations: Accommodation[] = [
     chineseName: '星星之家朝聖庇護所',
     type: 'PRIVATE',
     priceEur: 21,
-    bedCount: 20,
+    bedCount: 8,
     hasKitchen: true,
     bookingChannels: {
       phone: '+351 934 473 861',
     },
-    notes: '位於 Fajozes（距主線約 2.6 公里），全年開放，提供上下舖床位與獨立房，備自炊廚房與花園。',
+    notes: '位於 Fajozes（RNAL 131033/AL，距主線約 2.6 公里），全年開放，提供 4 床共用宿舍與 2 間獨立房（合計約 8 床），備自炊廚房與花園。',
+  },
+  {
+    id: 'ACC_PORT_VILARINHO_REFUGIO_DE_VILARINHO',
+    waypointId: 'portugues:vilarinho',
+    name: 'Refúgio de Peregrinos de Vilarinho',
+    chineseName: '維拉里尼奧公立朝聖庇護所',
+    type: 'MUNICIPAL',
+    priceEur: 0,
+    bedCount: 4,
+    hasKitchen: true,
+    bookingChannels: {
+      phone: '+351 252 661 610',
+    },
+    notes: '公立免費／隨喜庇護所，位於學校庭院內（單室 4 床），需於營業時間向 Farmácia Rei 藥局或對面酒吧借取鑰匙（衛浴位於室外），備簡易小廚房。⚠️ 近年朝聖者回饋衛生與床墊維護不佳，僅作滿床應急選項，優先推薦同村 Casa da Laura 或 Casa Família Vidal。',
   },
   {
     id: 'ACC_PORT_VILARINHO_ALBERGUE_CASA_DA',
@@ -8674,7 +8884,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '勞拉之家朝聖庇護所',
     type: 'PRIVATE',
     priceEur: 17,
-    bedCount: 13,
+    bedCount: 17,
     hasKitchen: false,
     bookingChannels: {
       phone: '+351917767307',
@@ -8817,7 +9027,7 @@ export const accommodations: Accommodation[] = [
     name: 'Casa da Ana Boutique Guest House',
     chineseName: '安娜之家精品客棧',
     type: 'HOSTEL',
-    priceEur: 55,
+    priceEur: 75,
     bedCount: 14,
     hasKitchen: false,
     bookingChannels: {
@@ -8833,12 +9043,12 @@ export const accommodations: Accommodation[] = [
     chineseName: '雷科萊塔之家市立庇護所',
     type: 'MUNICIPAL',
     priceEur: 5,
-    bedCount: 42,
+    bedCount: 41,
     hasKitchen: true,
     bookingChannels: {
       phone: '+351 253 137 075',
     },
-    notes: '市立朝聖庇護所（42 床），固定收費 €5，備完整自炊廚房、洗烘衣機與簡易補給站，不接受預約（備用手機 +351 935 136 811）。',
+    notes: '市立朝聖庇護所（41 床），固定收費 €5，備完整自炊廚房、洗烘衣機與簡易補給站，不接受預約（備用手機 +351 935 136 811）。',
   },
   {
     id: 'ACC_PORT_VITORINO_DOS_PIAES_ALBERGUE_CASA_DA',
@@ -8862,13 +9072,13 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue O Caminheiro',
     chineseName: '行者朝聖庇護所（Facha）',
     type: 'PRIVATE',
-    priceEur: 20,
-    bedCount: 13,
+    priceEur: 15,
+    bedCount: 10,
     hasKitchen: true,
     bookingChannels: {
       phone: '+351 965 639 957',
     },
-    notes: '位於 Facha 區 Lugar do Sobreiro（距主線 50 公尺），全年開放，提供約 13 床合宿與雙人房，備自炊廚房、洗衣設備與簡易早餐。',
+    notes: '位於 Facha 區 Lugar do Sobreiro（距主線 50 公尺），全年開放，提供 10 床合宿與獨立房（含簡易早餐約 €15～€20），備自炊廚房與洗衣設備。',
   },
   {
     id: 'ACC_PORT_PONTE_DE_LIMA_ALBERGUE_DE_PERE',
@@ -8944,6 +9154,7 @@ export const accommodations: Accommodation[] = [
     openMonths: [4, 10],
     bookingChannels: {
       phone: '+351 932 313 851',
+      whatsapp: '+351 932 313 851',
       officialWebsiteUrl: 'https://www.botarota.pt/',
     },
     notes: '位於翻越 Labruja 山口下山後之 Paredes de Coura 市 Agualonga 村（距 Rubiães 約 2.1 km），季節性營運（4–10 月），備有自炊廚房、花園吊床與單車停放區。',
@@ -8990,7 +9201,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+351962830024',
     },
-    notes: '床位配備隱私簾、插座與閱讀燈（共用床位 €15 起，另有獨立房），備有自炊廚房與夏季戶外泳池，可預約。',
+    notes: '床位配備隱私簾、插座與閱讀燈（共用床位 €15 起，另有獨立房），備有自炊廚房與夏季戶外泳池，可預約（冬季關閉共用床位，僅提供獨立客房，行前須電聯確認）。',
   },
   {
     id: 'ACC_PORT_RUBIAES_ALBERGUE_CONSTANTINO',
@@ -9093,10 +9304,12 @@ export const accommodations: Accommodation[] = [
     priceEur: 8,
     bedCount: 49,
     hasKitchen: true,
+    operatingStatus: 'TEMPORARILY_CLOSED',
+    lastVerifiedAt: '2026-12',
     bookingChannels: {
       phone: '+351961168501',
     },
-    notes: '瓦倫薩市政公立庇護所（49 床，約 €8），全年開放，限持朝聖者護照現場排隊登記（不可預約），備有自炊廚房、洗烘衣機與花園。',
+    notes: '瓦倫薩市政公立庇護所（49 床，約 €8），限持朝聖者護照現場排隊登記（不可預約），備有自炊廚房、洗烘衣機與花園；⚠️ 瓦倫薩市府公告自 2026-11-27 起封館進行「Este é o Caminho 2.0」翻修工程，預計 2027 年重新開放。',
   },
   {
     id: 'ACC_PORT_VALENCA_VALENCA_GUESTHOUSE',
@@ -9109,6 +9322,7 @@ export const accommodations: Accommodation[] = [
     hasKitchen: true,
     bookingChannels: {
       phone: '+351928142906',
+      whatsapp: '+351928142906',
       officialWebsiteUrl: 'https://valencaguesthouse.com/',
     },
     notes: 'Gronze 收錄之朝聖者友善旅宿（距步道約 500 公尺），提供 4 人混宿上下舖與獨立雙人房（含早餐），備有共用廚房、小泳池與單車停放區。',
@@ -11144,6 +11358,7 @@ export const accommodations: Accommodation[] = [
     hasKitchen: true,
     bookingChannels: {
       phone: '+351 222 011 977',
+      whatsapp: '+351966299636',
       officialWebsiteUrl: 'https://www.beingportohostel.com/',
     },
     notes: '位於里貝拉舊城區（RNAL 23970/AL），家庭式精品青旅，附共用廚房與床位收納櫃。',
@@ -11173,7 +11388,7 @@ export const accommodations: Accommodation[] = [
     bedCount: 72,
     hasKitchen: true,
     bookingChannels: {
-      phone: '+351 962 748 748',
+      phone: '+351 910 605 669',
       officialWebsiteUrl: 'https://www.travelandlivehostel.com/',
     },
     notes: '位於市中心 Bolhão 市場旁（RNAL 66409/AL），設有兩座共用廚房與露台，限 18 歲以上成人入住。',
@@ -11214,7 +11429,7 @@ export const accommodations: Accommodation[] = [
     name: 'Alojamento Oporto Suites',
     chineseName: '波多機場套房民宿',
     type: 'HOSTEL',
-    priceEur: 55,
+    priceEur: 75,
     bedCount: 12,
     hasKitchen: true,
     bookingChannels: {
@@ -11303,7 +11518,7 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 15,
     bedCount: 15,
-    hasKitchen: false,
+    hasKitchen: true,
     bookingChannels: {
       phone: '+351253852611',
     },
@@ -11318,13 +11533,11 @@ export const accommodations: Accommodation[] = [
     priceEur: 23,
     bedCount: 15,
     hasKitchen: false,
-    operatingStatus: 'SEASONAL',
-    openMonths: [3, 10],
     bookingChannels: {
       phone: '+351962916441',
       officialWebsiteUrl: 'https://casasagreshostel.com/',
     },
-    notes: '每年 3～10 月季節性開放（距離主線約 200 公尺），提供 8 床上下舖宿舍（€23 含早餐）及 4 間獨立房，可加購晚餐（€12），無自炊廚房。',
+    notes: '全年開放（距離主線約 200 公尺；戶外按摩浴池僅 3～10 月開放，冬季入住建議先致電確認），提供 8 床上下舖宿舍（€23 含早餐）及 4 間獨立房，可加購晚餐（€12），無自炊廚房。',
   },
   {
     id: 'ACC_PORT_VITORINO_DOS_PIAES_CASA_O_ESTABULO_DE_VALINHAS',
@@ -11335,11 +11548,13 @@ export const accommodations: Accommodation[] = [
     priceEur: 15,
     bedCount: 10,
     hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 10],
     bookingChannels: {
       phone: '+351961050955',
       bookingComUrl: 'https://www.booking.com/hotel/pt/esta-bulo-de-valinhas.html',
     },
-    notes: '主線旁鄉村旅宿，提供朝聖者共用床位（€15）與獨立雙人房（€43+）。備有設備齊全之共用廚房，並提供共融晚餐與飲品販賣機；支援 Booking.com 預訂。',
+    notes: '主線旁鄉村旅宿，每年 3/25–10/25 開放且週日公休（冬季休館），提供朝聖者共用床位（€15）與獨立雙人房（€43+）。備有設備齊全之共用廚房，並提供共融晚餐與飲品販賣機；支援 Booking.com 預訂。',
   },
   {
     id: 'ACC_PORT_LABRUJA_CASA_DA_VALADA',
@@ -11366,9 +11581,8 @@ export const accommodations: Accommodation[] = [
     hasKitchen: true,
     bookingChannels: {
       phone: '+351967656435',
-      officialWebsiteUrl: 'https://casadochafariz.com/',
     },
-    notes: '位於 Labruja 步道旁，備有自炊廚房、花園與共餐晚餐服務，房間數少強烈建議提前電話或官網預約。',
+    notes: '位於 Labruja 步道旁（RNAL 112626/AL），備有自炊廚房、花園與共餐晚餐服務，房間數少強烈建議提前電話預約。',
   },
   {
     id: 'ACC_PORT_LABRUJA_CASA_DO_OLIVAL',
@@ -17978,6 +18192,7 @@ export const accommodations: Accommodation[] = [
     openMonths: [3, 11],
     bookingChannels: {
       officialWebsiteUrl: 'https://www.alberguecruceirodepedrouzo.com',
+      bookingComUrl: 'https://www.booking.com/hotel/es/albergue-spa-cruceiro-de-pedrouzo.html',
       phone: '+34 981 511 371',
     },
     notes: 'O Pedrouzo 大型且設施齊全之私立庇護所，每年 3/1 至 11 月中下旬開放（冬季休館），備用手機 +34 629 518 204。',
@@ -17997,7 +18212,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.albergueotero.com',
       phone: '+34 671 663 374',
     },
-    notes: '位於鎮內之核心私立朝聖庇護所。',
+    notes: '位於鎮公所旁之核心私立朝聖庇護所，每年 3 月中至 11 月底開放（冬季休館）；僅備微波爐與冰箱（無完整爐火廚房）。',
   },
   {
     id: 'ACC_PEDROUZO_REM',
@@ -18014,7 +18229,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://alberguerem.es',
       phone: '+34 981 510 407',
     },
-    notes: '位於主鎮核心區的大型私立庇護所，備有共用廚房（手機 +34 673 381 721）。',
+    notes: '位於主鎮核心區的大型私立庇護所，僅設簡易餐茶區（備微波爐、冰箱與洗碗機，無開火爐具），每年 3 月至 10 月開放（手機 +34 673 381 721）。',
   },
   {
     id: 'ACC_PEDROUZO_PENSION_ARCA',
@@ -18029,7 +18244,23 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.pensionarca.com',
       phone: '+34 981 511 437',
     },
-    notes: '純獨立房無上下舖（7 間客房），為當地代表性平價客棧選配（手機 +34 657 888 594）。',
+    notes: '純獨立房無上下舖（7 間客房），設共用廚房與花園；為當地代表性平價客棧選配，淡旺季單人房約 €45 起、雙人房約 €55 起（手機 +34 657 888 594）。',
+  },
+  {
+    id: 'ACC_PEDROUZO_AZUL_CIELO',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 10],
+    waypointId: 'O_PEDROUZO',
+    name: 'Hostel Azul Cielo',
+    chineseName: '藍天朝聖青旅',
+    type: 'PRIVATE',
+    priceEur: 17,
+    bedCount: 38,
+    hasKitchen: false,
+    bookingChannels: {
+      phone: '+34 604 092 576',
+    },
+    notes: '位於 Av. de Lugo 28，每年 3 月 1 日至 10 月 31 日開放（參考價 €16–19），備微波爐與冰箱（無完整開火爐具），支援 Booking.com 線上預訂。',
   },
   {
     id: 'ACC_AMENAL_KM15',
@@ -18038,13 +18269,13 @@ export const accommodations: Accommodation[] = [
     chineseName: '15 公里處救援民宿',
     type: 'HOSTEL',
     priceEur: 45,
-    bedCount: 16,
+    bedCount: 8,
     hasKitchen: false,
     bookingChannels: {
       officialWebsiteUrl: 'https://www.pensionkm15.com',
       phone: '+34 981 814 300',
     },
-    notes: '純獨立房無上下舖，房間數少建議提早預訂；Amenal 無任何 Albergue，為步道正線上關鍵救援點。',
+    notes: '純獨立房無上下舖（共 4 間獨立房），房間數極少建議提早預訂；Amenal 無任何 Albergue，為步道正線上關鍵救援點。',
   },
   {
     id: 'ACC_AMENAL_CHE',
@@ -18053,13 +18284,13 @@ export const accommodations: Accommodation[] = [
     chineseName: '切氏朝聖客棧',
     type: 'HOSTEL',
     priceEur: 40,
-    bedCount: 20,
+    bedCount: 24,
     hasKitchen: false,
     bookingChannels: {
       officialWebsiteUrl: 'https://www.pensionche.com',
       phone: '+34 981 81 43 67',
     },
-    notes: '純獨立房無上下舖，距步道約 500 公尺，提供 Amenal 稀缺平價過夜選擇，建議提早預訂。',
+    notes: '純獨立房無上下舖（12 間以上獨立客房，單人約 €35 起、雙人約 €45 起），距步道約 500 公尺，附季節室外泳池，建議提早預訂。',
   },
   {
     id: 'ACC_LAVACOLLA_A_FABRICA',
@@ -18160,27 +18391,29 @@ export const accommodations: Accommodation[] = [
     type: 'MUNICIPAL',
     priceEur: 10,
     bedCount: 80,
-    hasKitchen: true,
+    hasKitchen: false,
     bookingChannels: {
       officialWebsiteUrl: 'https://www.caminodesantiago.gal/recurso/280380519/',
       phone: '+34 981 571 488',
     },
-    notes: 'Xunta de Galicia 公立網絡（Rede Pública）駐聖地牙哥公立庇護所，全年開放，限持朝聖護照者入住（最多 3 晚），距大教堂 3.3 公里。',
+    notes: 'Xunta de Galicia 公立網絡（Rede Pública）駐聖地牙哥公立庇護所，全年開放，限持朝聖護照者入住（最多 3 晚），距大教堂 3.3 公里；僅備微波爐與冰箱（無烹飪爐具與鍋具）。',
   },
   {
     id: 'ACC_SANTIAGO_KM0',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 12],
     waypointId: 'SANTIAGO_DE_COMPOSTELA',
     name: 'Albergue Santiago Km.0',
     chineseName: '零公里朝聖者庇護所',
     type: 'PRIVATE',
-    priceEur: 22,
+    priceEur: 26,
     bedCount: 52,
-    hasKitchen: true,
+    hasKitchen: false,
     bookingChannels: {
       bookingComUrl: 'https://www.booking.com/hotel/es/santiago-km-0-santiago-de-compostela.html',
       phone: '+34 881 974 992',
     },
-    notes: '位於 Rúa das Carretas 11（19 世紀歷史建築翻修），緊鄰朝聖者辦公室與大教堂（備用 +34 604 029 410）。',
+    notes: '位於 Rúa das Carretas 11（19 世紀歷史建築翻修），緊鄰朝聖者辦公室與大教堂；每年 3 月 1 日至 12 月 9 日開放（冬季僅接預約團體），僅備微波爐與冰箱（無電磁爐或明火爐具，備用 +34 604 029 410）。',
   },
   {
     id: 'ACC_SANTIAGO_AZABACHE',
@@ -18190,14 +18423,15 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 25,
     bedCount: 20,
-    hasKitchen: true,
+    hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [2, 10],
     bookingChannels: {
+      officialWebsiteUrl: 'https://albergueazabache.com',
       bookingComUrl: 'https://www.booking.com/hotel/es/albergue-azabache-santiago-de-compostela.html',
       phone: '+34 981 071 254',
     },
-    notes: '位於 Rúa Azabachería 15，距大教堂僅 50 公尺，小規模 4–6 人宿舍安靜舒適。',
+    notes: '位於 Rúa Azabachería 15，距大教堂僅 50 公尺，小規模 4–6 人宿舍安靜舒適；每年 2 月 1 日至 10 月 31 日開放，僅備微波爐、冰箱與烤麵包機（無煮食爐具）。',
   },
   {
     id: 'ACC_SANTIAGO_SAN_PAIO_ANTEALTARES',
@@ -18206,6 +18440,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '聖帕約德安特阿爾塔雷斯修道院客棧',
     type: 'PAROCHIAL',
     priceEur: 35,
+    bedCount: 30,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 981 560 623',
@@ -18220,26 +18455,31 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 20,
     bedCount: 30,
-    hasKitchen: true,
+    hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [3, 10],
     bookingChannels: {
+      officialWebsiteUrl: 'https://alberguelaestacion.com',
       phone: '+34 981 594 624',
     },
-    notes: '近火車與巴士轉運站，每年 3 月至 10 月開放，備有共用廚房（同步支援葡萄牙之路與法國之路終點）。',
+    notes: '近火車與巴士轉運站，每年 3 月底至 10 月底開放散客（冬季僅接預約團體），僅備微波爐、冰箱與電熱水壺（無明火或電磁爐具，同步支援葡萄牙之路與法國之路終點）。',
   },
   {
     id: 'ACC_SANTIAGO_SIXTOS',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 10],
     waypointId: 'SANTIAGO_DE_COMPOSTELA',
     name: 'Albergue SIXTOs no Caminho',
     chineseName: 'SIXTOs 朝聖者設計庇護所',
     type: 'PRIVATE',
     priceEur: 22,
+    bedCount: 42,
     hasKitchen: false,
     bookingChannels: {
-      phone: '+34 682 721 194',
+      phone: '+34 881 067 936',
+      whatsapp: '+34682721194',
     },
-    notes: '法國之路進城段 Rúa da Fonte dos Concheiros 2A，配備隱私床簾床位，無單車停放空間（備用電話 +34 881 067 936）。',
+    notes: '法國之路進城段 Rúa da Fonte dos Concheiros 2A，共 42 床（含隱私床簾上下舖與私人雙人房），每年 3 月 1 日至 10 月 31 日開放（冬季休館）；僅備微波爐與大冰箱（無爐具），無單車停放空間。',
   },
   {
     id: 'ACC_SANTIAGO_FOGAR_TEODOMIRO',
@@ -18249,11 +18489,11 @@ export const accommodations: Accommodation[] = [
     type: 'PRIVATE',
     priceEur: 16,
     bedCount: 24,
-    hasKitchen: true,
+    hasKitchen: false,
     bookingChannels: {
       phone: '+34 881 092 981',
     },
-    notes: '距大教堂約 300 公尺，18 世紀石屋翻修，備有共用廚房。',
+    notes: '距大教堂約 300 公尺，18 世紀石屋翻修，僅備微波爐與冰箱（無傳統電磁爐／明火爐具）。',
   },
   {
     id: 'ACC_SANTIAGO_LINARES',
@@ -18262,14 +18502,17 @@ export const accommodations: Accommodation[] = [
     chineseName: '利納雷斯舊城區庇護所',
     type: 'PRIVATE',
     priceEur: 18,
-    hasKitchen: true,
+    bedCount: 14,
+    hasKitchen: false,
     bookingChannels: {
       phone: '+34 981 943 253',
     },
-    notes: '位於舊城區 Rúa da Algalia de Abaixo 34，距大教堂約 300 公尺，備有簡易共用廚房。',
+    notes: '位於舊城區 Rúa da Algalia de Abaixo 34，距大教堂約 300 公尺，共 14 床共用宿舍（6 床與 8 床房型），僅備微波爐、冰箱與電熱水壺（無煮食爐具）。',
   },
   {
     id: 'ACC_SANTIAGO_DREAM_IN_SANTIAGO',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 10],
     waypointId: 'SANTIAGO_DE_COMPOSTELA',
     name: 'Albergue Dream in Santiago',
     chineseName: '聖地牙哥之夢現代庇護所',
@@ -18278,9 +18521,58 @@ export const accommodations: Accommodation[] = [
     bedCount: 68,
     hasKitchen: true,
     bookingChannels: {
+      officialWebsiteUrl: 'https://dreaminsantiago.com',
       phone: '+34 981 943 208',
     },
-    notes: '位於法國之路進城段 Rúa de San Lázaro 81，現代化隔間床位，備有共用廚房與花園。',
+    notes: '位於法國之路進城段 Rúa de San Lázaro 81，現代化隔間床位，備有共用廚房與花園；每年 3 月 1 日至 10 月 31 日開放（冬季休館）。',
+  },
+  {
+    id: 'ACC_SANTIAGO_LA_CREDENCIAL',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 11],
+    waypointId: 'SANTIAGO_DE_COMPOSTELA',
+    name: 'Albergue La Credencial',
+    chineseName: '朝聖護照庇護所',
+    type: 'PRIVATE',
+    priceEur: 18,
+    bedCount: 36,
+    hasKitchen: true,
+    bookingChannels: {
+      phone: '+34 639 966 704',
+      officialWebsiteUrl: 'https://lacredencial.es',
+    },
+    notes: '位於法國之路進城核心路段 Rúa da Fonte dos Concheiros 13（距大教堂約 1.6 公里），設免費共用廚房，每年 3 月至 11 月開放（冬季僅接預約團體，備用市話 +34 981 068 083）。',
+  },
+  {
+    id: 'ACC_SANTIAGO_SANTOS',
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 11],
+    waypointId: 'SANTIAGO_DE_COMPOSTELA',
+    name: 'Albergue Santos',
+    chineseName: '桑托斯朝聖者庇護所',
+    type: 'PRIVATE',
+    priceEur: 21,
+    bedCount: 26,
+    hasKitchen: false,
+    bookingChannels: {
+      phone: '+34 881 169 386',
+    },
+    notes: '位於法國之路進城段 Rúa dos Concheiros 48（2021 年開幕），提供 24 床上下舖與 1 間雙人房，每年 3 月至 11 月開放（冬季休館），僅備微波爐、冰箱與咖啡機（備用手機 +34 676 582 840）。',
+  },
+  {
+    id: 'ACC_SANTIAGO_SANTO_SANTIAGO',
+    waypointId: 'SANTIAGO_DE_COMPOSTELA',
+    name: 'Albergue Santo Santiago',
+    chineseName: '聖桑托朝聖庇護所',
+    type: 'PRIVATE',
+    priceEur: 18,
+    bedCount: 40,
+    hasKitchen: false,
+    bookingChannels: {
+      phone: '+34 657 402 403',
+      officialWebsiteUrl: 'https://elsantosantiago.com',
+    },
+    notes: '位於 San Lázaro / Fontiñas 區 Rúa do Valiño 3–5 主線上（參考價 €15–22），無煮食廚房僅備微波爐、冰箱與咖啡機，支援 Booking.com 預訂。',
   },
   {
     id: 'ACC_VILLAVA_OBEL',
@@ -18434,7 +18726,9 @@ export const accommodations: Accommodation[] = [
     priceEur: 18,
     bedCount: 43,
     hasKitchen: false,
+    operatingStatus: 'OPEN',
     bookingChannels: {
+      officialWebsiteUrl: 'https://hostalrurallapatadeoca.com/',
       phone: '+34 948 378 457',
       whatsapp: '+34622018929',
     },
@@ -18465,12 +18759,12 @@ export const accommodations: Accommodation[] = [
     priceEur: 0,
     bedCount: 16,
     hasKitchen: true,
-    operatingStatus: 'SEASONAL',
-    openMonths: [4, 10],
+    operatingStatus: 'TEMPORARILY_CLOSED',
+    lastVerifiedAt: '2026-12',
     bookingChannels: {
       phone: '+34 941 417 067',
     },
-    notes: '位於 Calle del Sol 教堂旁，傳統隨喜奉獻（Donativo），主要於旺季作為公立庇護所滿床時之溢流備援；官方與協會名錄顯示冬季常態關閉，冬季過夜務必事前致電確認。',
+    notes: '位於 Calle del Sol 教堂旁，傳統隨喜奉獻（Donativo）。FEACS 官方名錄標記為關閉（cerrado）且 Gronze 已未收錄，僅少數紀錄列為公立庇護所滿房或冬休時之臨時備用，行前務必事前致電確認。',
   },
   {
     id: 'ACC_CIRUENA_VICTORIA',
@@ -18484,9 +18778,10 @@ export const accommodations: Accommodation[] = [
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
     bookingChannels: {
+      officialWebsiteUrl: 'https://www.casavictoriarural.com/',
       phone: '+34 941 42 61 05',
     },
-    notes: '位於 C/ San Andrés, 10，每年 4/1 至 10/31 開放（冬季休館），備有共用廚房與花園（手機 +34 628 98 33 51）。',
+    notes: '位於 C/ San Andrés, 10，每年 4/1 至 10/31 開放（冬季休館），備有餐廳酒吧、微波爐茶水區與花園（手機 +34 628 98 33 51）。',
   },
   {
     id: 'ACC_GRANON_JACOBEA',
@@ -18495,8 +18790,9 @@ export const accommodations: Accommodation[] = [
     chineseName: '聖雅各鄉村民宿',
     type: 'HOSTEL',
     priceEur: 50,
-    bedCount: 6,
+    bedCount: 8,
     hasKitchen: true,
+    operatingStatus: 'OPEN',
     bookingChannels: {
       phone: '+34 639 511 861',
     },
@@ -18511,6 +18807,7 @@ export const accommodations: Accommodation[] = [
     priceEur: 48,
     bedCount: 12,
     hasKitchen: true,
+    operatingStatus: 'OPEN',
     bookingChannels: {
       officialWebsiteUrl: 'https://casaruralalpargateria.es',
       phone: '+34 686 040 884',
@@ -18526,6 +18823,7 @@ export const accommodations: Accommodation[] = [
     priceEur: 48,
     bedCount: 17,
     hasKitchen: true,
+    operatingStatus: 'OPEN',
     bookingChannels: {
       officialWebsiteUrl: 'https://pensionivis.es',
       phone: '+34 643 68 33 94',
@@ -18541,6 +18839,7 @@ export const accommodations: Accommodation[] = [
     priceEur: 15,
     bedCount: 18,
     hasKitchen: true,
+    operatingStatus: 'OPEN',
     bookingChannels: {
       officialWebsiteUrl: 'https://laplazuelaverde.es',
       phone: '+34 654 301 152',
@@ -18574,11 +18873,12 @@ export const accommodations: Accommodation[] = [
     priceEur: 15,
     bedCount: 14,
     hasKitchen: false,
-    lastVerifiedAt: '2026-11',
+    operatingStatus: 'TEMPORARILY_CLOSED',
+    lastVerifiedAt: '2026-12',
     bookingChannels: {
       phone: '+34 947 43 03 20',
     },
-    notes: '由鄰近 Papasol 團隊營運之小型傳統庇護所；近年 Gronze 主頁已未列入且黃頁曾顯暫閉，開放狀態較不穩定，前往前務必先致電確認。',
+    notes: '由鄰近 Papasol 團隊營運並共用電話；Gronze.com 專頁明確標記「Cerrado」並自主要清單下架，近年開放狀態不穩定，前往前務必致電確認（若滿 36 個月仍未重開將評估移除）。',
   },
   {
     id: 'ACC_TARDAJOS_CASA_BELI',
@@ -18655,9 +18955,9 @@ export const accommodations: Accommodation[] = [
     bedCount: 20,
     hasKitchen: true,
     bookingChannels: {
-      phone: '+34 979 888 041',
+      phone: '+34 620 818 867',
     },
-    notes: '馬爾他騎士團管理之鎮立公立庇護所，傳統隨喜（Donativo，建議 €10–€11 含早餐），4/1–10/31 開放，無障礙友善，不可預約（手機 +34 620 818 867）。',
+    notes: '馬爾他騎士團管理之鎮立公立庇護所，傳統隨喜（Donativo，建議 €10–€11 含早餐），4/1–10/31 開放，無障礙友善，不可預約（市政廳 +34 979 888 041）。',
   },
   {
     id: 'ACC_VILLALCAZAR_LAS_CANTIGAS',
@@ -18697,6 +18997,8 @@ export const accommodations: Accommodation[] = [
     priceEur: 15,
     bedCount: 30,
     hasKitchen: false,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 10],
     bookingChannels: {
       phone: '+34 600 845 108',
     },
@@ -18778,12 +19080,26 @@ export const accommodations: Accommodation[] = [
       phone: '+34 987 302 019',
       officialWebsiteUrl: 'https://plazahostal.es/',
     },
-    notes: '位於 Avda. Astorga, 96 步道旁中心，純獨立房無上下舖（手機 +34 666 042 560）。',
+    notes: '位於 Avda. Astorga, 96 步道旁中心，純獨立房無上下舖（共 9 間獨立房，手機 +34 666 042 560）。',
+  },
+  {
+    id: 'ACC_VIRGEN_CAMINO_LE_VELO',
+    waypointId: 'VIRGEN_DEL_CAMINO',
+    name: 'Albergue Turístico Le Velo',
+    chineseName: '樂維洛旅遊庇護所',
+    type: 'PRIVATE',
+    priceEur: 25,
+    bedCount: 14,
+    hasKitchen: true,
+    bookingChannels: {
+      phone: '+34 609 728 470',
+    },
+    notes: '卡斯提亞-雷昂官署立案私立旅遊庇護所（14 床，分為 4 人與 6 人房），位於 Avda. Astorga, 78，備有簡易廚房與單車停放區，全年彈性開放並可預約（房價採浮動定價）。',
   },
   {
     id: 'ACC_SAN_MARTIN_MUNICIPAL',
     operatingStatus: 'TEMPORARILY_CLOSED',
-    lastVerifiedAt: '2026-11',
+    lastVerifiedAt: '2026-12',
     waypointId: 'SAN_MARTIN_DEL_CAMINO',
     name: 'Albergue Municipal de Peregrinos de San Martín del Camino',
     chineseName: '聖馬丁德爾卡米諾公立庇護所',
@@ -18794,7 +19110,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 659 283 916',
     },
-    notes: '市政公立庇護所（Santa Marina del Rey 鎮公所所有）。2024–2025 年執行第一期整修，2026 年 4 月決標第二期工程持續關閉整修中（Gronze 標註 Cerrado temporalmente por obras，未滿 3 年保護期），出發前請務必確認是否已重新開放。',
+    notes: '市政公立庇護所（Santa Marina del Rey 鎮公所所有）。2024–2025 年執行第一期整修，2026 年初核定逾 €339,000 全面翻修標案持續關閉整修中（Gronze 標註 Cerrado temporalmente por obras，截至 2026-12 未滿 3 年保護期），出發前請務必確認是否已重新開放。',
   },
   {
     id: 'ACC_SAN_MARTIN_VIEIRA',
@@ -18849,7 +19165,7 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_MOLINASECA_SAN_ROQUE',
     operatingStatus: 'TEMPORARILY_CLOSED',
-    lastVerifiedAt: '2026-11',
+    lastVerifiedAt: '2026-12',
     waypointId: 'MOLINASECA',
     name: 'Albergue Municipal / Parroquial San Roque',
     chineseName: '聖洛克公立堂區庇護所',
@@ -18860,7 +19176,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 600 50 10 30',
     },
-    notes: '屬蓬費拉達聖橡樹聖殿體系管理（約 19 床）；Molinaseca 鎮公所官網與近年指南標註暫時關閉（Cerrado temporalmente），出發前務必先聯繫確認是否已重開。',
+    notes: '屬蓬費拉達聖橡樹聖殿體系管理（約 19 床）；Molinaseca 鎮公所官網與 Gronze 截至 2026-12 仍標註暫時關閉（Cerrado temporalmente），出發前務必先聯繫確認是否已重開。',
   },
   {
     id: 'ACC_TRABADELO_MUNICIPAL',
@@ -18871,12 +19187,12 @@ export const accommodations: Accommodation[] = [
     chineseName: '特拉巴德洛公立朝聖庇護所',
     type: 'MUNICIPAL',
     priceEur: 10,
-    bedCount: 36,
+    bedCount: 23,
     hasKitchen: false,
     bookingChannels: {
-      phone: '+34 687 82 79 87',
+      phone: '+34 638 75 27 05',
     },
-    notes: '鎮立平價公立庇護所，僅備微波爐無煮食爐具與冰箱；每年約 3 月底至 11 月初開放（冬季休館，備用 +34 638 752 705）。',
+    notes: '鎮立平價公立庇護所，僅備微波爐無煮食爐具與冰箱；每年約 3 月底至 11 月初開放（冬季休館，鎮公所原電話 +34 687 82 79 87）。',
   },
   {
     id: 'ACC_TRABADELO_PARROQUIAL',
@@ -18989,14 +19305,12 @@ export const accommodations: Accommodation[] = [
     chineseName: '波希米亞隨喜庇護所',
     type: 'PRIVATE',
     priceEur: 0,
-    bedCount: 13,
+    bedCount: 10,
     hasKitchen: false,
-    operatingStatus: 'SEASONAL',
-    openMonths: [3, 11],
     bookingChannels: {
       phone: '+34 722 233 486',
     },
-    notes: '傳統隨喜接待（Donativo，含素食共餐）；每年 3 至 11 月開放（冬季休館，且週五至週日公休），僅限徒步朝聖者，出發前務必電話確認。',
+    notes: '傳統隨喜接待（Donativo，含素食與純素共餐）；全年開放（聖誕節期間除外，且每週五至週日固定公休），不收單車僅限徒步朝聖者，出發前務必電話確認。',
   },
   {
     id: 'ACC_HOSPITAL_ORBIGO_SAN_MIGUEL',
@@ -19064,7 +19378,7 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_FONCEBADON_MONTE_IRAGO',
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 12],
+    openMonths: [3, 11],
     waypointId: 'FONCEBADON',
     name: 'Albergue Monte Irago',
     chineseName: '伊拉戈山私立庇護所',
@@ -19075,7 +19389,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 655 32 96 67',
     },
-    notes: '高山村知名私立庇護所（旺季含強制共餐約 €27），僅備微波爐冰箱；每年 3 月 20 日至 12 月 15 日開放。',
+    notes: '高山村知名私立庇護所（旺季含強制共餐約 €27），僅備微波爐冰箱；每年 3 月 21 日至 11 月 9 日開放（冬季休館）。',
   },
   {
     id: 'ACC_FONCEBADON_EL_CONVENTO',
@@ -19101,13 +19415,13 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue-Hostal La Posada del Druida',
     chineseName: '德魯伊客棧庇護所',
     type: 'PRIVATE',
-    priceEur: 16,
+    priceEur: 17,
     bedCount: 30,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 696 82 01 36',
     },
-    notes: '含 20 張上下舖床位與獨立房，附設餐館；每年 4 月至 11 月開放（冬季休館，市話 +34 987 05 39 28）。',
+    notes: '含 20 張上下舖床位與獨立房，附設餐館；每年 3 月至 10 月開放（冬季休館，市話 +34 987 05 39 28）。',
   },
   {
     id: 'ACC_MOLINASECA_SENOR_OSO',
@@ -19132,13 +19446,13 @@ export const accommodations: Accommodation[] = [
     chineseName: '加利西亞女郎庇護所',
     type: 'PRIVATE',
     priceEur: 13,
-    bedCount: 30,
+    bedCount: 50,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 680 91 71 09',
       officialWebsiteUrl: 'https://hostallagallega.es/',
     },
-    notes: '鎮中心高評價私立庇護所（另設獨立房），僅備微波爐與冰箱無開火爐具，一樓設有酒吧餐廳（市話 +34 987 54 94 76）。',
+    notes: '鎮中心高評價私立庇護所（共 50 床含 29 床宿舍＋獨立房，2 月宿舍區偶有休整但客棧照常服務），僅備微波爐與冰箱無開火爐具，一樓設有酒吧餐廳（市話 +34 987 54 94 76）。',
   },
   {
     id: 'ACC_CACABELOS_SAINT_JAMES_WAY',
@@ -19146,7 +19460,7 @@ export const accommodations: Accommodation[] = [
     name: 'Albergue-Hostal Saint James Way',
     chineseName: '聖雅各之道客棧庇護所',
     type: 'PRIVATE',
-    priceEur: 20,
+    priceEur: 22,
     bedCount: 28,
     hasKitchen: false,
     bookingChannels: {
@@ -19164,10 +19478,12 @@ export const accommodations: Accommodation[] = [
     priceEur: 12,
     bedCount: 32,
     hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 1],
     bookingChannels: {
       phone: '+34 987 56 65 29',
     },
-    notes: '全年開放之高口碑私立庇護所，備有共用廚房與寬敞空間（手機 +34 620 32 93 86）。',
+    notes: '全年開放唯 2 月固定休館之高口碑私立庇護所（冬季須提前預約），備有共用廚房與寬敞空間（手機 +34 620 32 93 86）。',
   },
   {
     id: 'ACC_TRABADELO_CAMINO_LEYENDA',
@@ -19234,12 +19550,12 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_LAS_HERRERIAS_CASA_LIXA',
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 12],
+    openMonths: [3, 11],
     waypointId: 'LAS_HERRERIAS',
     name: 'Albergue-Pensión Casa Lixa',
     chineseName: '利沙之家客棧庇護所',
     type: 'PRIVATE',
-    priceEur: 15,
+    priceEur: 18,
     bedCount: 42,
     hasKitchen: false,
     bookingChannels: {
@@ -19251,18 +19567,18 @@ export const accommodations: Accommodation[] = [
   {
     id: 'ACC_LA_FABA_RINCON_BIERZO',
     operatingStatus: 'SEASONAL',
-    openMonths: [4, 11],
+    openMonths: [3, 11],
     waypointId: 'LA_FABA',
     name: 'Albergue El Rincón del Bierzo',
     chineseName: '比耶爾索角落庇護所',
     type: 'PRIVATE',
-    priceEur: 14,
+    priceEur: 13.5,
     bedCount: 13,
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 608 162 511',
     },
-    notes: '山腰聚落私立庇護所（11 宿舍床＋1 間雙人房），附設酒吧餐廳；每年 4 月至 11 月開放（冬季休館）。',
+    notes: '山腰聚落私立庇護所（11 宿舍床＋1 間雙人房 €35），附設酒吧餐廳；每年 3 月中至 11 月中開放（冬季休館，Email: csv26.cs@gmail.com）。',
   },
   {
     id: 'ACC_GONZAR_HOSTERIA',
@@ -19279,7 +19595,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 982 154 878',
       officialWebsiteUrl: 'https://www.hosteriadegonzar.com',
     },
-    notes: '含 20 宿舍床位與 13 間私人房，附設餐廳；每年 3 月 1 日至 12 月初開放（冬季休館，手機 +34 689 609 407）。',
+    notes: '含 20 宿舍床位與 13 間私人房，附設餐廳，支援 Booking.com 預訂；每年 3 月 1 日至 12 月初開放（冬季休館，手機 +34 689 609 407）。',
   },
   {
     id: 'ACC_MELIDE_MELIDE',
@@ -19296,7 +19612,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 627 901 552',
       officialWebsiteUrl: 'https://www.alberguemelide.com',
     },
-    notes: '隱私 Box 隔間床位，備有自由共用廚房與電動單車充電；每年 2 月 5 日至 11 月 30 日開放。',
+    notes: '隱私 Box 隔間床位，備有自由共用廚房（以微波爐與冰箱為主，廚具較簡便）與電動單車充電，支援 Booking.com 預訂；每年 2 月 5 日至 11 月 30 日開放。',
   },
   {
     id: 'ACC_MELIDE_ALFONSO_II',
@@ -19312,7 +19628,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 608 604 850',
     },
-    notes: '位於原始之路匯入端，僅備微波爐、冰箱與餐具（無正式煮食爐具）；每年 4 月至 12 月 20 日開放（市話 +34 981 506 454）。',
+    notes: '位於原始之路匯入端，僅備微波爐、冰箱與餐具（無正式煮食爐具），支援 Booking.com 預訂；每年 4 月至 12 月 20 日開放（市話 +34 981 506 454）。',
   },
   {
     id: 'ACC_MELIDE_EZEQUIEL',
@@ -19496,7 +19812,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '同行手作共餐庇護所',
     type: 'PRIVATE',
     priceEur: 40,
-    bedCount: 12,
+    bedCount: 10,
     hasKitchen: false,
     operatingStatus: 'SEASONAL',
     openMonths: [4, 10],
