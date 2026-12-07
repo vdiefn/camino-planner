@@ -11,6 +11,7 @@ import {
   BookOpen,
   CloudSun,
   CalendarDays,
+  BarChart3,
   ChevronDown,
   Menu,
 } from 'lucide-vue-next'
@@ -227,12 +228,12 @@ function handleTabClick(tab: TabType) {
                   to="/weather"
                   :aria-current="isGuideActive('/weather') ? 'page' : undefined"
                   :class="[
-                    active || isGuideActive('/weather') ? 'bg-teal-50 text-teal-700' : 'text-slate-700',
+                    active || isGuideActive('/weather') ? 'bg-rose-50 text-rose-700' : 'text-slate-700',
                     isGuideActive('/weather') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >
-                  <CloudSun class="w-4 h-4 text-teal-600 shrink-0" />
+                  <CloudSun class="w-4 h-4 text-rose-600 shrink-0" />
                   <span>{{ $t('nav.weatherLong') }}</span>
                 </LocaleLink>
               </MenuItem>
@@ -241,13 +242,27 @@ function handleTabClick(tab: TabType) {
                   to="/calendar"
                   :aria-current="isGuideActive('/calendar') ? 'page' : undefined"
                   :class="[
-                    active || isGuideActive('/calendar') ? 'bg-amber-50 text-amber-800' : 'text-slate-700',
+                    active || isGuideActive('/calendar') ? 'bg-sky-50 text-sky-700' : 'text-slate-700',
                     isGuideActive('/calendar') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >
-                  <CalendarDays class="w-4 h-4 text-amber-600 shrink-0" />
+                  <CalendarDays class="w-4 h-4 text-sky-600 shrink-0" />
                   <span>{{ $t('nav.calendarLong') }}</span>
+                </LocaleLink>
+              </MenuItem>
+              <MenuItem v-slot="{ active }">
+                <LocaleLink
+                  to="/stats"
+                  :aria-current="isGuideActive('/stats') ? 'page' : undefined"
+                  :class="[
+                    active || isGuideActive('/stats') ? 'bg-amber-50 text-amber-700' : 'text-slate-700',
+                    isGuideActive('/stats') ? 'font-semibold' : '',
+                    'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
+                  ]"
+                >
+                  <BarChart3 class="w-4 h-4 text-amber-500 shrink-0" />
+                  <span>{{ $t('nav.statsLong') }}</span>
                 </LocaleLink>
               </MenuItem>
               <MenuItem v-slot="{ active }">
@@ -255,12 +270,12 @@ function handleTabClick(tab: TabType) {
                   to="/faq"
                   :aria-current="isGuideActive('/faq') ? 'page' : undefined"
                   :class="[
-                    active || isGuideActive('/faq') ? 'bg-sky-50 text-sky-700' : 'text-slate-700',
+                    active || isGuideActive('/faq') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700',
                     isGuideActive('/faq') ? 'font-semibold' : '',
                     'flex items-center gap-2.5 px-3 py-2 text-xs rounded-lg transition-colors cursor-pointer',
                   ]"
                 >
-                  <HelpCircle class="w-4 h-4 text-sky-600 shrink-0" />
+                  <HelpCircle class="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>{{ $t('nav.faqLong') }}</span>
                 </LocaleLink>
               </MenuItem>
