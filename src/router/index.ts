@@ -78,7 +78,7 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
   },
   packing: {
     'zh-TW': {
-      title: '朝聖之路裝備清單與負重計算機 (10% 體重法則) | Camino Plan',
+      title: '朝聖之路裝備清單：重量試算與打包指南 | Camino Plan',
       description:
         '科學化朝聖者背包負重計算機，嚴格把關 10% 體重負重警戒線，內建九大必備裝備分類與減重避坑指南。',
       keywords:
@@ -154,7 +154,7 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
   },
   weather: {
     'zh-TW': {
-      title: '朝聖之路幾月去？過往天氣與四季降雨月曆查詢 | Camino Plan',
+      title: '朝聖之路天氣查詢：各路線歷史氣溫與降雨月曆 | Camino Plan',
       description:
         '依西班牙 AEMET 與葡萄牙 IPMA 1991–2020 官方區域測站統計，比較法國之路、葡萄牙之路、北方之路與世界盡頭各月份溫度與降雨變化，快速找出最適合你的出發月份。',
       keywords:
@@ -274,7 +274,7 @@ const router = createRouter({
           name: 'packing',
           component: HomeView,
           meta: {
-            title: '朝聖之路裝備清單與負重計算機 (10% 體重法則) | Camino Plan',
+            title: '朝聖之路裝備清單：重量試算與打包指南 | Camino Plan',
             description:
               '科學化朝聖者背包負重計算機，嚴格把關 10% 體重負重警戒線，內建九大必備裝備分類與減重避坑指南。',
           },

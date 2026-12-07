@@ -3,7 +3,7 @@ import type { GuideArticle } from "./types";
 export const bestSeasonsGuide: GuideArticle = {
   slug: "best-seasons",
   category: "route-strategy",
-  title: "2027 聖年朝聖之路適合月份：5月/9月最佳出發時機與四季降雨比較",
+  title: "朝聖之路適合月份：幾月去最好？四季氣候與人潮比較",
   titleEn: "When to Walk the Camino de Santiago: Seasonal Weather & Best Months",
   subtitle:
     "比較春、夏、秋、冬四季氣溫、降雨、人潮與庇護所營運狀況，了解不同季節的徒步優勢與風險，找出最適合你的出發月份。",
