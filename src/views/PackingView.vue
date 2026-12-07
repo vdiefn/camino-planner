@@ -12,6 +12,7 @@ import {
   GripVertical,
   MessageCircleWarning,
   Printer,
+  BookOpen,
 } from "lucide-vue-next";
 import { usePackingStore } from "@/stores/packing";
 import type { PackingCategory, PackingItem } from "@/types/camino";
@@ -23,7 +24,7 @@ import ConfirmModal from "@/components/common/ConfirmModal.vue";
 import TipsModal from "@/components/common/TipsModal.vue";
 import { useStickySidebar } from "@/composables/useStickySidebar";
 import GoogleAd from "@/components/common/GoogleAd.vue";
-import EditorialGuideSection from "@/components/common/EditorialGuideSection.vue";
+import EditorialGuideDrawer from "@/components/common/EditorialGuideDrawer.vue";
 
 const { t, tm } = useI18n();
 const packingStore = usePackingStore();
@@ -294,6 +295,8 @@ function getCategoryStats(catId: PackingCategory) {
 const isResetModalOpen = ref(false);
 // 紙本清單預覽與列印對話框狀態控制
 const isPrintModalOpen = ref(false);
+// 右側打包攻略抽屜狀態控制
+const isGuideDrawerOpen = ref(false);
 
 function handleConfirmReset() {
   packingStore.resetToDefaults();
@@ -343,6 +346,17 @@ onUnmounted(() => {
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
+            @click="isGuideDrawerOpen = true"
+            class="text-xs border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-800 text-slate-600 px-2 sm:px-2.5 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1 sm:gap-1.5"
+            :title="t('packing.guideBtn')"
+          >
+            <BookOpen class="w-3.5 h-3.5 text-amber-500" />
+            <span class="sm:hidden">{{ t('packing.guideShort') }}</span>
+            <span class="hidden sm:inline">{{ t('packing.guideBtn') }}</span>
+          </button>
+
+          <button
+            type="button"
             @click="isPrintModalOpen = true"
             class="text-xs border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-800 text-slate-600 px-2 sm:px-2.5 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1 sm:gap-1.5"
             :title="t('packing.printList')"
@@ -350,16 +364,6 @@ onUnmounted(() => {
             <Printer class="w-3.5 h-3.5 text-slate-500" />
             <span class="sm:hidden">{{ t('packing.print') }}</span>
             <span class="hidden sm:inline">{{ t('packing.printList') }}</span>
-          </button>
-
-          <button
-            type="button"
-            @click="isCustomModalOpen = true"
-            class="text-xs border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-800 text-slate-500 px-2 sm:px-3 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1 sm:gap-1.5"
-          >
-            <PlusCircle class="w-3.5 h-3.5" />
-            <span class="sm:hidden">{{ t('packing.add') }}</span>
-            <span class="hidden sm:inline">{{ t('packing.addItem') }}</span>
           </button>
 
           <button
@@ -595,8 +599,17 @@ onUnmounted(() => {
         <div
           class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-2.5"
         >
-          <div>
+          <div class="flex items-center justify-between gap-2">
             <span class="text-sm sm:text-base font-medium text-slate-800">{{ t('packing.categoryFilter') }}</span>
+            <button
+              type="button"
+              @click="isCustomModalOpen = true"
+              class="text-xs border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-800 text-slate-600 px-2.5 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+            >
+              <PlusCircle class="w-3.5 h-3.5 text-slate-500" />
+              <span class="sm:hidden">{{ t('packing.add') }}</span>
+              <span class="hidden sm:inline">{{ t('packing.addItem') }}</span>
+            </button>
           </div>
 
           <div class="flex flex-wrap gap-1.5">
@@ -727,12 +740,9 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-
-      <!-- 裝備打包原則與實戰攻略（提升頁面文字深度） -->
-      <EditorialGuideSection i18n-prefix="editorial.packingGuide" />
     </div>
 
-    <!-- 彈窗群 -->
+    <!-- 彈窗與右側攻略抽屜群 -->
     <AddCustomItemModal
       :is-open="isCustomModalOpen"
       :custom-categories="existingCustomCategories"
@@ -802,6 +812,13 @@ onUnmounted(() => {
       :is-open="isPrintModalOpen"
       :categories="sortedActiveCategories"
       @close="isPrintModalOpen = false"
+    />
+
+    <!-- 右側裝備打包攻略抽屜 -->
+    <EditorialGuideDrawer
+      :is-open="isGuideDrawerOpen"
+      i18n-prefix="editorial.packingGuide"
+      @close="isGuideDrawerOpen = false"
     />
   </div>
 </template>

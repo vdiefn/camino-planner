@@ -152,6 +152,22 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       keywords: 'Privacy Policy, local storage privacy, Camino Plan terms',
     },
   },
+  stats: {
+    'zh-TW': {
+      title: '各國每年朝聖人數統計與歷年趨勢 | Camino Plan',
+      description:
+        '整理西班牙聖地牙哥朝聖者辦公室（Oficina del Peregrino）歷年官方統計，依年份查看各國人數排行，或對比最多 5 國的歷年朝聖人數變化與聖年趨勢。',
+      keywords:
+        '朝聖之路人數統計, 各國朝聖人數, 台灣人朝聖之路人數, Camino de Santiago statistics, Oficina del Peregrino, 2027聖年',
+    },
+    en: {
+      title: 'Camino de Santiago Pilgrim Statistics by Country & Year | Camino Plan',
+      description:
+        'Explore official Camino de Santiago Compostela statistics by year and country. Compare annual country rankings, international share, and multi-year trends.',
+      keywords:
+        'Camino de Santiago statistics, pilgrim numbers by country, Oficina del Peregrino, Compostela stats, Holy Year 2027',
+    },
+  },
   weather: {
     'zh-TW': {
       title: '朝聖之路天氣查詢：各路線歷史氣溫與降雨月曆 | Camino Plan',
@@ -354,6 +370,11 @@ const router = createRouter({
           path: 'calendar',
           name: 'calendar',
           component: () => import('@/views/CalendarView.vue'),
+        },
+        {
+          path: 'stats',
+          name: 'stats',
+          component: () => import('@/views/StatsView.vue'),
         },
         {
           path: 'about',
