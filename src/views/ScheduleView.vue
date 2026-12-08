@@ -27,6 +27,7 @@ import {
   MessageCircleWarning,
   Coffee,
   Printer,
+  X,
 } from "lucide-vue-next";
 
 const scheduleStore = useScheduleStore();
@@ -509,6 +510,14 @@ const updateSidebarLayout = () => {
 // 行程期間撞期的假日與宗教節慶彙整
 const itineraryCalendarMatches = computed(() =>
   summarizeItineraryEvents(scheduleStore.currentRouteId, scheduleStore.stages),
+);
+
+const isCalendarBannerDismissed = ref(false);
+watch(
+  () => [scheduleStore.currentRouteId, scheduleStore.config.startDate],
+  () => {
+    isCalendarBannerDismissed.value = false;
+  },
 );
 
 const calendarLinkQuery = computed(() => {
@@ -1025,47 +1034,52 @@ onUnmounted(() => {
       <div class="lg:col-span-8 space-y-3 sm:space-y-4">
         <!-- 行程期間朝聖日曆撞期總覽橫條 -->
         <div
-          class="rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm"
-          :class="
-            itineraryCalendarMatches.some((m) => m.event.severity === 'critical')
-              ? 'border-rose-200 bg-rose-50/70 text-rose-950'
-              : itineraryCalendarMatches.length > 0
-                ? 'border-amber-200 bg-amber-50/70 text-amber-950'
-                : 'border-slate-200 bg-white text-slate-700'
-          "
+          v-if="itineraryCalendarMatches.length > 0 && !isCalendarBannerDismissed"
+          class="rounded-xl border border-rose-200 bg-white text-slate-700 px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-3 text-xs sm:text-sm"
         >
-          <div class="flex items-start sm:items-center gap-2">
+          <div class="flex items-start sm:items-center gap-2 min-w-0">
             <Calendar
               class="w-4 h-4 shrink-0 mt-0.5 sm:mt-0"
               :class="
                 itineraryCalendarMatches.some((m) => m.event.severity === 'critical')
                   ? 'text-rose-600'
-                  : itineraryCalendarMatches.length > 0
-                    ? 'text-amber-600'
-                    : 'text-slate-500'
+                  : 'text-amber-600'
               "
             />
-            <span v-if="itineraryCalendarMatches.length > 0">
-              {{
-                isEnglish
-                  ? `${itineraryCalendarMatches.length} holiday / festival overlap(s) during your trip (first on Day ${itineraryCalendarMatches[0]?.dayIndex}: ${itineraryCalendarMatches[0]?.event.titleEn}).`
-                  : `行程期間共遇到 ${itineraryCalendarMatches.length} 項假日／節慶提醒（首筆於 Day ${itineraryCalendarMatches[0]?.dayIndex}：${itineraryCalendarMatches[0]?.event.title}）。`
-              }}
-            </span>
-            <span v-else>
-              {{
-                isEnglish
-                  ? 'No major Spanish/Portuguese holiday overlaps detected for this start date.'
-                  : '目前出發日期區間未撞到西班牙或葡萄牙重大國定假日與大型慶典。'
-              }}
+            <span class="leading-relaxed">
+              <template v-if="isEnglish">
+                <strong class="font-bold text-slate-900">{{ itineraryCalendarMatches.length }}</strong>
+                holiday or festival during your trip — tap a badge or open the
+                <LocaleLink
+                  :to="{ path: '/calendar', query: calendarLinkQuery }"
+                  class="font-semibold text-slate-900 hover:text-slate-600 transition-colors"
+                >
+                  Camino Calendar
+                </LocaleLink>
+                for details
+              </template>
+              <template v-else>
+                行程期間遇到
+                <strong class="font-bold text-slate-900">{{ itineraryCalendarMatches.length }}</strong>
+                項假日／節日，可點擊標籤或前往
+                <LocaleLink
+                  :to="{ path: '/calendar', query: calendarLinkQuery }"
+                  class="font-semibold text-slate-900 hover:text-slate-600 transition-colors"
+                >
+                  朝聖日曆
+                </LocaleLink>
+                查看詳情
+              </template>
             </span>
           </div>
-          <LocaleLink
-            :to="{ path: '/calendar', query: calendarLinkQuery }"
-            class="inline-flex items-center gap-1 font-semibold text-amber-800 hover:text-amber-950 whitespace-nowrap shrink-0 underline-offset-2 hover:underline"
+          <button
+            type="button"
+            @click="isCalendarBannerDismissed = true"
+            :aria-label="isEnglish ? 'Dismiss notice' : '關閉提醒'"
+            class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0"
           >
-            <span>{{ isEnglish ? 'Open Camino Calendar' : '查看完整朝聖日曆' }}</span>
-          </LocaleLink>
+            <X class="w-4 h-4" />
+          </button>
         </div>
 
         <!-- 每日分段卡片清單與那一天之精準提醒 -->
