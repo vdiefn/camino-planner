@@ -1,4 +1,5 @@
 import type { PackingCategory, PackingItem } from '@/types/camino'
+import { buildBomCsv } from '@/utils/csvHelper'
 
 export interface PackingExportMeta {
   backpackWeightKg: number
@@ -85,4 +86,58 @@ export function generatePackingTextChecklist(
   )
 
   return lines.join('\n')
+}
+
+/**
+ * 產生 Excel 相容之 UTF-8 BOM CSV 裝備清單
+ */
+export function generatePackingCsv(
+  items: PackingItem[],
+  categories: CategoryInfo[],
+  locale = 'zh-TW'
+): string {
+  const isEn = locale === 'en'
+  const checkedItems = items.filter((item) => item.isChecked)
+
+  const itemsByCategory = new Map<string, PackingItem[]>()
+  for (const item of checkedItems) {
+    const list = itemsByCategory.get(item.category) || []
+    list.push(item)
+    itemsByCategory.set(item.category, list)
+  }
+
+  const headers = isEn
+    ? ['Category', 'Item', 'Qty', 'Unit Weight (g)', 'Total Weight (g)', 'Carry Mode']
+    : ['分類', '裝備名稱', '數量', '單件重量 (g)', '總重量 (g)', '攜帶方式']
+
+  const rows: (string | number)[][] = [headers]
+
+  for (const cat of categories) {
+    const catItems = itemsByCategory.get(cat.id)
+    if (!catItems || catItems.length === 0) continue
+
+    for (const item of catItems) {
+      const qty = item.quantity ?? 1
+      const totalWeight = item.unitWeightGrams * qty
+      const itemName = isEn ? item.englishName || item.chineseName : item.chineseName
+      const carryMode = item.isWornOnBody
+        ? isEn
+          ? 'Worn on Body'
+          : '穿在身上'
+        : isEn
+          ? 'In Backpack'
+          : '放入背包'
+
+      rows.push([
+        cat.label,
+        itemName,
+        qty,
+        item.unitWeightGrams,
+        totalWeight,
+        carryMode,
+      ])
+    }
+  }
+
+  return buildBomCsv(rows)
 }

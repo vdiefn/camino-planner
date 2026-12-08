@@ -8,9 +8,11 @@ import {
   TransitionChild,
 } from '@headlessui/vue'
 import { Printer, Copy, Check, X, AlertCircle } from 'lucide-vue-next'
+import ExportPrintMenu from '@/components/common/ExportPrintMenu.vue'
 import { usePackingStore } from '@/stores/packing'
 import type { PackingCategory, PackingItem } from '@/types/camino'
-import { generatePackingTextChecklist } from '@/utils/packingExport'
+import { generatePackingTextChecklist, generatePackingCsv } from '@/utils/packingExport'
+import { downloadCsvFile } from '@/utils/csvHelper'
 import { usePrint } from '@/composables/usePrint'
 
 interface CategoryInfo {
@@ -149,6 +151,20 @@ async function handleCopyText() {
   }
 }
 
+// 下載 Excel 相容 CSV 裝備清單
+function handleDownloadExcel() {
+  const translatedCategories = groupedCategories.value.map((g) => ({
+    id: g.id,
+    label: g.label,
+  }))
+  const csv = generatePackingCsv(checkedItems.value, translatedCategories, locale.value)
+  const todayStr = new Date().toISOString().split('T')[0]
+  const fileName = locale.value === 'en'
+    ? `camino-packing-list-${todayStr}.csv`
+    : `朝聖之路裝備負重清單-${todayStr}.csv`
+  downloadCsvFile(csv, fileName)
+}
+
 /**
  * 原生標準列印實作：
  * 採用 usePrint 動態注入直向 @page 樣式，零動態 HTML 注入、零 Iframe，符合最嚴格 CSP 安全標準。
@@ -198,7 +214,7 @@ const { isPrinting, handlePrint } = usePrint({
             >
               <!-- 頂部操作列 -->
               <div
-                class="flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3.5 border-b border-slate-200 bg-slate-50 shrink-0 gap-1.5 print:hidden"
+                class="relative z-20 flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3.5 border-b border-slate-200 bg-slate-50 shrink-0 gap-1.5 print:hidden"
               >
                 <div class="flex items-center gap-1.5 min-w-0">
                   <Printer class="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 shrink-0" />
@@ -238,16 +254,13 @@ const { isPrinting, handlePrint } = usePrint({
                     </span>
                   </button>
 
-                  <!-- 喚起原生列印 / 存為 PDF -->
-                  <button
-                    type="button"
-                    :disabled="isPrinting"
-                    @click="handlePrint"
-                    class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0 bg-amber-500 hover:bg-amber-600 text-white disabled:opacity-50"
-                  >
-                    <Printer class="w-3.5 h-3.5 shrink-0" />
-                    <span>{{ isPrinting ? t('schedule.printModal.preparing') : t('schedule.printModal.print') }}</span>
-                  </button>
+                  <!-- 匯出 / 列印下拉選單 -->
+                  <ExportPrintMenu
+                    :is-printing="isPrinting"
+                    :disabled="checkedItems.length === 0"
+                    @download-excel="handleDownloadExcel"
+                    @print-pdf="handlePrint"
+                  />
 
                   <!-- 關閉按鈕 -->
                   <button

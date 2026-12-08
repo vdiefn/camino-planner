@@ -199,6 +199,9 @@ export default {
       copyText: "Copy Text",
       copied: "Copied!",
       copyFailed: "Copy Failed",
+      exportPrint: "Export",
+      downloadExcel: "Download Excel",
+      printPdf: "Print PDF",
       print: "Print",
       preparing: "Preparing...",
       mainTitle: "Camino de Santiago · Daily Walking Itinerary",
@@ -233,7 +236,13 @@ export default {
       gronzeSearch: "Search on Gronze",
       openGoogleMaps: "Open Google Maps",
       beds: "Beds: {count}",
-      approxPrice: "Approx. €{price}",
+      approxPrice: "From €{price}",
+      operatingHours: "Open: {value}",
+      yearRound: "Year-round",
+      kitchen: {
+        available: "Kitchen",
+        unavailable: "No Kitchen",
+      },
       types: {
         MUNICIPAL: "Municipal",
         PAROCHIAL: "Parochial",
@@ -626,6 +635,12 @@ export default {
     cancel: "Cancel",
     confirmOperation: "Confirm Action",
     sponsoredAd: "Sponsored Ad",
+    exportMenu: {
+      exportPrint: "Export",
+      downloadExcel: "Download Excel",
+      printPdf: "Print PDF",
+      preparing: "Preparing...",
+    },
   },
   faq: {
     pageTitle: "Camino de Santiago FAQ",

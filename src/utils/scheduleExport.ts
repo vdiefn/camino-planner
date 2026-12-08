@@ -1,4 +1,5 @@
 import type { UserStage, Waypoint } from '@/types/camino'
+import { buildBomCsv } from '@/utils/csvHelper'
 
 export interface ScheduleExportMeta {
   routeName: string
@@ -89,4 +90,53 @@ export function generateScheduleTextChecklist(
   lines.push(isEn ? 'Buen Camino! Wishing you a peaceful journey.' : 'Buen Camino! 祝朝聖之路平安順心')
 
   return lines.join('\n')
+}
+
+/**
+ * 產生 Excel 相容之 UTF-8 BOM CSV 行程表
+ */
+export function generateScheduleCsv(
+  stages: UserStage[],
+  waypointMap: Map<string, Waypoint>,
+  locale = 'zh-TW'
+): string {
+  const isEn = locale === 'en'
+  const headers = isEn
+    ? ['Day', 'Date', 'From', 'To', 'Distance (km)', 'Elevation Gain (m)', 'Notes']
+    : ['天數', '日期', '出發地', '抵達城鎮', '單日步程 (km)', '單日爬升 (m)', '備註']
+
+  const rows: (string | number)[][] = [headers]
+
+  for (const stage of stages) {
+    const startWp = waypointMap.get(stage.startWaypointId)
+    const endWp = waypointMap.get(stage.endWaypointId)
+
+    const formatPlace = (wp: Waypoint | undefined, fallbackId: string): string => {
+      const local = getWaypointLocalName(wp, fallbackId)
+      if (isEn || !wp?.chineseName) return local
+      const zh = stripParentheses(wp.chineseName)
+      return zh && zh !== local ? `${zh} (${local})` : local
+    }
+
+    let note = ''
+    if (stage.isRestDay) {
+      note = isEn ? 'Rest Day' : '休息停留日'
+    } else if (stage.isExtensionStage) {
+      note = isEn ? 'Finisterre / Muxía Ext.' : '世界盡頭延伸'
+    } else if (stage.albergueName) {
+      note = stage.albergueName
+    }
+
+    rows.push([
+      String(stage.dayIndex).padStart(2, '0'),
+      stage.date || '',
+      formatPlace(startWp, stage.startWaypointId),
+      formatPlace(endWp, stage.endWaypointId),
+      stage.isRestDay ? '0.0' : stage.distanceKm.toFixed(1),
+      stage.isRestDay ? '0' : String(Math.round(stage.elevationGainM)),
+      note,
+    ])
+  }
+
+  return buildBomCsv(rows)
 }
