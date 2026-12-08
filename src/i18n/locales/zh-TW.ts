@@ -198,6 +198,9 @@ export default {
       copyText: "複製文字",
       copied: "已複製！",
       copyFailed: "複製失敗",
+      exportPrint: "匯出 / 列印",
+      downloadExcel: "下載 Excel",
+      printPdf: "列印 PDF",
       print: "列印",
       preparing: "準備中...",
       mainTitle: "聖雅各朝聖之路 · 每日徒步行程",
@@ -232,7 +235,13 @@ export default {
       gronzeSearch: "Gronze 查詢",
       openGoogleMaps: "開啟 Google 地圖搜尋",
       beds: "床位數：{count} 床",
-      approxPrice: "約 €{price}",
+      approxPrice: "約 €{price} 起",
+      operatingHours: "營業時間：{value}",
+      yearRound: "全年",
+      kitchen: {
+        available: "有廚房",
+        unavailable: "無廚房",
+      },
       types: {
         MUNICIPAL: "公立",
         PAROCHIAL: "教會",
@@ -626,6 +635,12 @@ export default {
     cancel: "取消",
     confirmOperation: "確認操作",
     sponsoredAd: "贊助商廣告",
+    exportMenu: {
+      exportPrint: "匯出 / 列印",
+      downloadExcel: "下載 Excel",
+      printPdf: "列印 PDF",
+      preparing: "準備中...",
+    },
   },
   faq: {
     pageTitle: "朝聖之路常見問題百科 (FAQ)",

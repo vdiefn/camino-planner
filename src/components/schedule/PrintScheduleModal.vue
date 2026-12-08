@@ -8,13 +8,16 @@ import {
   TransitionChild,
 } from '@headlessui/vue'
 import { Printer, Copy, Check, X, AlertCircle } from 'lucide-vue-next'
+import ExportPrintMenu from '@/components/common/ExportPrintMenu.vue'
 import type { UserStage, Waypoint } from '@/types/camino'
 import type { RouteMetadata } from '@/types/route'
 import { buildGlobalWaypointMap } from '@/data/routes'
 import {
   generateScheduleTextChecklist,
+  generateScheduleCsv,
   type ScheduleExportMeta,
 } from '@/utils/scheduleExport'
+import { downloadCsvFile } from '@/utils/csvHelper'
 import { usePrint } from '@/composables/usePrint'
 
 interface Props {
@@ -140,6 +143,16 @@ async function handleCopyText() {
   }
 }
 
+// 下載 Excel 相容 CSV 行程表
+function handleDownloadExcel() {
+  const csv = generateScheduleCsv(props.stages, waypointMap.value, locale.value)
+  const todayStr = new Date().toISOString().split('T')[0]
+  const fileName = isEnglish.value
+    ? `camino-itinerary-${todayStr}.csv`
+    : `朝聖之路每日行程表-${todayStr}.csv`
+  downloadCsvFile(csv, fileName)
+}
+
 onUnmounted(() => {
   if (copyResetTimer) {
     clearTimeout(copyResetTimer)
@@ -194,19 +207,17 @@ const { isPrinting, handlePrint } = usePrint({
             >
               <!-- 頂部操作列 -->
               <div
-                class="flex items-center justify-between px-3 sm:px-6 py-3 border-b border-slate-200 bg-slate-50 shrink-0 gap-2 print:hidden"
+                class="relative z-20 flex items-center justify-between px-3 sm:px-6 py-3 border-b border-slate-200 bg-slate-50 shrink-0 gap-2 print:hidden"
               >
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 min-w-0">
                   <Printer class="w-4 h-4 sm:w-5 sm:h-5 text-slate-700 shrink-0" />
-                  <div>
-                    <h3 class="text-xs sm:text-base font-bold text-slate-900 whitespace-nowrap">
-                      {{ $t('schedule.printModal.title') }}
-                    </h3>
-                  </div>
+                  <h3 class="text-xs sm:text-base font-bold text-slate-900 whitespace-nowrap truncate">
+                    {{ $t('schedule.printModal.title') }}
+                  </h3>
                 </div>
 
                 <!-- 右側動作按鈕群 -->
-                <div class="flex items-center gap-1.5 sm:gap-2">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <!-- 一鍵複製純文字（三態反饋） -->
                   <button
                     type="button"
@@ -236,16 +247,13 @@ const { isPrinting, handlePrint } = usePrint({
                     </span>
                   </button>
 
-                  <!-- 喚起原生列印 / 存為 PDF -->
-                  <button
-                    type="button"
-                    :disabled="isPrinting"
-                    @click="handlePrint"
-                    class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap bg-amber-500 hover:bg-amber-600 text-white disabled:opacity-50"
-                  >
-                    <Printer class="w-3.5 h-3.5" />
-                    <span>{{ isPrinting ? $t('schedule.printModal.preparing') : $t('schedule.printModal.print') }}</span>
-                  </button>
+                  <!-- 匯出 / 列印下拉選單 -->
+                  <ExportPrintMenu
+                    :is-printing="isPrinting"
+                    :disabled="props.stages.length === 0"
+                    @download-excel="handleDownloadExcel"
+                    @print-pdf="handlePrint"
+                  />
 
                   <!-- 關閉按鈕 -->
                   <button
@@ -338,7 +346,7 @@ const { isPrinting, handlePrint } = usePrint({
                           <th class="py-2 px-2.5 w-[18%]">{{ $t('schedule.printModal.table.to') }}</th>
                           <th class="py-2 px-2 w-[8.5%] text-right whitespace-nowrap">{{ $t('schedule.printModal.table.distance') }}</th>
                           <th class="py-2 px-2 w-[8.5%] text-right whitespace-nowrap">{{ $t('schedule.printModal.table.elevation') }}</th>
-                          <th class="py-2 px-3 w-[32%]">{{ $t('schedule.printModal.table.notes') }}</th>
+                          <th class="py-2 px-3 w-[32%] whitespace-nowrap">{{ $t('schedule.printModal.table.notes') }}</th>
                         </tr>
                       </thead>
                       <tbody class="divide-y divide-slate-200 text-xs">
@@ -399,15 +407,15 @@ const { isPrinting, handlePrint } = usePrint({
                             {{ stage.isRestDay ? '-' : `+${Math.round(stage.elevationGainM)}m` }}
                           </td>
 
-                          <!-- 備註欄（無粗體，休息日顯示對應語系備註） -->
-                          <td class="py-2 px-3 text-[11px] text-slate-600 font-normal">
+                          <!-- 備註欄（無粗體，不主動換行，休息日顯示對應語系備註） -->
+                          <td class="py-2 px-3 text-[11px] text-slate-600 font-normal whitespace-nowrap">
                             <span v-if="stage.isRestDay">
                               {{ $t('schedule.badges.restDay') }}
                             </span>
                             <span v-else-if="stage.isExtensionStage">
                               {{ $t('schedule.badges.extension') }}
                             </span>
-                            <span v-else-if="stage.albergueName" class="truncate block">
+                            <span v-else-if="stage.albergueName" class="truncate block max-w-[220px]">
                               {{ stage.albergueName }}
                             </span>
                           </td>
