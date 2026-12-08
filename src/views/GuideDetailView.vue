@@ -116,6 +116,7 @@ watchEffect(() => {
     ],
   }
 
+  document.head.querySelector('#guide-article-schema')?.remove()
   const script = document.createElement('script')
   script.id = 'guide-article-schema'
   script.type = 'application/ld+json'

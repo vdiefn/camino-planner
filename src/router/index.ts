@@ -621,6 +621,20 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
     }
   }
 
+  if (to.name === 'not-found') {
+    return isEn
+      ? {
+          title: 'Page Not Found (404) | Camino Plan',
+          description: 'The page you are looking for does not exist or has been moved.',
+          keywords: '',
+        }
+      : {
+          title: '找不到頁面 (404) | Camino Plan',
+          description: '您所尋找的頁面不存在、已被移動或網址輸入有誤。',
+          keywords: '',
+        }
+  }
+
   const staticConfig = STATIC_ROUTE_SEO[String(to.name)]
   if (staticConfig) {
     return staticConfig[langKey]
