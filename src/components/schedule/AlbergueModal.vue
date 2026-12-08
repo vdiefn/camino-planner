@@ -65,6 +65,29 @@ function isDimmedCard(acc: Accommodation): boolean {
   return state === 'TEMPORARILY_CLOSED' || state === 'OFF_SEASON'
 }
 
+function formatOperatingHours(acc: Accommodation): string {
+  if (acc.operatingStatus === 'TEMPORARILY_CLOSED') {
+    return t('schedule.albergueModal.operatingHours', {
+      value: t('schedule.albergueModal.status.temporarilyClosed'),
+    })
+  }
+  if (acc.openMonths) {
+    const range = t('schedule.albergueModal.status.openMonthsShort', {
+      start: formatMonthLabel(acc.openMonths[0]),
+      end: formatMonthLabel(acc.openMonths[1]),
+    })
+    return t('schedule.albergueModal.operatingHours', { value: range })
+  }
+  if (acc.operatingStatus === 'SEASONAL') {
+    return t('schedule.albergueModal.operatingHours', {
+      value: t('schedule.albergueModal.status.seasonal'),
+    })
+  }
+  return t('schedule.albergueModal.operatingHours', {
+    value: t('schedule.albergueModal.yearRound'),
+  })
+}
+
 // 取得該分段結束城鎮（向 Store 集中查找）
 const endWaypoint = computed<Waypoint | undefined>(() => {
   if (!props.stage) return undefined
@@ -83,6 +106,22 @@ const localAlbergues = computed(() => {
   }
   return [...matched].sort((a, b) => getSortRank(a) - getSortRank(b))
 })
+
+function toSafeHttpUrl(raw?: string): string | undefined {
+  if (!raw) return undefined
+  try {
+    const parsed = new URL(raw)
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : undefined
+  } catch {
+    return undefined
+  }
+}
+
+function toSafeTelHref(raw?: string): string | undefined {
+  if (!raw) return undefined
+  const cleaned = raw.replace(/[^0-9+]/g, '')
+  return cleaned ? `tel:${cleaned}` : undefined
+}
 
 // 開啟回報住宿資訊彈窗
 function handleReport(albergueName?: string) {
@@ -195,46 +234,16 @@ function handleReport(albergueName?: string) {
                       : 'border-slate-200 bg-slate-50/50'
                   "
                 >
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0 flex-1">
-                      <div class="text-slate-900 font-bold">
-                        {{ albergue.name }}
-                      </div>
-                      <div v-if="albergue.chineseName && locale !== 'en'" class="text-xs text-slate-500">
-                        {{ albergue.chineseName }}
-                      </div>
-                      <div class="text-xs text-slate-500 mt-1.5 flex items-center gap-3">
-                        <span v-if="albergue.bedCount">{{ t('schedule.albergueModal.beds', { count: albergue.bedCount }) }}</span>
-                        <span v-if="albergue.priceEur" class="text-slate-700">{{ t('schedule.albergueModal.approxPrice', { price: albergue.priceEur }) }}</span>
-                      </div>
+                  <div class="min-w-0">
+                    <div class="text-slate-900 font-bold leading-snug">
+                      {{ albergue.name }}
                     </div>
+                    <div v-if="albergue.chineseName && locale !== 'en'" class="text-xs text-slate-500 mt-0.5">
+                      {{ albergue.chineseName }}
+                    </div>
+                  </div>
 
-                    <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
-                      <span
-                        v-if="getCardClosureState(albergue) === 'TEMPORARILY_CLOSED'"
-                        class="px-2 py-0.5 rounded text-[11px] font-medium bg-rose-100 text-rose-800 border border-rose-200"
-                      >
-                        {{ t('schedule.albergueModal.status.temporarilyClosed') }}
-                      </span>
-                      <span
-                        v-else-if="getCardClosureState(albergue) === 'OFF_SEASON'"
-                        class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-100 text-amber-900 border border-amber-300"
-                      >
-                        {{ t('schedule.albergueModal.status.offSeason') }}
-                      </span>
-                      <span
-                        v-else-if="getCardClosureState(albergue) === 'SEASONAL_OPEN'"
-                        class="px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 text-sky-800 border border-sky-200"
-                      >
-                        {{
-                          albergue.openMonths
-                            ? t('schedule.albergueModal.status.openMonthsShort', {
-                                start: formatMonthLabel(albergue.openMonths[0]),
-                                end: formatMonthLabel(albergue.openMonths[1]),
-                              })
-                            : t('schedule.albergueModal.status.seasonal')
-                        }}
-                      </span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
                       <span
                         class="px-2 py-0.5 rounded text-[11px] font-medium"
                         :class="[
@@ -251,6 +260,42 @@ function handleReport(albergueName?: string) {
                       >
                         {{ t(`schedule.albergueModal.types.${albergue.type || 'PRIVATE'}`) }}
                       </span>
+                      <span
+                        v-if="getCardClosureState(albergue) === 'TEMPORARILY_CLOSED'"
+                        class="px-2 py-0.5 rounded text-[11px] font-medium bg-rose-100 text-rose-800 border border-rose-200"
+                      >
+                        {{ t('schedule.albergueModal.status.temporarilyClosed') }}
+                      </span>
+                      <span
+                        v-else-if="getCardClosureState(albergue) === 'OFF_SEASON'"
+                        class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-100 text-amber-900 border border-amber-300"
+                      >
+                        {{ t('schedule.albergueModal.status.offSeason') }}
+                      </span>
+                      <span
+                        v-if="typeof albergue.hasKitchen === 'boolean'"
+                        class="px-2 py-0.5 rounded text-[11px] font-medium border"
+                        :class="
+                          albergue.hasKitchen
+                            ? 'bg-sky-50 text-sky-800 border-sky-200'
+                            : 'bg-slate-100 text-slate-600 border-slate-200'
+                        "
+                      >
+                      {{
+                        albergue.hasKitchen
+                          ? t('schedule.albergueModal.kitchen.available')
+                          : t('schedule.albergueModal.kitchen.unavailable')
+                      }}
+                    </span>
+                  </div>
+
+                  <div class="space-y-1 text-xs text-slate-700">
+                    <div v-if="albergue.bedCount || albergue.priceEur" class="flex items-center gap-3">
+                      <span v-if="albergue.bedCount">{{ t('schedule.albergueModal.beds', { count: albergue.bedCount }) }}</span>
+                      <span v-if="albergue.priceEur">{{ t('schedule.albergueModal.approxPrice', { price: albergue.priceEur }) }}</span>
+                    </div>
+                    <div>
+                      {{ formatOperatingHours(albergue) }}
                     </div>
                   </div>
 
@@ -280,8 +325,8 @@ function handleReport(albergueName?: string) {
                   <div class="pt-2 flex items-center justify-between gap-2 flex-wrap border-t border-slate-200/60">
                     <div class="flex items-center gap-2 flex-wrap">
                       <a
-                        v-if="albergue.bookingChannels.bookingComUrl"
-                        :href="albergue.bookingChannels.bookingComUrl"
+                        v-if="toSafeHttpUrl(albergue.bookingChannels.bookingComUrl)"
+                        :href="toSafeHttpUrl(albergue.bookingChannels.bookingComUrl)"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="px-2.5 py-1 rounded text-xs font-medium bg-blue-600 text-white hover:bg-blue-700 transition flex items-center gap-1"
@@ -292,8 +337,8 @@ function handleReport(albergueName?: string) {
                       </a>
 
                       <a
-                        v-if="albergue.bookingChannels.officialWebsiteUrl"
-                        :href="albergue.bookingChannels.officialWebsiteUrl"
+                        v-if="toSafeHttpUrl(albergue.bookingChannels.officialWebsiteUrl)"
+                        :href="toSafeHttpUrl(albergue.bookingChannels.officialWebsiteUrl)"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="px-2.5 py-1 rounded text-xs font-medium bg-slate-200 text-slate-800 hover:bg-slate-300 transition flex items-center gap-1"
@@ -314,8 +359,8 @@ function handleReport(albergueName?: string) {
                       </a>
 
                       <a
-                        v-if="albergue.bookingChannels.phone"
-                        :href="`tel:${albergue.bookingChannels.phone}`"
+                        v-if="toSafeTelHref(albergue.bookingChannels.phone)"
+                        :href="toSafeTelHref(albergue.bookingChannels.phone)"
                         class="px-2.5 py-1 rounded text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1"
                       >
                         <Phone class="w-3 h-3" />
