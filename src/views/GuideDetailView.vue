@@ -151,7 +151,7 @@ onUnmounted(() => {
                 <span>{{ article.readingMinutes }}{{ t('guides.readingTimeSuffix') }}</span>
               </span>
               <span class="text-slate-400">
-                · {{ t('guides.updatedLabel') }}{{ article.updatedAt }}
+                · {{ t('guides.updatedLabel') }}<time :datetime="article.updatedAt">{{ article.updatedAt }}</time>
               </span>
             </div>
 
