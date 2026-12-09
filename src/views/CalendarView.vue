@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  Check,
   Store,
   Users,
   BedDouble,
@@ -72,6 +73,9 @@ const initialMonth = parseMonthQuery(route.query.month)
 const selectedYear = ref<number>(initialMonth?.year ?? 2027)
 const selectedMonth = ref<number>(initialMonth?.month ?? 5)
 const selectedRoute = ref<RouteFilter>(parseRouteFilter(route.query.route))
+const selectedRouteOption = computed(
+  () => ROUTE_FILTER_OPTIONS.find((o) => o.id === selectedRoute.value) ?? ROUTE_FILTER_OPTIONS[0],
+)
 const hasHighlightQuery =
   typeof route.query.highlight === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.highlight)
 
@@ -156,6 +160,7 @@ interface CalendarCell {
   day: number
   isSunday: boolean
   events: CaminoCalendarEvent[]
+  eventTones: CalendarColorTone[]
   startLabels: CalendarLabel[]
   topTone: CalendarColorTone | null
 }
@@ -201,11 +206,13 @@ const calendarCells = computed<CalendarCell[]>(() => {
         label: getShortEventLabel(ev),
         tone: getScopeTone(ev.scope),
       }))
+    const eventTones = Array.from(new Set(events.map((ev) => getScopeTone(ev.scope))))
     cells.push({
       dateStr,
       day: d,
       isSunday: dayOfWeek === 0,
       events,
+      eventTones,
       startLabels,
       topTone: resolveTopTone(events),
     })
@@ -270,9 +277,53 @@ function startPlannerWithDate(dateStr: string) {
         </p>
 
         <!-- 控制區：路線篩選 + 年份 -->
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-          <!-- 路線篩選 -->
-          <div class="flex flex-wrap items-center gap-1.5">
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-4">
+          <!-- 路線篩選（手機版：Headless UI 下拉選單；平板／電腦版：一鍵按鈕） -->
+          <Popover class="relative sm:hidden">
+            <PopoverButton
+              class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 px-3 py-1.5 text-sm font-semibold text-slate-800 whitespace-nowrap cursor-pointer focus:outline-none transition-colors"
+              :aria-label="isEn ? 'Select route' : '選擇路線'"
+            >
+              <span>
+                {{ isEn ? selectedRouteOption?.labelEn : selectedRouteOption?.labelZh }}
+              </span>
+              <ChevronDown class="h-4 w-4 text-slate-500" />
+            </PopoverButton>
+
+            <transition
+              enter-active-class="transition duration-100 ease-out"
+              enter-from-class="transform scale-95 opacity-0"
+              enter-to-class="transform scale-100 opacity-100"
+              leave-active-class="transition duration-75 ease-in"
+              leave-from-class="transform scale-100 opacity-100"
+              leave-to-class="transform scale-95 opacity-0"
+            >
+              <PopoverPanel
+                v-slot="{ close }"
+                class="absolute left-0 z-30 mt-2 w-48 rounded-xl bg-white p-1.5 shadow-lg border border-slate-200/80 focus:outline-none"
+              >
+                <div class="space-y-0.5">
+                  <button
+                    v-for="opt in ROUTE_FILTER_OPTIONS"
+                    :key="opt.id"
+                    type="button"
+                    class="w-full rounded-lg px-3 py-2 text-left text-sm transition-colors cursor-pointer flex items-center justify-between gap-2"
+                    :class="
+                      selectedRoute === opt.id
+                        ? 'bg-amber-50 text-amber-700 font-semibold'
+                        : 'text-slate-700 font-medium hover:bg-slate-100'
+                    "
+                    @click="selectedRoute = opt.id; close()"
+                  >
+                    <span>{{ isEn ? opt.labelEn : opt.labelZh }}</span>
+                    <Check v-if="selectedRoute === opt.id" class="h-4 w-4 text-amber-600 shrink-0" />
+                  </button>
+                </div>
+              </PopoverPanel>
+            </transition>
+          </Popover>
+
+          <div class="hidden sm:flex flex-wrap items-center gap-1.5">
             <button
               v-for="opt in ROUTE_FILTER_OPTIONS"
               :key="opt.id"
@@ -290,7 +341,7 @@ function startPlannerWithDate(dateStr: string) {
           </div>
 
           <!-- 年份切換 -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-1">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 whitespace-nowrap">
             <button
               v-for="yr in YEAR_OPTIONS"
               :key="yr"
@@ -298,7 +349,7 @@ function startPlannerWithDate(dateStr: string) {
               class="rounded-lg px-3.5 py-1 text-sm font-semibold transition-colors cursor-pointer"
               :class="
                 selectedYear === yr
-                  ? 'bg-white text-amber-800 shadow-xs'
+                  ? 'bg-slate-800 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               "
               @click="selectedYear = yr"
@@ -313,8 +364,8 @@ function startPlannerWithDate(dateStr: string) {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- 左側月曆格 -->
         <section class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4 mb-4">
+            <div class="flex items-center justify-between sm:justify-start gap-2">
               <button
                 type="button"
                 :disabled="!canGoPrevMonth"
@@ -325,14 +376,14 @@ function startPlannerWithDate(dateStr: string) {
               >
                 <ChevronLeft class="h-4 w-4" />
               </button>
-              <div class="flex items-center gap-1.5 text-lg font-bold text-slate-900 px-1">
-                <span>{{ selectedYear }}{{ isEn ? '' : ' 年' }}</span>
+              <div class="flex items-center gap-1.5 text-lg font-bold text-slate-900 px-1 whitespace-nowrap">
+                <span class="whitespace-nowrap">{{ selectedYear }}{{ isEn ? '' : ' 年' }}</span>
                 <Popover class="relative">
                   <PopoverButton
-                    class="inline-flex items-center gap-1 rounded-lg bg-slate-100/80 hover:bg-slate-100 px-2.5 py-0.5 text-base sm:text-lg font-bold text-slate-900 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-amber-400/60 transition-colors"
+                    class="inline-flex items-center gap-1 rounded-lg bg-slate-100/80 hover:bg-slate-100 px-2.5 py-0.5 text-base sm:text-lg font-bold text-slate-900 whitespace-nowrap shrink-0 cursor-pointer focus:outline-none transition-colors"
                     :aria-label="isEn ? 'Select month' : '選擇月份'"
                   >
-                    <span>{{ isEn ? MONTH_NAMES_EN[selectedMonth - 1] : MONTH_NAMES_ZH[selectedMonth - 1] }}</span>
+                    <span class="whitespace-nowrap">{{ isEn ? MONTH_NAMES_EN[selectedMonth - 1] : MONTH_NAMES_ZH[selectedMonth - 1] }}</span>
                     <ChevronDown class="h-4 w-4 text-slate-500" />
                   </PopoverButton>
 
@@ -383,16 +434,16 @@ function startPlannerWithDate(dateStr: string) {
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-500">
-              <span class="inline-flex items-center gap-1">
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 text-xs text-slate-500">
+              <span class="inline-flex items-center gap-1 whitespace-nowrap">
                 <span class="h-2.5 w-2.5 rounded-xs bg-rose-200 border border-rose-300" />
                 {{ isEn ? 'National' : '國定假日' }}
               </span>
-              <span class="inline-flex items-center gap-1">
+              <span class="inline-flex items-center gap-1 whitespace-nowrap">
                 <span class="h-2.5 w-2.5 rounded-xs bg-amber-200 border border-amber-300" />
                 {{ isEn ? 'Local' : '地方假日' }}
               </span>
-              <span class="inline-flex items-center gap-1">
+              <span class="inline-flex items-center gap-1 whitespace-nowrap">
                 <span class="h-2.5 w-2.5 rounded-xs bg-sky-200 border border-sky-300" />
                 {{ isEn ? 'Pilgrimage' : '宗教活動' }}
               </span>
@@ -408,13 +459,13 @@ function startPlannerWithDate(dateStr: string) {
 
           <!-- 日期格 -->
           <div class="grid grid-cols-7 gap-1 sm:gap-1.5">
-            <div v-for="blank in calendarLeadingBlanks" :key="`b-${blank}`" class="min-h-[60px] sm:min-h-[82px] rounded-xl bg-slate-50/40" />
+            <div v-for="blank in calendarLeadingBlanks" :key="`b-${blank}`" class="aspect-square sm:aspect-auto sm:min-h-[82px] rounded-xl bg-slate-50/40" />
 
             <button
               v-for="cell in calendarCells"
               :key="cell.dateStr"
               type="button"
-              class="relative flex flex-col items-start justify-start gap-1.5 rounded-xl border p-1.5 sm:p-2 min-h-[60px] sm:min-h-[82px] text-left transition-all cursor-pointer overflow-hidden"
+              class="relative flex flex-col items-center sm:items-start justify-center sm:justify-start gap-1 sm:gap-1.5 rounded-xl border p-1 sm:p-2 aspect-square sm:aspect-auto sm:min-h-[82px] text-center sm:text-left transition-all cursor-pointer overflow-hidden"
               :class="[
                 cell.topTone === 'national'
                   ? 'bg-rose-50/90 border-rose-200'
@@ -454,11 +505,28 @@ function startPlannerWithDate(dateStr: string) {
                 {{ cell.day }}
               </span>
 
-              <div v-if="cell.startLabels.length > 0" class="w-full space-y-0.5 mt-1">
+              <!-- 手機版：以彩色圓點指示，避免文字截斷，並固定高度維持列高整齊 -->
+              <div class="flex sm:hidden items-center justify-center gap-1 w-full h-2">
+                <span
+                  v-for="tone in cell.eventTones"
+                  :key="tone"
+                  class="h-1.5 w-1.5 rounded-full"
+                  :class="
+                    tone === 'national'
+                      ? 'bg-rose-500'
+                      : tone === 'local'
+                        ? 'bg-amber-500'
+                        : 'bg-sky-500'
+                  "
+                />
+              </div>
+
+              <!-- 電腦／平板版：顯示節慶名稱標籤 -->
+              <div v-if="cell.startLabels.length > 0" class="hidden sm:block w-full space-y-0.5 mt-1">
                 <div
                   v-for="lbl in cell.startLabels.slice(0, 2)"
                   :key="lbl.id"
-                  class="text-[10px] sm:text-[11px] font-medium leading-tight line-clamp-2 break-words"
+                  class="text-[11px] font-medium leading-tight line-clamp-2 break-words"
                   :class="
                     lbl.tone === 'national'
                       ? 'text-rose-800'

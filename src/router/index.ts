@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+import { useRouteLoading } from '@/composables/useRouteLoading'
 import { AVAILABLE_ROUTES, getRouteMetadata } from '@/data/routes'
 import { getGuideBySlug } from '@/data/guides'
 import { setAppLocale } from '@/i18n'
@@ -433,11 +434,17 @@ const router = createRouter({
   },
 })
 
+const { startRouteLoading, finishRouteLoading } = useRouteLoading()
+const CHUNK_RELOAD_KEY = 'camino_chunk_reload'
+
 // 路由防禦與語系同步：
 // 1. 舊版 ?lang=en / ?lang=zh-TW 自動轉址至對應語系 URL 並保留其餘 Query / Hash
 // 2. 強制以 URL pathname 同步 i18n 語系（URL 為唯一真實來源）
 // 3. 驗證動態參數合法性，非法時 fallback 並維持原語系前綴
-router.beforeEach((to) => {
+router.beforeEach((to, from) => {
+  if (to.path !== from.path) {
+    startRouteLoading()
+  }
   const rawLangQuery = Array.isArray(to.query.lang) ? to.query.lang[0] : to.query.lang
   if (rawLangQuery === 'en' || rawLangQuery === 'zh-TW') {
     const restQuery = { ...to.query }
@@ -664,9 +671,19 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description)
   upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl)
 
-  // 同步更新全站 WebApplication JSON-LD 語系與內容（noindex 頁面則移除以保持語意純淨）
+  // 同步更新全站 WebApplication JSON-LD 語系與內容（僅首頁與互動工具頁適用，文章／法規／noindex 頁則移除以維持語意匹配）
+  const WEBAPP_SCHEMA_ROUTES = new Set([
+    'landing',
+    'schedule',
+    'packing',
+    'transport',
+    'budget',
+    'weather',
+    'calendar',
+    'stats',
+  ])
   let appSchemaEl = document.head.querySelector<HTMLScriptElement>('#webapp-schema-jsonld')
-  if (activeRoute.meta?.robots) {
+  if (activeRoute.meta?.robots || !WEBAPP_SCHEMA_ROUTES.has(String(activeRoute.name))) {
     appSchemaEl?.remove()
   } else {
     if (!appSchemaEl) {
@@ -718,7 +735,29 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
 }
 
 router.afterEach((to) => {
+  finishRouteLoading()
+  if (typeof sessionStorage !== 'undefined') {
+    sessionStorage.removeItem(CHUNK_RELOAD_KEY)
+  }
   updateDocumentSeo(to)
+})
+
+router.onError((error, to) => {
+  finishRouteLoading()
+  console.error('[Router] Navigation error:', { path: to?.fullPath, error })
+  const message = error instanceof Error ? error.message : String(error)
+  const isChunkError =
+    message.includes('Failed to fetch dynamically imported module') ||
+    message.includes('Importing a module script failed') ||
+    message.includes('Loading chunk')
+
+  if (isChunkError && typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
+    const hasReloaded = sessionStorage.getItem(CHUNK_RELOAD_KEY)
+    if (!hasReloaded) {
+      sessionStorage.setItem(CHUNK_RELOAD_KEY, '1')
+      window.location.reload()
+    }
+  }
 })
 
 export default router

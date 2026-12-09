@@ -1035,7 +1035,7 @@ onUnmounted(() => {
         <!-- 行程期間朝聖日曆撞期總覽橫條 -->
         <div
           v-if="itineraryCalendarMatches.length > 0 && !isCalendarBannerDismissed"
-          class="rounded-xl border border-rose-200 bg-white text-slate-700 px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-3 text-xs sm:text-sm"
+          class="rounded-xl border border-amber-200 bg-amber-50/60 text-slate-700 px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-3 text-xs sm:text-sm"
         >
           <div class="flex items-start sm:items-center gap-2 min-w-0">
             <Calendar
@@ -1052,23 +1052,20 @@ onUnmounted(() => {
                 holiday or festival during your trip — tap a badge or open the
                 <LocaleLink
                   :to="{ path: '/calendar', query: calendarLinkQuery }"
-                  class="font-semibold text-slate-900 hover:text-slate-600 transition-colors"
+                  class="font-semibold text-slate-900 underline underline-offset-2 decoration-slate-400 hover:text-slate-600 hover:decoration-slate-600 transition-colors"
                 >
                   Camino Calendar
                 </LocaleLink>
                 for details
               </template>
               <template v-else>
-                行程期間遇到
+                行程期間有
                 <strong class="font-bold text-slate-900">{{ itineraryCalendarMatches.length }}</strong>
-                項假日／節日，可點擊標籤或前往
-                <LocaleLink
+                個假日／節日，點擊標籤即可查看詳情，或前往<LocaleLink
                   :to="{ path: '/calendar', query: calendarLinkQuery }"
-                  class="font-semibold text-slate-900 hover:text-slate-600 transition-colors"
-                >
-                  朝聖日曆
-                </LocaleLink>
-                查看詳情
+                  class="text-slate-900 underline underline-offset-2 decoration-slate-400 hover:text-slate-600 hover:decoration-slate-600 transition-colors"
+                  >朝聖日曆</LocaleLink
+                >查看。
               </template>
             </span>
           </div>

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref, watch, onMounted, defineAsyncComponent } from 'vue'
+import { ref, watch, onMounted, defineAsyncComponent, type Component } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
 import BottomNav from '@/components/common/BottomNav.vue'
 import BackToTop from '@/components/common/BackToTop.vue'
+import AsyncTabLoading from '@/components/common/AsyncTabLoading.vue'
+import AsyncTabError from '@/components/common/AsyncTabError.vue'
 import ScheduleView from '@/views/ScheduleView.vue'
 import { useSyncBackup } from '@/composables/useSyncBackup'
 import { usePackingStore } from '@/stores/packing'
@@ -13,10 +15,19 @@ import { AVAILABLE_ROUTES } from '@/data/routes'
 import { extractLocaleFromPath, localizePath, stripLocalePrefix } from '@/utils/localeRoute'
 import type { RouteId } from '@/types/route'
 
-// 非首屏分頁採用非同步載入（Code Splitting），降低首屏主執行緒負擔
-const PackingView = defineAsyncComponent(() => import('@/views/PackingView.vue'))
-const TransportView = defineAsyncComponent(() => import('@/views/TransportView.vue'))
-const BudgetView = defineAsyncComponent(() => import('@/views/BudgetView.vue'))
+// 非首屏分頁採用非同步載入（Code Splitting），降低首屏主執行緒負擔並提供載入與重試狀態
+const createAsyncTab = (loader: () => Promise<{ default: Component }>) =>
+  defineAsyncComponent({
+    loader,
+    loadingComponent: AsyncTabLoading,
+    errorComponent: AsyncTabError,
+    delay: 150,
+    timeout: 15000,
+  })
+
+const PackingView = createAsyncTab(() => import('@/views/PackingView.vue'))
+const TransportView = createAsyncTab(() => import('@/views/TransportView.vue'))
+const BudgetView = createAsyncTab(() => import('@/views/BudgetView.vue'))
 
 const route = useRoute()
 const router = useRouter()
