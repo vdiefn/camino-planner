@@ -228,9 +228,9 @@ function handleReport(albergueName?: string) {
                   class="px-3 py-2 rounded-xl border space-y-2.5"
                   :class="
                     getCardClosureState(albergue) === 'TEMPORARILY_CLOSED'
-                      ? 'border-dashed border-rose-300 bg-slate-100/80 opacity-80'
+                      ? 'border-rose-200 bg-slate-100/80 opacity-80'
                       : isDimmedCard(albergue)
-                      ? 'border-dashed border-amber-300 bg-slate-100/80 opacity-80'
+                      ? 'border-slate-200 bg-slate-100/80 opacity-85'
                       : 'border-slate-200 bg-slate-50/50'
                   "
                 >
@@ -268,7 +268,7 @@ function handleReport(albergueName?: string) {
                       </span>
                       <span
                         v-else-if="getCardClosureState(albergue) === 'OFF_SEASON'"
-                        class="px-2 py-0.5 rounded text-[11px] font-medium bg-amber-100 text-amber-900 border border-amber-300"
+                        class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-600 text-white"
                       >
                         {{ t('schedule.albergueModal.status.offSeason') }}
                       </span>
@@ -305,17 +305,6 @@ function handleReport(albergueName?: string) {
                   >
                     {{ t('schedule.albergueModal.temporarilyClosedNotice') }}
                   </div>
-                  <div
-                    v-else-if="getCardClosureState(albergue) === 'OFF_SEASON' && albergue.openMonths"
-                    class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 leading-relaxed"
-                  >
-                    {{
-                      t('schedule.albergueModal.offSeasonNotice', {
-                        start: formatMonthLabel(albergue.openMonths[0]),
-                        end: formatMonthLabel(albergue.openMonths[1]),
-                      })
-                    }}
-                  </div>
 
                   <div v-if="albergue.notes" class="text-xs text-slate-600 leading-relaxed">
                     {{ albergue.notes }}
@@ -333,7 +322,7 @@ function handleReport(albergueName?: string) {
                         :title="t('schedule.albergueModal.bookingTitle')"
                       >
                         <ExternalLink class="w-3 h-3" />
-                        Booking.com
+                        Booking
                       </a>
 
                       <a
@@ -341,7 +330,7 @@ function handleReport(albergueName?: string) {
                         :href="toSafeHttpUrl(albergue.bookingChannels.officialWebsiteUrl)"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="px-2.5 py-1 rounded text-xs font-medium bg-slate-200 text-slate-800 hover:bg-slate-300 transition flex items-center gap-1"
+                        class="px-2.5 py-1 rounded text-xs font-medium bg-slate-700 text-white hover:bg-slate-800 transition flex items-center gap-1"
                       >
                         <ExternalLink class="w-3 h-3" />
                         {{ t('schedule.albergueModal.officialSite') }}

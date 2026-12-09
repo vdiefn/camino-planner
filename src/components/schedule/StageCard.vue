@@ -58,15 +58,15 @@ const stageCalendarEvents = computed(() => {
 })
 
 const getCalendarSeverityClass = (severity?: string) => {
-  if (severity === 'critical') return 'bg-rose-50 border-rose-200 text-rose-900'
-  if (severity === 'warning') return 'bg-amber-50 border-amber-200 text-amber-900'
-  return 'bg-sky-50 border-sky-200 text-sky-900'
+  if (severity === 'critical' || severity === 'warning') {
+    return 'bg-rose-100 text-rose-800'
+  }
+  return 'bg-indigo-100 text-indigo-800'
 }
 
 const getCalendarIconColor = (severity?: string) => {
-  if (severity === 'critical') return 'text-rose-600'
-  if (severity === 'warning') return 'text-amber-600'
-  return 'text-sky-600'
+  if (severity === 'critical' || severity === 'warning') return 'text-rose-600'
+  return 'text-indigo-600'
 }
 
 // 日期格式化 (MM/DD 星期幾)
@@ -111,13 +111,13 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
 
 <template>
   <div
-    class="rounded-xl border transition-all duration-200 bg-white"
+    class="rounded-xl transition-all duration-200"
     :class="[
       stage.isRestDay
-        ? 'border-purple-300'
+        ? 'bg-purple-50/45 shadow-[0_1px_3px_rgba(147,51,234,0.08)]'
         : stage.isExtensionStage
-          ? 'border-sky-300 bg-sky-50/15'
-          : 'border-slate-200 hover:border-orange-200'
+          ? 'bg-sky-50/45 shadow-[0_1px_3px_rgba(2,132,199,0.08)]'
+          : 'bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06)] hover:shadow-[0_2px_6px_rgba(15,23,42,0.09)]'
     ]"
   >
     <!-- 電腦版視圖 (md 及以上：直接完整展開) -->
@@ -126,17 +126,17 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
         <!-- 左側：天數標籤與路線 -->
         <div class="flex items-start gap-4">
           <div
-            class="flex flex-col items-center justify-center w-14 h-14 rounded-xl text-center shrink-0 bg-white shadow-xs"
+            class="flex flex-col items-center justify-center w-14 h-14 rounded-xl text-center shrink-0"
             :class="[
               stage.isRestDay
-                ? 'border-2 border-purple-300'
+                ? 'bg-purple-50 text-purple-900'
                 : stage.isExtensionStage
-                  ? 'border-2 border-sky-400 bg-sky-50/40'
-                  : 'border-2 border-orange-300'
+                  ? 'bg-sky-50 text-sky-900'
+                  : 'bg-orange-50 text-orange-900'
             ]"
           >
-            <span class="text-xs font-normal text-slate-700">DAY</span>
-            <span class="text-lg leading-tight font-medium text-slate-900">{{ stage.dayIndex }}</span>
+            <span class="text-xs font-normal opacity-75">DAY</span>
+            <span class="text-lg leading-tight font-semibold">{{ stage.dayIndex }}</span>
           </div>
 
           <div>
@@ -152,31 +152,31 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
               </span>
               <span
                 v-if="stage.isExtensionStage && !stage.isRestDay"
-                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-sky-50 border border-sky-200 text-sky-900"
+                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-sky-100 text-sky-800"
               >
                 {{ $t('schedule.badges.extension') }}
               </span>
               <span
                 v-if="stage.routeVariant === 'NAPOLEON'"
-                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200"
+                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-orange-100 text-orange-800"
               >
                 {{ $t('schedule.badges.napoleon') }}
               </span>
               <span
                 v-else-if="stage.routeVariant === 'VALCARLOS'"
-                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-sky-50 text-sky-900 border border-sky-200"
+                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-emerald-100 text-emerald-800"
               >
                 {{ $t('schedule.badges.valcarlos') }}
               </span>
               <span
                 v-if="!stage.isRestDay && (stage.endWaypointId === 'SANTIAGO_DE_COMPOSTELA' || stage.endWaypointId.endsWith(':santiago'))"
-                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200"
+                class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-amber-100 text-amber-800"
               >
                 {{ $t('schedule.badges.destination') }}
               </span>
               <Popover v-if="stageCalendarEvents.length > 0" v-slot="{ open }" class="relative">
                 <PopoverButton
-                  class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1 border cursor-pointer transition focus:outline-none"
+                  class="px-2 py-0.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1 cursor-pointer transition focus:outline-none hover:brightness-95"
                   :class="getCalendarSeverityClass(stageCalendarEvents[0]?.severity)"
                 >
                   <span>{{ isEnglish ? stageCalendarEvents[0]?.titleEn : cleanChineseName(stageCalendarEvents[0]?.title) }}</span>
@@ -248,7 +248,7 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
               </button>
               <span
                 v-if="endWaypoint?.isMajorCity"
-                class="px-1.5 py-0.5 rounded text-xs font-normal bg-amber-100 text-amber-800"
+                class="px-1.5 py-0.5 rounded text-xs font-normal bg-slate-100 text-slate-700"
               >
                 {{ $t('schedule.badges.majorCity') }}
               </span>
@@ -340,16 +340,16 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
       <Disclosure v-slot="{ open }">
         <DisclosureButton class="w-full p-4 flex items-start gap-3 text-left cursor-pointer">
           <div
-            class="w-10 h-10 rounded-lg flex flex-col items-center justify-center shrink-0 text-xs bg-white text-slate-900 mt-0.5"
+            class="w-10 h-10 rounded-lg flex flex-col items-center justify-center shrink-0 text-xs mt-0.5"
             :class="[
               stage.isRestDay
-                ? 'border-2 border-purple-300'
+                ? 'bg-purple-50 text-purple-900'
                 : stage.isExtensionStage
-                  ? 'border-2 border-sky-400 bg-sky-50'
-                  : 'border-2 border-orange-300'
+                  ? 'bg-sky-50 text-sky-900'
+                  : 'bg-orange-50 text-orange-900'
             ]"
           >
-            <span class="font-medium">D{{ stage.dayIndex }}</span>
+            <span class="font-semibold">D{{ stage.dayIndex }}</span>
           </div>
           <div class="min-w-0 flex-1">
             <!-- 頂行：日期與機能標籤（靠左）＋ 公里數與展開箭頭（靠右） -->
@@ -366,15 +366,15 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
                 </span>
                 <span
                   v-if="stage.routeVariant === 'NAPOLEON'"
-                  class="px-1.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-900 border border-amber-300"
+                  class="px-1.5 py-0.5 rounded text-xs font-medium bg-orange-100 text-orange-800"
                 >
-                  ⛰️ {{ $t('schedule.badges.napoleon') }}
+                  {{ $t('schedule.badges.napoleon') }}
                 </span>
                 <span
                   v-else-if="stage.routeVariant === 'VALCARLOS'"
-                  class="px-1.5 py-0.5 rounded text-xs font-medium bg-sky-100 text-sky-900 border border-sky-300"
+                  class="px-1.5 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800"
                 >
-                  🌲 {{ $t('schedule.badges.valcarlos') }}
+                  {{ $t('schedule.badges.valcarlos') }}
                 </span>
                 <span
                   v-if="!stage.isRestDay && (stage.endWaypointId === 'SANTIAGO_DE_COMPOSTELA' || stage.endWaypointId.endsWith(':santiago'))"
@@ -384,7 +384,7 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
                 </span>
                 <span
                   v-if="endWaypoint?.isMajorCity"
-                  class="px-1.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800"
+                  class="px-1.5 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700"
                 >
                   {{ $t('schedule.badges.majorCity') }}
                 </span>
@@ -396,7 +396,7 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
                 </span>
                 <span
                   v-if="stageCalendarEvents.length > 0"
-                  class="px-1.5 py-0.5 rounded text-xs font-medium inline-flex items-center gap-1 border"
+                  class="px-1.5 py-0.5 rounded text-xs font-medium inline-flex items-center gap-1"
                   :class="getCalendarSeverityClass(stageCalendarEvents[0]?.severity)"
                 >
                   <span>{{ isEnglish ? 'Holiday' : '節日' }}</span>
