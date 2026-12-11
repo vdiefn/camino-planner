@@ -148,18 +148,33 @@ async function prerender() {
       // 預留短暫時間讓 router.afterEach 與 watchEffect 完成 SEO Meta / hreflang / JSON-LD 寫入
       await page.waitForTimeout(150)
 
-      // 自動化 SEO 迴歸檢查：確保每頁僅有唯一 <h1>、具備正確 canonical 且未誤掛 noindex
+      // 自動化 SEO 迴歸檢查：確保每頁僅有唯一 <h1>、具備正確 canonical、非空 description、合法 JSON-LD 且未誤掛 noindex
       const seoAudit = await page.evaluate(() => {
         const h1Count = document.querySelectorAll('h1').length
         const canonicalHref = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
         const robotsContent = document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
-        return { h1Count, canonicalHref, robotsContent }
+        const description = document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() || ''
+        const jsonLdValid = [...document.querySelectorAll('script[type="application/ld+json"]')].every((el) => {
+          try {
+            JSON.parse(el.textContent || '')
+            return true
+          } catch {
+            return false
+          }
+        })
+        return { h1Count, canonicalHref, robotsContent, description, jsonLdValid }
       })
       if (seoAudit.h1Count !== 1) {
         throw new Error(`[SEO Audit] ${routePath} 的 <h1> 數量應為 1，實際為 ${seoAudit.h1Count}`)
       }
       if (!seoAudit.canonicalHref.startsWith('https://camino-plan.com/')) {
         throw new Error(`[SEO Audit] ${routePath} 缺少有效的 canonical URL: "${seoAudit.canonicalHref}"`)
+      }
+      if (!seoAudit.description) {
+        throw new Error(`[SEO Audit] ${routePath} 缺少非空的 <meta name="description">`)
+      }
+      if (!seoAudit.jsonLdValid) {
+        throw new Error(`[SEO Audit] ${routePath} 存在無法解析的 JSON-LD 結構化資料`)
       }
       if (seoAudit.robotsContent.toLowerCase().includes('noindex')) {
         throw new Error(`[SEO Audit] 公開路由 ${routePath} 誤掛了 noindex: "${seoAudit.robotsContent}"`)
