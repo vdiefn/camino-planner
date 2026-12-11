@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { CalendarDays, Backpack, TrainFront, Coins } from 'lucide-vue-next'
 import { useScheduleStore } from '@/stores/schedule'
+import { extractLocaleFromPath, localizePath } from '@/utils/localeRoute'
 
 const { t } = useI18n()
+const route = useRoute()
+const currentLocale = computed(() => extractLocaleFromPath(route.path))
 
 type TabType = 'schedule' | 'packing' | 'transport' | 'budget'
 
@@ -41,7 +45,7 @@ function handleTabClick(tab: TabType) {
   <nav :aria-label="t('nav.mobileNavLabel')" class="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 pb-safe backdrop-blur-md lg:hidden print:hidden">
     <div class="grid h-16 grid-cols-4 items-center">
       <a
-        :href="`/schedule/${currentRouteSlug}`"
+        :href="localizePath(`/schedule/${currentRouteSlug}`, currentLocale)"
         :class="[
           'flex h-full flex-col items-center justify-center gap-1 transition-colors cursor-pointer',
           currentTab === 'schedule' ? 'text-amber-600 font-medium' : 'text-slate-500 hover:text-slate-800',
@@ -53,7 +57,7 @@ function handleTabClick(tab: TabType) {
       </a>
 
       <a
-        href="/packing"
+        :href="localizePath('/packing', currentLocale)"
         :class="[
           'flex h-full flex-col items-center justify-center gap-1 transition-colors cursor-pointer',
           currentTab === 'packing' ? 'text-amber-600 font-medium' : 'text-slate-500 hover:text-slate-800',
@@ -65,7 +69,7 @@ function handleTabClick(tab: TabType) {
       </a>
 
       <a
-        :href="`/transport/${currentRouteSlug}`"
+        :href="localizePath(`/transport/${currentRouteSlug}`, currentLocale)"
         :class="[
           'flex h-full flex-col items-center justify-center gap-1 transition-colors cursor-pointer',
           currentTab === 'transport' ? 'text-amber-600 font-medium' : 'text-slate-500 hover:text-slate-800',
@@ -77,7 +81,7 @@ function handleTabClick(tab: TabType) {
       </a>
 
       <a
-        href="/budget"
+        :href="localizePath('/budget', currentLocale)"
         :class="[
           'flex h-full flex-col items-center justify-center gap-1 transition-colors cursor-pointer',
           currentTab === 'budget' ? 'text-amber-600 font-medium' : 'text-slate-500 hover:text-slate-800',
