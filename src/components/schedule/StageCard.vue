@@ -222,6 +222,7 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
                             highlight: stage.date,
                           },
                         }"
+                        rel="nofollow"
                         @click="close()"
                         class="text-xs font-medium text-slate-600 hover:text-slate-900 inline-flex items-center gap-0.5 transition-colors shrink-0 mt-0.5"
                       >
@@ -483,6 +484,7 @@ const openGoogleMapSearch = (queryType: 'supermarket' | 'pharmacy' | 'city') => 
                         highlight: stage.date,
                       },
                     }"
+                    rel="nofollow"
                     class="text-xs font-medium text-slate-600 hover:text-slate-900 inline-flex items-center gap-0.5 transition-colors shrink-0 mt-0.5"
                   >
                     <span>{{ isEnglish ? 'Calendar' : '日曆詳情' }}</span>

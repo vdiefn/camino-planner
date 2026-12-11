@@ -4,15 +4,25 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import LocaleLink from "./components/common/LocaleLink.vue";
 import router from "./router";
-import i18n from "./i18n";
+import i18n, { ensureLocaleLoaded, getInitialLocale } from "./i18n";
 import "./style.css";
 
-const app = createApp(App);
-const pinia = createPinia();
-pinia.use(piniaPluginPersistedstate);
+async function bootstrap() {
+  try {
+    await ensureLocaleLoaded(getInitialLocale());
+  } catch (error) {
+    console.error("[i18n] 初始化預設語系失敗:", error);
+  }
 
-app.use(pinia);
-app.use(i18n);
-app.use(router);
-app.component("LocaleLink", LocaleLink);
-app.mount("#app");
+  const app = createApp(App);
+  const pinia = createPinia();
+  pinia.use(piniaPluginPersistedstate);
+
+  app.use(pinia);
+  app.use(i18n);
+  app.use(router);
+  app.component("LocaleLink", LocaleLink);
+  app.mount("#app");
+}
+
+void bootstrap();

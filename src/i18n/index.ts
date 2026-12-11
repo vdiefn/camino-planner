@@ -1,11 +1,11 @@
 import { createI18n } from 'vue-i18n'
-import zhTW from './locales/zh-TW'
-import en from './locales/en'
 import { extractLocaleFromPath, type SupportedLocale } from '@/utils/localeRoute'
 
 export type { SupportedLocale }
 
 const STORAGE_KEY = 'camino_locale'
+const loadedLocales = new Set<SupportedLocale>()
+const loadingPromises = new Map<SupportedLocale, Promise<void>>()
 
 export function getInitialLocale(): SupportedLocale {
   if (typeof window === 'undefined') return 'zh-TW'
@@ -29,13 +29,36 @@ export const i18n = createI18n({
   legacy: false,
   locale: getInitialLocale(),
   fallbackLocale: 'zh-TW',
-  messages: {
-    'zh-TW': zhTW,
-    en,
-  },
+  messages: {},
 })
 
-export function setAppLocale(locale: SupportedLocale) {
+export async function ensureLocaleLoaded(locale: SupportedLocale): Promise<void> {
+  if (loadedLocales.has(locale)) return
+
+  const pending = loadingPromises.get(locale)
+  if (pending) return pending
+
+  const task = (async () => {
+    const mod =
+      locale === 'en'
+        ? await import('./locales/en')
+        : await import('./locales/zh-TW')
+    i18n.global.setLocaleMessage(locale, mod.default)
+    loadedLocales.add(locale)
+  })().finally(() => {
+    loadingPromises.delete(locale)
+  })
+
+  loadingPromises.set(locale, task)
+  return task
+}
+
+export async function setAppLocale(locale: SupportedLocale): Promise<void> {
+  try {
+    await ensureLocaleLoaded(locale)
+  } catch (error) {
+    console.error('[i18n] 載入語系檔失敗:', { locale, error })
+  }
   if (i18n.global.locale.value !== locale) {
     i18n.global.locale.value = locale
   }

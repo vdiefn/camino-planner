@@ -441,7 +441,7 @@ const CHUNK_RELOAD_KEY = 'camino_chunk_reload'
 // 1. 舊版 ?lang=en / ?lang=zh-TW 自動轉址至對應語系 URL 並保留其餘 Query / Hash
 // 2. 強制以 URL pathname 同步 i18n 語系（URL 為唯一真實來源）
 // 3. 驗證動態參數合法性，非法時 fallback 並維持原語系前綴
-router.beforeEach((to, from) => {
+router.beforeEach(async (to, from) => {
   if (to.path !== from.path) {
     startRouteLoading()
   }
@@ -459,7 +459,7 @@ router.beforeEach((to, from) => {
   }
 
   const urlLocale: SupportedLocale = extractLocaleFromPath(to.path)
-  setAppLocale(urlLocale)
+  await setAppLocale(urlLocale)
 
   if (to.name === 'guide-detail') {
     const slug = to.params.slug as string

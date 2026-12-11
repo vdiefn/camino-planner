@@ -19,7 +19,10 @@ const CATEGORY_LABELS: Record<string, string> = {
   general: '💬 其他回饋 / 朝聖心得'
 }
 
-const PROD_ORIGIN_REGEX = /^https:\/\/([a-z0-9-]+\.)?camino-plan\.com$/
+const ALLOWED_PROD_ORIGINS = new Set([
+  'https://camino-plan.com',
+  'https://www.camino-plan.com',
+])
 const LOCAL_ORIGIN_REGEX = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/
 const MAX_BODY_CHARS = 8192
 const MAX_CONTENT_LENGTH = 2000
@@ -52,7 +55,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const origin = request.headers.get('Origin')
     const isAllowedOrigin =
       Boolean(origin) &&
-      (PROD_ORIGIN_REGEX.test(origin!) || (isLocalReq && LOCAL_ORIGIN_REGEX.test(origin!)))
+      (ALLOWED_PROD_ORIGINS.has(origin!) || (isLocalReq && LOCAL_ORIGIN_REGEX.test(origin!)))
     if (!isAllowedOrigin) {
       return jsonResponse({ success: false, error: '非法請求來源' }, 403)
     }

@@ -22,11 +22,9 @@ import {
   TrainFront,
   Coins,
 } from 'lucide-vue-next'
-import { useRoute, useRouter } from 'vue-router'
 import { useScheduleStore } from '@/stores/schedule'
 import { useFeedbackModal } from '@/composables/useFeedbackModal'
 import { useSyncBackup } from '@/composables/useSyncBackup'
-import { extractLocaleFromPath, localizePath } from '@/utils/localeRoute'
 import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 
 interface Props {
@@ -38,8 +36,6 @@ const emit = defineEmits<{
   (e: 'update:isOpen', value: boolean): void
 }>()
 
-const route = useRoute()
-const router = useRouter()
 const scheduleStore = useScheduleStore()
 const { openFeedback } = useFeedbackModal()
 const { openSyncModal } = useSyncBackup()
@@ -55,11 +51,6 @@ const currentRouteSlug = computed(() => {
 
 function close() {
   emit('update:isOpen', false)
-}
-
-function navigateTo(path: string) {
-  close()
-  router.push(localizePath(path, extractLocaleFromPath(route.path)))
 }
 
 function handleOpenSync() {
@@ -136,9 +127,9 @@ function handleOpenFeedback() {
                 </span>
                 <nav class="py-1">
                   <!-- 行程規劃 -->
-                  <button
-                    type="button"
-                    @click="navigateTo(`/schedule/${currentRouteSlug}`)"
+                  <LocaleLink
+                    :to="`/schedule/${currentRouteSlug}`"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-amber-50/70 text-slate-700 hover:text-amber-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -149,12 +140,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.schedule') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 裝備負重 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/packing')"
+                  <LocaleLink
+                    to="/packing"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-emerald-50/70 text-slate-700 hover:text-emerald-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -165,12 +156,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.packingLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 起點交通 -->
-                  <button
-                    type="button"
-                    @click="navigateTo(`/transport/${currentRouteSlug}`)"
+                  <LocaleLink
+                    :to="`/transport/${currentRouteSlug}`"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-sky-50/70 text-slate-700 hover:text-sky-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -181,12 +172,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.transportLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 花費預算 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/budget')"
+                  <LocaleLink
+                    to="/budget"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-rose-50/70 text-slate-700 hover:text-rose-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -197,7 +188,7 @@ function handleOpenFeedback() {
                         {{ $t('nav.budgetLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
                 </nav>
               </div>
 
@@ -208,9 +199,9 @@ function handleOpenFeedback() {
                 </span>
                 <nav class="py-1">
                   <!-- 歷史淵源 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/history')"
+                  <LocaleLink
+                    to="/history"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-amber-50/70 text-slate-700 hover:text-amber-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -221,12 +212,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.historyLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 路線攻略 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/routes')"
+                  <LocaleLink
+                    to="/routes/frances"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-emerald-50/70 text-slate-700 hover:text-emerald-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -237,12 +228,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.routesLongAlt') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 行前指南 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/guides')"
+                  <LocaleLink
+                    to="/guides"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-violet-50/70 text-slate-700 hover:text-violet-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -253,12 +244,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.guidesLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 歷史氣候 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/weather')"
+                  <LocaleLink
+                    to="/weather"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-rose-50/70 text-slate-700 hover:text-rose-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -269,12 +260,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.weatherLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 朝聖日曆 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/calendar')"
+                  <LocaleLink
+                    to="/calendar"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-sky-50/70 text-slate-700 hover:text-sky-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -285,12 +276,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.calendarLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 各國朝聖人數統計 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/stats')"
+                  <LocaleLink
+                    to="/stats"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-amber-50/70 text-slate-700 hover:text-amber-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -301,12 +292,12 @@ function handleOpenFeedback() {
                         {{ $t('nav.statsLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
 
                   <!-- 常見問題 -->
-                  <button
-                    type="button"
-                    @click="navigateTo('/faq')"
+                  <LocaleLink
+                    to="/faq"
+                    @click="close"
                     class="w-full flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-emerald-50/70 text-slate-700 hover:text-emerald-700 transition-colors text-left group cursor-pointer"
                   >
                     <div class="flex items-center gap-2.5">
@@ -317,7 +308,7 @@ function handleOpenFeedback() {
                         {{ $t('nav.faqLong') }}
                       </div>
                     </div>
-                  </button>
+                  </LocaleLink>
                 </nav>
               </div>
 
@@ -364,14 +355,14 @@ function handleOpenFeedback() {
 
             <!-- 抽屜底部：隱私政策與版權 -->
             <div class="px-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-              <button
-                type="button"
-                @click="navigateTo('/privacy')"
+              <LocaleLink
+                to="/privacy"
+                @click="close"
                 class="inline-flex items-center gap-1.5 hover:text-slate-600 transition-colors cursor-pointer"
               >
                 <ShieldCheck class="w-3.5 h-3.5" />
                 <span>{{ $t('nav.privacy') }}</span>
-              </button>
+              </LocaleLink>
               <span>v1.0</span>
             </div>
           </DialogPanel>
