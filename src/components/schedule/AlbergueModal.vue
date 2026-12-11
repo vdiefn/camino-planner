@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Dialog, DialogPanel, DialogTitle, TransitionRoot, TransitionChild } from '@headlessui/vue'
-import { X, BedDouble, ExternalLink, Phone, MessageSquare, Flag } from 'lucide-vue-next'
+import { X, BedDouble, ExternalLink, Phone, MessageSquare, Flag, Loader2 } from 'lucide-vue-next'
 import type { Accommodation, UserStage, Waypoint } from '@/types/camino'
 import { useScheduleStore } from '@/stores/schedule'
-import { accommodations } from '@/data/accommodations'
 import { useFeedbackModal } from '@/composables/useFeedbackModal'
 
 const { t, locale } = useI18n()
@@ -88,6 +87,34 @@ function formatOperatingHours(acc: Accommodation): string {
   })
 }
 
+const accommodationsData = shallowRef<Accommodation[]>([])
+const isLoadingAccommodations = ref(false)
+const hasLoadError = ref(false)
+
+async function ensureAccommodationsLoaded() {
+  if (accommodationsData.value.length > 0 || isLoadingAccommodations.value) return
+  isLoadingAccommodations.value = true
+  hasLoadError.value = false
+  try {
+    const mod = await import('@/data/accommodations')
+    accommodationsData.value = mod.accommodations
+  } catch {
+    hasLoadError.value = true
+  } finally {
+    isLoadingAccommodations.value = false
+  }
+}
+
+watch(
+  () => props.isOpen,
+  (open) => {
+    if (open) {
+      void ensureAccommodationsLoaded()
+    }
+  },
+  { immediate: true },
+)
+
 // 取得該分段結束城鎮（向 Store 集中查找）
 const endWaypoint = computed<Waypoint | undefined>(() => {
   if (!props.stage) return undefined
@@ -97,7 +124,7 @@ const endWaypoint = computed<Waypoint | undefined>(() => {
 // 取得該分段結束城鎮的所有庇護所（現役優先、季節休館次之、整修暫閉沉底）
 const localAlbergues = computed(() => {
   if (!props.stage) return []
-  const matched = accommodations.filter(a => a.waypointId === props.stage!.endWaypointId)
+  const matched = accommodationsData.value.filter(a => a.waypointId === props.stage!.endWaypointId)
   const getSortRank = (acc: Accommodation): number => {
     const state = getCardClosureState(acc)
     if (state === 'TEMPORARILY_CLOSED') return 2
@@ -194,7 +221,33 @@ function handleReport(albergueName?: string) {
               <!-- 庇護所清單 -->
               <div class="mt-3 space-y-3 max-h-96 overflow-y-auto pr-1">
                 <div
-                  v-if="localAlbergues.length === 0"
+                  v-if="isLoadingAccommodations"
+                  class="flex flex-col items-center justify-center py-12 px-4 text-slate-500"
+                >
+                  <Loader2 class="w-6 h-6 animate-spin text-amber-500 mb-2" />
+                  <p class="text-xs font-medium">
+                    {{ locale === 'en' ? 'Loading accommodations...' : '載入庇護所資料中…' }}
+                  </p>
+                </div>
+
+                <div
+                  v-else-if="hasLoadError"
+                  class="py-6 px-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 space-y-3 my-2"
+                >
+                  <p class="text-xs text-slate-600 font-normal">
+                    {{ locale === 'en' ? 'Failed to load accommodations. Please check your connection and try again.' : '庇護所資料載入失敗，請確認網路連線後重試。' }}
+                  </p>
+                  <button
+                    type="button"
+                    @click="ensureAccommodationsLoaded"
+                    class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-medium transition-colors cursor-pointer"
+                  >
+                    {{ locale === 'en' ? 'Retry' : '重新載入' }}
+                  </button>
+                </div>
+
+                <div
+                  v-else-if="localAlbergues.length === 0"
                   class="py-6 px-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 space-y-3 my-2"
                 >
                   <p class="text-xs text-slate-600 font-normal">
