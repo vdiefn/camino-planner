@@ -197,7 +197,7 @@ function handleTabClick(tab: TabType) {
               </MenuItem>
               <MenuItem v-slot="{ active }">
                 <LocaleLink
-                  to="/routes"
+                  to="/routes/frances"
                   :aria-current="isGuideActive('/routes') ? 'page' : undefined"
                   :class="[
                     active || isGuideActive('/routes') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700',
