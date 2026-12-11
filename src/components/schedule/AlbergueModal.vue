@@ -87,18 +87,24 @@ function formatOperatingHours(acc: Accommodation): string {
   })
 }
 
-const accommodationsData = shallowRef<Accommodation[]>([])
+const allAccommodations = shallowRef<Accommodation[]>([])
+const hasLoadedAccommodations = ref(false)
 const isLoadingAccommodations = ref(false)
 const hasLoadError = ref(false)
 
 async function ensureAccommodationsLoaded() {
-  if (accommodationsData.value.length > 0 || isLoadingAccommodations.value) return
+  if (hasLoadedAccommodations.value || isLoadingAccommodations.value) return
   isLoadingAccommodations.value = true
   hasLoadError.value = false
   try {
     const mod = await import('@/data/accommodations')
-    accommodationsData.value = mod.accommodations
-  } catch {
+    allAccommodations.value = mod.accommodations
+    hasLoadedAccommodations.value = true
+  } catch (error) {
+    console.error('[AlbergueModal] 載入庇護所資料失敗:', {
+      waypointId: props.stage?.endWaypointId,
+      error,
+    })
     hasLoadError.value = true
   } finally {
     isLoadingAccommodations.value = false
@@ -124,7 +130,7 @@ const endWaypoint = computed<Waypoint | undefined>(() => {
 // 取得該分段結束城鎮的所有庇護所（現役優先、季節休館次之、整修暫閉沉底）
 const localAlbergues = computed(() => {
   if (!props.stage) return []
-  const matched = accommodationsData.value.filter(a => a.waypointId === props.stage!.endWaypointId)
+  const matched = allAccommodations.value.filter(a => a.waypointId === props.stage!.endWaypointId)
   const getSortRank = (acc: Accommodation): number => {
     const state = getCardClosureState(acc)
     if (state === 'TEMPORARILY_CLOSED') return 2
