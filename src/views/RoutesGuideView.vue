@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, watchEffect, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import {
@@ -20,6 +20,7 @@ import {
 } from '@/data/routesGuide'
 import type { RouteId } from '@/types/route'
 import { useScheduleStore } from '@/stores/schedule'
+import { localizePath } from '@/utils/localeRoute'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -49,6 +50,56 @@ const currentRoute = computed<RouteGuideItem>(() => {
     ROUTES_GUIDE_LIST.find((r) => r.id === activeRouteId.value) ||
     ROUTES_GUIDE_LIST[0]
   )
+})
+
+watchEffect(() => {
+  if (typeof document === 'undefined') return
+  const siteOrigin = 'https://camino-plan.com'
+  const isEn = locale.value.startsWith('en')
+  const targetLocale = isEn ? 'en' : 'zh-TW'
+  const routeItem = currentRoute.value
+  const homeUrl = `${siteOrigin}${localizePath('/', targetLocale)}`
+  const routeUrl = `${siteOrigin}${localizePath(`/routes/${routeItem.id}`, targetLocale)}`
+  const routeLabel = isEn
+    ? `${routeItem.nameEn || routeItem.spanishName} Guide`
+    : `${routeItem.name}深度攻略`
+
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Camino Plan',
+        item: homeUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: isEn ? 'Route Guides' : '路線攻略',
+        item: `${siteOrigin}${localizePath('/routes/frances', targetLocale)}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: routeLabel,
+        item: routeUrl,
+      },
+    ],
+  }
+
+  document.head.querySelector('#routes-guide-schema')?.remove()
+  const script = document.createElement('script')
+  script.id = 'routes-guide-schema'
+  script.type = 'application/ld+json'
+  script.text = JSON.stringify(schemaData).replaceAll('<', '\\u003c')
+  document.head.appendChild(script)
+})
+
+onUnmounted(() => {
+  if (typeof document === 'undefined') return
+  document.head.querySelector('#routes-guide-schema')?.remove()
 })
 </script>
 

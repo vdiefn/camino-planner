@@ -378,11 +378,11 @@ onUnmounted(() => {
           <div
             class="flex items-center justify-between md:justify-start md:gap-1.5 mb-3"
           >
-            <h3
+            <h2
               class="text-sm sm:text-sm md:font-normal text-slate-800"
             >
               {{ t('transport.selectOriginCity') }}
-            </h3>
+            </h2>
 
             <!-- 貼心小提醒按鈕 (點擊開啟 Modal) -->
             <button
@@ -459,11 +459,11 @@ onUnmounted(() => {
         <div
           class="hidden md:block rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
         >
-          <h3
+          <h2
             class="text-sm md:text-base font-medium text-slate-800 mb-2.5 flex items-center gap-1.5"
           >
             <span>{{ t('transport.bookingPlatformsTitle') }}</span>
-          </h3>
+          </h2>
           <div class="grid grid-cols-2 gap-2 text-xs md:text-sm">
             <a
               v-for="platform in bookingPlatforms"
@@ -491,9 +491,9 @@ onUnmounted(() => {
         >
           <!-- 第一行：路線名稱 ＋ 耗時與票價 -->
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-sm sm:text-base md:text-lg font-bold text-slate-900">
+            <h2 class="text-sm sm:text-base md:text-lg font-bold text-slate-900">
               {{ locale === 'en' && currentRoute.titleEn ? currentRoute.titleEn : currentRoute.title }}
-            </h3>
+            </h2>
             <div class="flex items-center gap-4 text-sm sm:text-base">
               <div class="flex items-center gap-1.5 text-slate-600">
                 <Clock class="h-3.5 w-3.5 text-slate-400" />
@@ -541,9 +541,9 @@ onUnmounted(() => {
         </div>
 
         <div class="flex items-center justify-between">
-          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">
             {{ t('transport.stepsCount', { count: currentRoute.steps.length }) }}
-          </h3>
+          </h2>
           <!-- 手機模式專屬：一鍵全部收合/展開切換按鈕 -->
           <button
             type="button"

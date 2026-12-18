@@ -204,9 +204,9 @@ function handleInputFocus(event: FocusEvent) {
         <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5">
-              <h3 class="text-sm sm:text-base text-slate-800">
+              <h2 class="text-sm sm:text-base text-slate-800">
                 {{ t('budget.budgetStyle') }}
-              </h3>
+              </h2>
               <button
                 type="button"
                 @click.stop="isTipsModalOpen = true"
@@ -333,9 +333,9 @@ function handleInputFocus(event: FocusEvent) {
         <!-- 2. 天數連動與自訂控制器 -->
         <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base text-slate-800">
+            <h2 class="text-sm sm:text-base text-slate-800">
               {{ t('budget.daysControl.title') }}
-            </h3>
+            </h2>
             <span class="text-sm font-mono text-slate-700 px-2 py-0.5">
               {{ t('budget.daysControl.daysUnit', { days: budgetStore.effectiveDays }) }}
             </span>
@@ -440,10 +440,10 @@ function handleInputFocus(event: FocusEvent) {
         <!-- 一、行前固定支出 -->
         <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100 gap-2">
-            <h3 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h2 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Plane class="w-4 h-4 text-sky-600 shrink-0" />
               <span>{{ t('budget.categories.fixed') }}</span>
-            </h3>
+            </h2>
             <span class="text-xs font-bold font-mono text-slate-900 shrink-0 whitespace-nowrap">
               <template v-if="locale === 'en'">
                 {{ t('budget.categories.fixedSubtotal', { eur: fixedSubtotalEur.toLocaleString() }) }}
@@ -499,10 +499,10 @@ function handleInputFocus(event: FocusEvent) {
         <!-- 二、徒步路上每日開銷 (EUR/天) -->
         <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100 gap-2">
-            <h3 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h2 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Footprints class="w-4 h-4 text-amber-500 shrink-0" />
               <span>{{ t('budget.categories.daily', { days: budgetStore.effectiveDays }) }}</span>
-            </h3>
+            </h2>
             <div class="text-right shrink-0">
               <span class="text-xs font-bold font-mono text-slate-900 block">
                 €{{ budgetStore.summary.totalDailyWalkingEur.toFixed(2) }}
@@ -586,10 +586,10 @@ function handleInputFocus(event: FocusEvent) {
         <!-- 三、前後跨國接駁交通 (EUR) -->
         <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100 gap-2">
-            <h3 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h2 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
               <Train class="w-4 h-4 text-indigo-600 shrink-0" />
               <span>{{ t('budget.categories.transit') }}</span>
-            </h3>
+            </h2>
             <div class="text-right shrink-0">
               <span class="text-xs font-bold font-mono text-slate-900 block">
                 €{{ budgetStore.summary.transitTotalEur.toFixed(2) }}
@@ -635,10 +635,10 @@ function handleInputFocus(event: FocusEvent) {
         <!-- 四、突發應急金 (EUR) -->
         <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100 gap-2">
-            <h3 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h2 class="text-xs sm:text-sm md:text-base font-semibold text-slate-800 flex items-center gap-1.5 sm:gap-2 min-w-0">
               <ShieldAlert class="w-4 h-4 text-amber-600 shrink-0" />
               <span>{{ t('budget.categories.emergency') }}</span>
-            </h3>
+            </h2>
             <div class="text-right shrink-0">
               <span class="text-xs font-bold font-mono text-slate-900 block">
                 €{{ budgetStore.summary.emergencyFundEur.toFixed(2) }}

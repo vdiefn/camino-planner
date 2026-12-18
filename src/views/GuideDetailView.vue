@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Clock,
   AlertTriangle,
+  Sparkles,
 } from 'lucide-vue-next'
 import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
