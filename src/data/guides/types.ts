@@ -43,6 +43,7 @@ export interface GuideArticle {
   category: GuideCategory;
   title: string;
   titleEn: string;
+  seoTitleEn?: string;
   subtitle: string;
   subtitleEn: string;
   seoDescription: string;

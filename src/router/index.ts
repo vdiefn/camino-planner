@@ -615,7 +615,7 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
     if (article) {
       if (isEn) {
         return {
-          title: `${article.titleEn} | Camino Plan`,
+          title: `${article.seoTitleEn || article.titleEn} | Camino Plan`,
           description: article.seoDescriptionEn,
           keywords: article.keywordsEn,
         }
@@ -692,13 +692,13 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
       appSchemaEl.type = 'application/ld+json'
       document.head.appendChild(appSchemaEl)
     }
-    appSchemaEl.text = JSON.stringify({
-      '@context': 'https://schema.org',
+    const pageLabel = seo.title.replace(/\s*\|\s*Camino Plan.*$/, '')
+    const webAppNode = {
       '@type': 'WebApplication',
-      name: isEn ? 'Camino Plan — Camino de Santiago Planner' : 'Camino Plan 朝聖之路規劃工具',
-      url: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
+      name: pageLabel,
+      url: seoUrls.canonicalUrl,
       inLanguage: isEn ? 'en' : 'zh-TW',
-      description: DEFAULT_SEO[isEn ? 'en' : 'zh-TW'].description,
+      description: seo.description,
       applicationCategory: 'TravelApplication',
       operatingSystem: 'All',
       offers: {
@@ -706,6 +706,46 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
         price: '0',
         priceCurrency: 'USD',
       },
+    }
+
+    const graphNodes: Record<string, unknown>[] =
+      activeRoute.name === 'landing'
+        ? [
+            {
+              '@type': 'WebSite',
+              name: 'Camino Plan',
+              alternateName: isEn
+                ? 'Camino de Santiago Planner'
+                : 'Camino Plan 朝聖之路規劃工具',
+              url: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
+              inLanguage: isEn ? 'en' : 'zh-TW',
+            },
+            webAppNode,
+          ]
+        : [
+            webAppNode,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Camino Plan',
+                  item: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: pageLabel,
+                  item: seoUrls.canonicalUrl,
+                },
+              ],
+            },
+          ]
+
+    appSchemaEl.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graphNodes,
     }).replaceAll('<', '\\u003c')
   }
 

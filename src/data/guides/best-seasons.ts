@@ -5,6 +5,7 @@ export const bestSeasonsGuide: GuideArticle = {
   category: "route-strategy",
   title: "朝聖之路適合月份：幾月去最好？四季氣候與人潮比較",
   titleEn: "When to Walk the Camino de Santiago: Seasonal Weather & Best Months",
+  seoTitleEn: "Camino Best Months & Seasonal Weather Guide",
   subtitle:
     "比較春、夏、秋、冬四季氣溫、降雨、人潮與庇護所營運狀況，了解不同季節的徒步優勢與風險，找出最適合你的出發月份。",
   subtitleEn:
