@@ -10663,6 +10663,7 @@ export const accommodations: Accommodation[] = [
     hasKitchen: false,
     bookingChannels: {
       phone: '+34 639 994 048',
+      whatsapp: '+34 639 994 048',
       officialWebsiteUrl: 'https://alberguedameiga.es',
       bookingComUrl: 'https://www.booking.com/hotel/es/o-albergue-da-meiga.html',
     },
@@ -10709,8 +10710,11 @@ export const accommodations: Accommodation[] = [
     priceEur: 22,
     bedCount: 31,
     hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [2, 10],
     bookingChannels: {
       phone: '+34 699 999 698',
+      whatsapp: '+34 699 999 698',
     },
     notes: '位於 Av. de Compostela 59（市場旁），31 床（約 €22，含隱私簾與插座），備廚房（微波爐/冰箱）、洗衣烘衣與後花園；雖官署登錄全年，惟 Gronze 標記實務開放至 10/31，冬季出發前建議先行確認。',
   },
@@ -10725,7 +10729,10 @@ export const accommodations: Accommodation[] = [
     hasKitchen: true,
     bookingChannels: {
       phone: '+34 659 044 129',
+      whatsapp: '+34 659 044 129',
       officialWebsiteUrl: 'https://paradadocaminopadron.com',
+      bookingComUrl:
+        'https://www.booking.com/hotel/es/albergue-a-parada-do-camino-padron-habitaciones-privadas.es.html',
     },
     notes: '位於 Praza de Manuel Rodríguez Cobián 1，全年開放，18 床私立庇護所（€18–22），備共用廚房，支援官網與 Booking.com 預訂。',
   },
@@ -10758,7 +10765,8 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 634 047 115',
     },
-    notes: '位於 Travesía Iria Flavia 131（距帕德隆中心約 1.5 公里，REAT 同址登記前身為 Albergue Río Sar / 曾用名 Albergue Sant-Yago），2 房共 14 床，備微波爐與熱水壺。',
+    notes:
+      '位於 Travesía Iria Flavia 131（距帕德隆中心約 1.5 公里，REAT 同址登記前身為 Albergue Río Sar / 曾用名 Albergue Sant-Yago），2 房共 14 床，備微波爐與熱水壺（支援 Booking.com 預訂）。',
   },
   {
     id: 'ACC_PORT_O_MILLADOIRO_ALBERGUE_MILLADO',
@@ -10852,12 +10860,14 @@ export const accommodations: Accommodation[] = [
     priceEur: 22,
     bedCount: 62,
     hasKitchen: true,
+    operatingStatus: 'SEASONAL',
+    openMonths: [3, 12],
     bookingChannels: {
       phone: '+34 981 563 525',
       officialWebsiteUrl: 'https://thelaststamp.es',
       bookingComUrl: 'https://www.booking.com/hotel/es/the-last-stamp.html',
     },
-    notes: '位於舊城區 Rúa do Preguntoiro 10，全年開放（提供 24 小時接待），約 62 床（€20–26），備共用廚房。',
+    notes: '位於舊城區 Rúa do Preguntoiro 10，每年 3 月 1 日至 12 月中旬開放（冬季休館，旺季提供 24 小時接待），約 62 床（€20–26），備共用廚房。',
   },
   {
     id: 'ACC_PORT_SANTIAGO_ALBERGUE_LA_ESTA',
@@ -10918,12 +10928,14 @@ export const accommodations: Accommodation[] = [
     priceEur: 35,
     bedCount: 80,
     hasKitchen: false,
+    operatingStatus: 'TEMPORARILY_CLOSED',
+    lastVerifiedAt: '2026-12',
     bookingChannels: {
       phone: '+34 981 560 282',
       officialWebsiteUrl: 'https://sanmartinpinario.eu',
       bookingComUrl: 'https://www.booking.com/hotel/es/hospederia-san-martin-pinario.html',
     },
-    notes: '大教堂正對面百年修道院，提供朝聖者專屬特惠單人房約 €35、雙人房約 €56（含早餐），建議持朝聖護照透過官網直接預約。',
+    notes: '[整修暫閉] 訂房系統顯示 2026/11/11–2027/11/11 期間整修閉館，出發前務必先向官網或電話確認是否恢復接待。大教堂正對面百年修道院，提供朝聖者專屬特惠單人房約 €35、雙人房約 €56（含早餐），建議持朝聖護照透過官網直接預約。',
   },
   {
     id: 'ACC_PORT_SANTIAGO_SAN_PAIO_ANTEALTARES',
@@ -10974,6 +10986,21 @@ export const accommodations: Accommodation[] = [
     notes: '位於 Rúa das Galeras 30（近葡萄牙之路西/南側進入舊城區 Porta Faxeira 動線），步行至大教堂僅 4 分鐘；無開放式煮食爐具，僅提供微波爐、冰箱及免費茶飲（備用手機 +34 699 591 238）。',
   },
   {
+    id: 'ACC_PORT_SANTIAGO_ROOTS_AND_BOOTS',
+    waypointId: 'portugues:santiago',
+    name: 'Albergue Roots & Boots',
+    chineseName: '根與靴朝聖庇護所 (Roots & Boots)',
+    type: 'PRIVATE',
+    priceEur: 16,
+    bedCount: 50,
+    hasKitchen: true,
+    bookingChannels: {
+      phone: '+34 699 631 594',
+      officialWebsiteUrl: 'https://rootsandboots.es',
+    },
+    notes: '位於大教堂西側 Campo das Hortas 16（19 世紀石屋翻修，附花園與大教堂景觀），鄰近葡萄牙之路西側進城與往世界盡頭出城起點，50 床、全年開放，備共用廚房（備用市話 +34 981 585 446）。',
+  },
+  {
     id: 'ACC_PORT_LABRUGE_ALBERGUE_DE_PERE',
     waypointId: 'portugues:labruge',
     name: 'Albergue de peregrinos São Tiago de Labruge',
@@ -10985,7 +11012,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+351 961 180 256',
     },
-    notes: 'Junta de Freguesia 公立庇護所（2024 年翻修，€15），67 床、備共用廚房與洗烘衣機；全年開放（僅 12/24–1/1 休館），須持朝聖護照現場排隊，不接受個人預約。',
+    notes: 'Junta de Freguesia 公立庇護所（2024 年翻修，€15），67 床、備共用廚房與洗烘衣機；全年開放（僅 12/21–1/3 休館），須持朝聖護照現場排隊，不接受個人預約（備用市話 +351 229 284 686）。',
   },
   {
     id: 'ACC_PORT_VILA_CHA_ALBERGUE_DE_PERE',
@@ -11085,14 +11112,14 @@ export const accommodations: Accommodation[] = [
     chineseName: '里巴馬爾聖若瑟堂區庇護所',
     type: 'PAROCHIAL',
     priceEur: 10,
-    bedCount: 36,
+    bedCount: 26,
     hasKitchen: true,
     operatingStatus: 'SEASONAL',
     openMonths: [3, 11],
     bookingChannels: {
       phone: '+351 252 622 314',
     },
-    notes: '堂區庇護所（36 床，€10），每年 3/1–11/30 開放（週一常休館），冬季休館；設共用廚房與單車停放。',
+    notes: '堂區庇護所（26 床，€10），每年 3/1–11/30 開放（週一常休館），冬季休館；設共用廚房與單車停放。',
   },
   {
     id: 'ACC_PORT_APULIA_ALBERGUE_SANTIAG',
@@ -11160,7 +11187,7 @@ export const accommodations: Accommodation[] = [
     chineseName: '馬里尼亞什住宿加早餐旅宿',
     type: 'PRIVATE',
     priceEur: 21,
-    bedCount: 14,
+    bedCount: 21,
     hasKitchen: false,
     bookingChannels: {
       phone: '+351 253 100 843',
@@ -11458,7 +11485,7 @@ export const accommodations: Accommodation[] = [
     name: 'Hostel Baionamar',
     chineseName: '巴約納馬爾朝聖青旅 (Baionamar)',
     type: 'PRIVATE',
-    priceEur: 20,
+    priceEur: 22,
     bedCount: 18,
     hasKitchen: true,
     bookingChannels: {
@@ -11467,7 +11494,7 @@ export const accommodations: Accommodation[] = [
       bookingComUrl: 'https://www.booking.com/hotel/es/hostel-baionamar.html',
     },
     operatingStatus: 'SEASONAL',
-    openMonths: [3, 10],
+    openMonths: [3, 11],
     notes: '位於 Rúa Venezuela，18 床附共用簡易廚房，每年 3 月至 10 月底（或 11 月初）季節開放。',
   },
   {
@@ -11513,7 +11540,7 @@ export const accommodations: Accommodation[] = [
     bookingChannels: {
       phone: '+34 986 213 856',
     },
-    notes: '市立建物交由社區協會代管，位於 Vigo 南郊 Valadares 山區支線（距海岸主線分岔約 6 公里），全年開放但週一公休，僅 6 床務必當日電洽確認。',
+    notes: '市立建物交由社區協會代管，位於 Vigo 南郊 Valadares 山區支線（距海岸主線分岔約 6 公里），全年開放但週一公休；基礎 6 床（FEAACS 名錄登錄擴充總容量達 26 床），務必當日電洽確認。',
   },
   {
     id: 'ACC_PORT_PORTO_BEST_GUEST_PORTO',
@@ -11656,13 +11683,13 @@ export const accommodations: Accommodation[] = [
     name: 'Alma Peregrina - The Pilgrims Retreat',
     chineseName: '朝聖者靈魂鄉村民宿 (Alma Peregrina)',
     type: 'HOSTEL',
-    priceEur: 75,
+    priceEur: 110,
     bedCount: 10,
     hasKitchen: true,
     bookingChannels: {
       phone: '+351 934 608 624',
     },
-    notes: '原名 Casa Rural Alma Peregrina（RNAL 151808/AL），位於 Santagões / Junqueira（距主步道約 250 公尺），純獨立房與微屋無上下舖，房間數少建議提早預訂。',
+    notes: '原名 Casa Rural Alma Peregrina（RNAL 151808/AL），位於 Santagões / Junqueira（距主步道約 250 公尺），純獨立房與微屋無上下舖，房間數少建議提早透過 Booking.com 或電話預訂。',
   },
   {
     id: 'ACC_PORT_RATES_CASA_ANABELA',
@@ -11985,7 +12012,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://www.sardinesandfriends.com/',
       bookingComUrl: 'https://www.booking.com/hotel/pt/sardines-and-friends.html',
     },
-    notes: 'RNAL 116045/AL，距步道 50 公尺，至少 17 床（含 6/5/6 床宿舍與雙人房），備共用廚房與露臺。',
+    notes: 'RNAL 13050/AL，距步道 50 公尺，至少 17 床（含 6/5/6 床宿舍與雙人房），備共用廚房與露臺。',
   },
   {
     id: 'ACC_PORT_POVOA_DE_VARZIM_SARDINES_FRIENDS_HOSTEL_06',
@@ -14357,7 +14384,7 @@ export const accommodations: Accommodation[] = [
     name: 'Pensión Bowling',
     chineseName: '保齡球傳統客棧',
     type: 'HOSTEL',
-    priceEur: 40,
+    priceEur: 50,
     bedCount: 50,
     hasKitchen: false,
     bookingChannels: {
@@ -14427,7 +14454,7 @@ export const accommodations: Accommodation[] = [
       officialWebsiteUrl: 'https://pensioneuropa.com/',
       bookingComUrl: 'https://www.booking.com/hotel/es/pension-europa-irun.html',
     },
-    notes: '位於 Av. Iparralde 59（西法邊境聖地亞哥大橋與 FICOBA 展覽中心旁，距市中心約 1.2 公里，14 房 24 床），與 Hotel Aitana 同集團並共用咖啡廳餐廳。',
+    notes: 'Euskadi REATE HSS00584，位於 Av. Iparralde 59（西法邊境聖地亞哥大橋與 FICOBA 展覽中心旁，距市中心約 1.2 公里，14 房 24 床），與 Hotel Aitana 同集團並共用咖啡廳餐廳。',
   },
   {
     id: 'ACC_NORTE_IRUN_SUITES_MENDIBIL',
@@ -14442,7 +14469,7 @@ export const accommodations: Accommodation[] = [
       phone: '+34 622 90 00 71',
       bookingComUrl: 'https://www.booking.com/hotel/es/suites-mendibil.html',
     },
-    notes: 'Euskadi REATE LSS002456 合法套房民宿，位於伊倫市中心購物中心旁，具備自炊小廚房與洗衣設備，支援單日預訂。',
+    notes: 'Euskadi REATE LSS00245 合法套房民宿，位於伊倫市中心購物中心旁，具備自炊小廚房與洗衣設備，支援單日預訂。',
   },
   {
     id: 'ACC_NORTE_IRUN_HOTEL_AITANA',
@@ -20449,11 +20476,12 @@ export const accommodations: Accommodation[] = [
     name: 'R4Hostel',
     chineseName: '維戈 R4 舊城朝聖青旅',
     type: 'PRIVATE',
-    priceEur: 22,
+    priceEur: 24,
     bedCount: 22,
     hasKitchen: true,
     bookingChannels: {
       phone: '+34 986 699 727',
+      whatsapp: '+34 699 322 429',
       bookingComUrl: 'https://www.booking.com/hotel/es/r4hostel-vigo.html',
     },
     operatingStatus: 'SEASONAL',
@@ -20467,12 +20495,12 @@ export const accommodations: Accommodation[] = [
     chineseName: '維戈自助朝聖青年旅舍',
     type: 'PRIVATE',
     priceEur: 30,
-    bedCount: 66,
+    bedCount: 58,
     hasKitchen: false,
     bookingChannels: {
       officialWebsiteUrl: 'https://vigobedsandrooms.com/',
     },
-    notes: 'REAT 登記大型自助青旅（Rúa Emilia Pardo Bazán 12，66 床含宿舍與雙人房），採全線上虛擬櫃檯與密碼門鎖自助入住，全年開放可補足冬季休館與 Xunta 公立館滿床缺口。',
+    notes: 'REAT 登記大型自助青旅（Rúa Emilia Pardo Bazán 12，58 床含宿舍與雙人房），採全線上虛擬櫃檯與密碼門鎖自助入住，全年開放可補足冬季休館與 Xunta 公立館滿床缺口。',
   },
   {
     id: 'ACC_NORTE_SAN_SEBASTIAN_UBA_HOSTEL',
