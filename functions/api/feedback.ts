@@ -2,6 +2,7 @@ interface Env {
   EMAIL_WORKER?: {
     fetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
   }
+  TURNSTILE_SECRET?: string
 }
 
 interface FeedbackPayload {
@@ -10,6 +11,7 @@ interface FeedbackPayload {
   content: string
   contact?: string
   botField?: string // 蜜罐欄位 (Honeypot)
+  turnstileToken?: string
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -89,6 +91,33 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     // 1. 防機器人蜜罐檢查 (若機器人填寫了隱藏欄位直接靜默忽略，避免垃圾信)
     if (body.botField) {
       return jsonResponse({ success: true, message: 'Received' }, 200)
+    }
+
+    // 1.5 Cloudflare Turnstile 驗證（若已於 Cloudflare Pages 設定 TURNSTILE_SECRET 則強制校驗）
+    if (env.TURNSTILE_SECRET) {
+      const token = typeof body.turnstileToken === 'string' ? body.turnstileToken.trim() : ''
+      if (!token) {
+        return jsonResponse({ success: false, error: '請先完成人機驗證' }, 403)
+      }
+      try {
+        const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+          method: 'POST',
+          signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            secret: env.TURNSTILE_SECRET,
+            response: token,
+            remoteip: request.headers.get('CF-Connecting-IP') || undefined,
+          }),
+        })
+        const verifyData = (await verifyRes.json()) as { success?: boolean }
+        if (!verifyRes.ok || !verifyData.success) {
+          return jsonResponse({ success: false, error: '人機驗證失敗，請重試' }, 403)
+        }
+      } catch (err) {
+        console.error('Turnstile 驗證服務異常:', err)
+        return jsonResponse({ success: false, error: '人機驗證服務暫時無法連線，請稍後再試' }, 502)
+      }
     }
 
     // 2. 嚴格型別與長度清洗
