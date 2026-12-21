@@ -30,6 +30,39 @@ const MAX_BODY_CHARS = 8192
 const MAX_CONTENT_LENGTH = 2000
 const MAX_FIELD_LENGTH = 120
 const UPSTREAM_TIMEOUT_MS = 5000
+const RATE_LIMIT_WINDOW_SEC = 60
+const RATE_LIMIT_MAX_REQUESTS = 5
+
+/**
+ * 利用 Cloudflare Edge Cache API 實施單節點 IP 速率限制，防範自動化腳本高頻濫用郵件轉發服務。
+ * 若處於無 caches.default 之本地開發環境則安全略過。
+ */
+async function isRateLimited(clientIp: string): Promise<boolean> {
+  if (!clientIp || typeof caches === 'undefined' || !('default' in caches)) {
+    return false
+  }
+  try {
+    const cache = (caches as unknown as { default: Cache }).default
+    const windowBucket = Math.floor(Date.now() / (RATE_LIMIT_WINDOW_SEC * 1000))
+    const cacheKey = new Request(
+      `https://rate-limit.internal/feedback?ip=${encodeURIComponent(clientIp)}&b=${windowBucket}`,
+    )
+    const cached = await cache.match(cacheKey)
+    const count = cached ? Number(await cached.text()) || 0 : 0
+    if (count >= RATE_LIMIT_MAX_REQUESTS) {
+      return true
+    }
+    await cache.put(
+      cacheKey,
+      new Response(String(count + 1), {
+        headers: { 'Cache-Control': `public, max-age=${RATE_LIMIT_WINDOW_SEC}` },
+      }),
+    )
+    return false
+  } catch {
+    return false
+  }
+}
 
 /** 移除換行與不可見控制字元，防止郵件主旨斷行與日誌注入 */
 function stripControlChars(value: string): string {
@@ -60,6 +93,25 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       (ALLOWED_PROD_ORIGINS.has(origin!) || (isLocalReq && LOCAL_ORIGIN_REGEX.test(origin!)))
     if (!isAllowedOrigin) {
       return jsonResponse({ success: false, error: '非法請求來源' }, 403)
+    }
+
+    const clientIp =
+      request.headers.get('CF-Connecting-IP') ||
+      request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+      ''
+    if (!isLocalReq && (await isRateLimited(clientIp))) {
+      return new Response(
+        JSON.stringify({ success: false, error: '請求過於頻繁，請稍後再試' }),
+        {
+          status: 429,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'X-Content-Type-Options': 'nosniff',
+            'Cache-Control': 'no-store',
+            'Retry-After': String(RATE_LIMIT_WINDOW_SEC),
+          },
+        },
+      )
     }
 
     const contentType = request.headers.get('Content-Type') || ''
@@ -137,10 +189,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (!formattedContent) {
       return jsonResponse({ success: false, error: '請輸入回饋內容' }, 400)
     }
+    if (typeof body.category !== 'string' || !Object.hasOwn(CATEGORY_LABELS, body.category)) {
+      return jsonResponse({ success: false, error: '無效的回饋分類' }, 400)
+    }
 
-    const categoryText = Object.hasOwn(CATEGORY_LABELS, body.category)
-      ? CATEGORY_LABELS[body.category]
-      : '💬 意見回饋'
+    const categoryText = CATEGORY_LABELS[body.category]
     const targetText = safeTarget ? `\n📌 相關對象：${safeTarget}` : ''
     const contactText = safeContact ? `\n👤 聯絡方式：${safeContact}` : '\n👤 聯絡方式：未填寫（匿名）'
 
