@@ -5,7 +5,32 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT_DIR = path.resolve(__dirname, '..')
 const SITEMAP_PATH = path.join(ROOT_DIR, 'public', 'sitemap.xml')
+const GUIDES_DIR = path.join(ROOT_DIR, 'src', 'data', 'guides')
 const SITE_ORIGIN = 'https://camino-plan.com'
+
+/**
+ * 自動掃描 src/data/guides/*.ts 取得所有實戰攻略 slug 與最後更新日期，
+ * 確保 Sitemap 與前端文章資料源 100% 同步，消除新增文章時漏登之風險。
+ */
+function loadGuideRoutes() {
+  const files = fs
+    .readdirSync(GUIDES_DIR)
+    .filter((file) => file.endsWith('.ts') && file !== 'index.ts' && file !== 'types.ts')
+    .sort()
+
+  return files.map((file) => {
+    const content = fs.readFileSync(path.join(GUIDES_DIR, file), 'utf-8')
+    const slugMatch = content.match(/slug:\s*['"]([^'"]+)['"]/)
+    const updatedMatch = content.match(/updatedAt:\s*['"](\d{4}-\d{2}-\d{2})['"]/)
+    if (!slugMatch) {
+      throw new Error(`[sitemap] 攻略檔案 ${file} 缺少 slug 欄位`)
+    }
+    return {
+      path: `/guides/${slugMatch[1]}`,
+      lastmod: updatedMatch ? updatedMatch[1] : '2026-11-25',
+    }
+  })
+}
 
 /**
  * 全站公開路由單一真實來源（SSOT）。
@@ -32,20 +57,9 @@ const PUBLIC_ROUTES = [
   { path: '/routes/frances', lastmod: '2026-11-23' },
   { path: '/routes/portugues', lastmod: '2026-11-23' },
   { path: '/routes/norte', lastmod: '2026-11-23' },
-  // 實戰攻略文章專區
+  // 實戰攻略文章專區（列表頁 + 自動掃描攻略文章）
   { path: '/guides', lastmod: '2026-11-23' },
-  { path: '/guides/best-seasons', lastmod: '2026-12-03' },
-  { path: '/guides/pyrenees-crossing', lastmod: '2026-11-23' },
-  { path: '/guides/last-100km-guide', lastmod: '2026-11-23' },
-  { path: '/guides/albergue-guide', lastmod: '2026-11-23' },
-  { path: '/guides/footwear-and-luggage', lastmod: '2026-11-23' },
-  { path: '/guides/budget-breakdown', lastmod: '2026-11-23' },
-  { path: '/guides/credencial-and-compostela', lastmod: '2026-11-25' },
-  { path: '/guides/finisterre-muxia-extension', lastmod: '2026-11-25' },
-  { path: '/guides/bedbug-prevention-and-hygiene', lastmod: '2026-11-25' },
-  { path: '/guides/solo-pilgrim-safety-and-etiquette', lastmod: '2026-11-25' },
-  { path: '/guides/pilgrim-menu-and-food', lastmod: '2026-11-25' },
-  { path: '/guides/sim-card-and-navigation', lastmod: '2026-11-25' },
+  ...loadGuideRoutes(),
   { path: '/weather', lastmod: '2026-11-23' },
   { path: '/calendar', lastmod: '2026-12-02' },
   { path: '/stats', lastmod: '2026-12-07' },
