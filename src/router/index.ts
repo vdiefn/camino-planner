@@ -19,15 +19,11 @@ const DEFAULT_SEO = {
     title: 'Camino Plan 朝聖之路規劃工具｜行程天數・裝備清單・預算試算',
     description:
       '專為聖雅各朝聖之路（Camino de Santiago）徒步者打造的免費規劃工具。涵蓋朝聖法國之路、葡萄牙之路與北方之路的每日天數行程表、里程計算、10% 體重裝備打包清單與起點交通攻略。',
-    keywords:
-      '朝聖之路, 聖雅各朝聖之路, 朝聖之路規劃, 朝聖法國之路, 法國之路規劃, 葡萄牙之路, 北方之路, 朝聖裝備清單, 庇護所, 完步證書, Camino de Santiago, Camino planner, Camino Francés, Camino Portugués, Camino del Norte',
   },
   en: {
     title: 'Free Camino de Santiago Planner & Packing Tools | Camino Plan',
     description:
       'Free minimalist planner for Camino de Santiago pilgrims. Daily stage distance calculator, 10% body weight packing checklist, and trailhead transport guides for French, Portuguese, and Northern ways. Works offline.',
-    keywords:
-      'Camino de Santiago, Camino planner, Camino Francés, Camino Portugués, Camino del Norte, Camino packing list, Camino budget calculator, albergue, compostela certificate, Camino route guide, Santiago de Compostela',
   },
 }
 
@@ -35,12 +31,10 @@ interface StaticSeoConfig {
   'zh-TW': {
     title: string
     description: string
-    keywords: string
   }
   en: {
     title: string
     description: string
-    keywords: string
   }
 }
 
@@ -50,15 +44,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: 'Camino Plan 朝聖之路規劃工具｜行程天數・裝備清單・預算試算',
       description:
         '專為聖雅各朝聖之路（Camino de Santiago）徒步者打造的免費規劃工具。涵蓋朝聖法國之路、葡萄牙之路與北方之路的每日天數行程表、里程計算、10% 體重裝備打包清單與起點交通攻略。',
-      keywords:
-        '朝聖之路, 聖雅各朝聖之路, 朝聖之路規劃, 朝聖法國之路, 法國之路規劃, 葡萄牙之路, 北方之路, Camino de Santiago, Camino planner, Camino Francés, Camino Portugués, Camino del Norte, Santiago de Compostela',
     },
     en: {
       title: 'Free Camino de Santiago Planner & Packing Tools | Camino Plan',
       description:
         'Free minimalist planner for Camino de Santiago pilgrims. Daily stage distance calculator, 10% body weight packing checklist, and trailhead transport guides for French, Portuguese, and Northern ways. Works offline.',
-      keywords:
-        'Camino de Santiago, Camino planner, Camino Francés, Camino Portugués, Camino del Norte, Camino packing list, Camino budget calculator, albergue, compostela certificate, Camino route guide',
     },
   },
   routes: {
@@ -66,15 +56,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '聖雅各三大經典朝聖路線攻略與難度評估 | Camino Plan',
       description:
         '法國之路、葡萄牙之路與北方之路深度攻略剖析。提供總里程、徒步天數、地形難度、路面鋪裝材質比例、最佳行走月份與避坑防禦提醒。',
-      keywords:
-        '聖雅各朝聖路線攻略, 路線難度評估, 法國之路攻略, 葡萄牙之路, 北方之路, Camino route guides, Camino difficulty, French Way, Portuguese Way, Northern Way, best months',
     },
     en: {
       title: 'Camino Route Guides & Difficulty Assessment | Camino Plan',
       description:
         'In-depth guide for Camino Francés, Portugués, and del Norte. Real-world distances, suggested days, trail difficulty, pavement surface breakdowns, best seasons, and essential pitfalls.',
-      keywords:
-        'Camino route guides, Camino Francés, Camino Portugués, Camino del Norte, trail difficulty, pavement surface, best months, pilgrimage guide',
     },
   },
   packing: {
@@ -82,15 +68,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '朝聖之路裝備清單：重量試算與打包指南 | Camino Plan',
       description:
         '科學化朝聖者背包負重計算機，嚴格把關 10% 體重負重警戒線，內建九大必備裝備分類與減重避坑指南。',
-      keywords:
-        '朝聖裝備清單, 朝聖負重計算機, 10%體重法則, 背包減重, Camino packing list, backpack weight calculator, 10% body weight rule, pilgrim gear list',
     },
     en: {
       title: 'Camino Packing Checklist & 10% Weight Calculator | Camino Plan',
       description:
         'Scientific Camino packing calculator adhering to the strict 10% body weight rule. Includes 9 essential categories and ultra-lightweight gear optimization tips.',
-      keywords:
-        'Camino packing checklist, backpack weight calculator, 10% body weight rule, pilgrim gear, ultralight Camino packing',
     },
   },
   budget: {
@@ -98,15 +80,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '朝聖花費與預算計算機 (全雙幣試算) | Camino Plan',
       description:
         '專為聖雅各朝聖之路設計的免費預算計算機，全雙幣 EUR/TWD 動態試算，涵蓋機票裝備、公私立庇護所住宿、朝聖者套餐伙食與突發應急金。',
-      keywords:
-        '朝聖花費, 朝聖預算計算機, 庇護所費用, 朝聖雙幣試算, Camino budget calculator, Camino cost estimator, albergue prices, pilgrim expenses',
     },
     en: {
       title: 'Camino Budget & Cost Calculator (Dual Currency) | Camino Plan',
       description:
         'Comprehensive Camino de Santiago budget estimator with real-time EUR and TWD conversions. Covers flights, gear, municipal/private albergues, pilgrim meals, and emergency buffer.',
-      keywords:
-        'Camino budget calculator, Camino cost, albergue cost, pilgrim menu price, Camino de Santiago expenses',
     },
   },
   history: {
@@ -114,15 +92,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '聖雅各朝聖之路歷史淵源與文化象徵 | Camino Plan',
       description:
         '深度解析聖雅各朝聖之路（Camino de Santiago）千年歷史：繁星原野聖骨發現、第一位朝聖者阿方索二世、中世紀朝聖風潮、扇貝殼與黃色箭頭文化象徵典故。',
-      keywords:
-        '朝聖之路歷史, 聖雅各傳說, 扇貝殼象徵, 黃色箭頭由來, 朝聖護照規範, 完步證書條件, Camino history, scallop shell, yellow arrow, credencial, compostela',
     },
     en: {
       title: 'Camino History & Cultural Heritage | Camino Plan',
       description:
         'Comprehensive guide to the 1,000-year history of the Camino de Santiago: the legend of Campus Stellae, King Alfonso II, the medieval golden age, cultural symbols, and Credencial rules.',
-      keywords:
-        'Camino history, history of Camino de Santiago, scallop shell meaning, yellow arrow history, credencial rules, compostela requirements',
     },
   },
   faq: {
@@ -130,27 +104,21 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '常見問題百科 (FAQ) | Camino Plan',
       description:
         '專為聖雅各朝聖之路徒步者整理的問答百科，收錄證書規定、庇護所入住技巧、行李減重與交通銜接全指南。',
-      keywords:
-        '朝聖之路常見問題, 朝聖FAQ, 庇護所入住, 朝聖護照蓋章, 完步證書規定, Camino FAQ, pilgrim tips, how to get compostela, albergue booking',
     },
     en: {
       title: 'Camino FAQ Encyclopedia & Essential Tips | Camino Plan',
       description:
         'Practical Q&A encyclopedia for Camino pilgrims: Compostela certificate requirements, public vs private albergues, luggage transport, and essential route navigation.',
-      keywords:
-        'Camino FAQ, pilgrim questions, albergue rules, Camino pilgrim passport, compostela certificate rules',
     },
   },
   privacy: {
     'zh-TW': {
       title: '隱私權政策 | Camino Plan',
       description: 'Camino Plan 朝聖規劃工具之本機資料儲存、隱私保護與 Cookie 政策說明。',
-      keywords: '隱私權政策, 本機儲存, Camino Plan Privacy Policy, local storage',
     },
     en: {
       title: 'Privacy Policy | Camino Plan',
       description: 'Privacy Policy and local storage transparency for the Camino Plan application.',
-      keywords: 'Privacy Policy, local storage privacy, Camino Plan terms',
     },
   },
   stats: {
@@ -158,15 +126,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '各國每年朝聖人數統計與歷年趨勢 | Camino Plan',
       description:
         '整理西班牙聖地牙哥朝聖者辦公室（Oficina del Peregrino）歷年官方統計，依年份查看各國人數排行，或對比最多 5 國的歷年朝聖人數變化與聖年趨勢。',
-      keywords:
-        '朝聖之路人數統計, 各國朝聖人數, 台灣人朝聖之路人數, Camino de Santiago statistics, Oficina del Peregrino, 2027聖年',
     },
     en: {
       title: 'Camino de Santiago Pilgrim Statistics by Country & Year | Camino Plan',
       description:
         'Explore official Camino de Santiago Compostela statistics by year and country. Compare annual country rankings, international share, and multi-year trends.',
-      keywords:
-        'Camino de Santiago statistics, pilgrim numbers by country, Oficina del Peregrino, Compostela stats, Holy Year 2027',
     },
   },
   weather: {
@@ -174,15 +138,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '朝聖之路天氣查詢：各路線歷史氣溫與降雨月曆 | Camino Plan',
       description:
         '依西班牙 AEMET 與葡萄牙 IPMA 1991–2020 官方區域測站統計，比較法國之路、葡萄牙之路、北方之路與世界盡頭各月份溫度與降雨變化，快速找出最適合你的出發月份。',
-      keywords:
-        '朝聖之路天氣, 朝聖之路過往天氣, 法國之路氣候, 葡萄牙之路天氣, 朝聖之路幾月去, Camino weather, Camino historical climate, AEMET Camino',
     },
     en: {
       title: 'Camino Historical Weather & Regional Climate | Camino Plan',
       description:
         'Compare 1991–2020 official AEMET & IPMA station normals by month and elevation across Camino Francés, Portugués, del Norte, and Finisterre.',
-      keywords:
-        'Camino de Santiago weather, Camino historical weather, Camino climate by month, Camino packing weather, AEMET IPMA Camino',
     },
   },
   calendar: {
@@ -190,15 +150,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '2026–2027 朝聖之路日曆：聖年・西班牙葡萄牙假日與休市預警 | Camino Plan',
       description:
         '依西班牙 BOE 與葡萄牙官方假日整理之朝聖之路節慶避坑日曆，涵蓋 2027 聖年、聖週、聖費爾明節與沿途小鎮超市 Correos 休市提醒，支援依路線篩選並直接帶入排程器。',
-      keywords:
-        '朝聖之路日曆, 2027聖年, 西班牙國定假日, 聖週朝聖, Pamplona奔牛節, Camino calendar, Xacobeo 2027, Spain holidays Camino',
     },
     en: {
       title: '2026–2027 Camino Calendar: Holy Year, Holidays & Closures | Camino Plan',
       description:
         'Route-filtered Camino de Santiago calendar for Spain and Portugal: Xacobeo 2027 Holy Year dates, Semana Santa, San Fermín, and village shop / Correos closure alerts.',
-      keywords:
-        'Camino de Santiago calendar, Xacobeo 2027, Camino holidays, Semana Santa Camino, Spain Portugal public holidays',
     },
   },
   about: {
@@ -206,13 +162,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '關於我們 | Camino Plan 朝聖之路規劃工具',
       description:
         '認識 Camino Plan 的創立初衷、朝聖之路里程與庇護所資料校對原則，以及免費免登入的社群工具定位。',
-      keywords: '關於 Camino Plan, 朝聖之路工具介紹, 庇護所資料校對, Camino de Santiago planner',
     },
     en: {
       title: 'About Us | Camino Plan',
       description:
         'Learn about Camino Plan, our mission, trail and albergue verification standards, and independent community project statement.',
-      keywords: 'About Camino Plan, Camino guide verification, Camino de Santiago community tool',
     },
   },
   contact: {
@@ -220,13 +174,11 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '聯絡我們與資料勘誤 | Camino Plan',
       description:
         '回報朝聖之路庇護所異動、里程勘誤、交通班次更新、功能建議或合作洽談的官方聯絡管道。',
-      keywords: '聯絡 Camino Plan, 朝聖之路資料勘誤, 庇護所異動回報, Contact Camino Plan',
     },
     en: {
       title: 'Contact & Data Corrections | Camino Plan',
       description:
         'Reach out to Camino Plan to report albergue updates, trail data corrections, feature requests, or partnership inquiries.',
-      keywords: 'Contact Camino Plan, Camino data correction, albergue update report',
     },
   },
   guides: {
@@ -234,25 +186,21 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
       title: '朝聖之路實戰攻略專區 | Camino Plan',
       description:
         '從四季氣候、庇里牛斯山路線、最後 100 公里雙章規則，到庇護所入住、選鞋防泡與每日花費預算拆解的完整行前實戰指南。',
-      keywords: '朝聖之路攻略, 庇里牛斯山, 最後100公里, 庇護所入住, 朝聖之路花費, 越野跑鞋',
     },
     en: {
       title: 'Camino Field Guides & Practical Tips | Camino Plan',
       description:
         'Practical Camino de Santiago guides covering best seasons, crossing the Pyrenees, the last 100 km rules, albergue etiquette, footwear, and daily costs.',
-      keywords: 'Camino field guides, Camino tips, Pyrenees crossing, last 100km, albergue guide',
     },
   },
   'not-found': {
     'zh-TW': {
       title: '找不到頁面 (404) | Camino Plan',
       description: '您所尋找的頁面不存在、已被移動或網址輸入有誤。',
-      keywords: '404, 找不到頁面',
     },
     en: {
       title: 'Page Not Found (404) | Camino Plan',
       description: 'The page you are looking for does not exist or has been moved.',
-      keywords: '404, Page Not Found',
     },
   },
 }
@@ -541,13 +489,11 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
         return {
           title: `Camino Portugués Coastal Route Schedule Planner (Camino de la Costa) | Camino Plan`,
           description: `Interactive stage planner for the Portuguese Coastal Way. Porto to Santiago along the Atlantic Coast (~${dist}km, ${days} days). Stage distances, elevation, albergues, and Caminha ferry info.`,
-          keywords: `Camino Portugués Costa, Portuguese Coastal Way planner, Caminha ferry, Porto to Santiago stages, Camino albergues`,
         }
       }
       return {
         title: `葡萄牙之路海岸線行程規劃 (Camino de la Costa) | Camino Plan`,
         description: `專為葡萄牙海岸線徒步者打造的免費規劃工具。自波多沿大西洋海岸北上，全長約 ${dist}km、建議 ${days} 天，支援每日海風步道與木棧道里程試算、爬升、庇護所清單與 Caminha 跨國渡輪節點。`,
-        keywords: `葡萄牙之路海岸線, 葡萄牙中央線, 波多出發, Caminha渡輪, 每日里程計算, 庇護所清單`,
       }
     }
 
@@ -555,13 +501,11 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
       return {
         title: `${routeMeta.name} Schedule & Stage Planner | Camino Plan`,
         description: `Free stage planner for ${routeMeta.name}. Total distance ~${routeMeta.totalDistanceKm}km, suggested ${routeMeta.recommendedDays} days. Daily distance calculations, elevations, albergue directories, and Finisterre extension.`,
-        keywords: `${routeMeta.name} planner, Camino stages, daily walking distance, albergue list, ${routeMeta.name} itinerary`,
       }
     }
     return {
       title: `${routeMeta.chineseName}行程規劃表：每日里程與庇護所清單 | Camino Plan`,
       description: `免登入免費使用！專為${routeMeta.chineseName}（${routeMeta.name}）打造的行程表工具，全長約 ${routeMeta.totalDistanceKm}km、建議 ${routeMeta.recommendedDays} 天，含每日里程試算、爬升與庇護所清單。`,
-      keywords: `朝聖${routeMeta.chineseName}, ${routeMeta.chineseName}規劃, ${routeMeta.name}, 每日分段里程, 朝聖住宿清單, 爬升下降, 世界盡頭`,
     }
   }
 
@@ -571,13 +515,11 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
         return {
           title: `Camino Portugués Coastal Trailhead Transport & Ferry Guide | Camino Plan`,
           description: `Comprehensive transport guide to the Portuguese Coastal Way trailheads (Porto Cathedral / Matosinhos), metro connections, and the Xacobeo ferry / taxi-boat crossing from Caminha to A Guarda.`,
-          keywords: `Porto trailhead transport, Matosinhos metro, Caminha ferry to A Guarda, taxi boat Caminha, Portuguese Way access`,
         }
       }
       return {
         title: `葡萄牙之路海岸線起點交通與渡輪指南 | Camino Plan`,
         description: `提供前往葡萄牙海岸線起點（波多主教座堂 / Matosinhos 海邊起點）地鐵接駁、Caminha 跨米尼奧河至西班牙 A Guarda 的 Xacobeo 渡輪與計程快艇全攻略。`,
-        keywords: `波多地鐵接駁, Matosinhos, Caminha渡輪, A Guarda, 葡萄牙海岸線交通`,
       }
     }
 
@@ -585,13 +527,11 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
       return {
         title: `${routeMeta.name} Trailhead Transport & Transfer Guide | Camino Plan`,
         description: `Essential public transit guide to reach the start of ${routeMeta.name}: high-speed trains, regional buses, airport transfers, and booking links.`,
-        keywords: `how to get to ${routeMeta.name}, trailhead transport, airport transfer, train bus booking`,
       }
     }
     return {
       title: `${routeMeta.chineseName}起點交通攻略：高鐵巴士與機場接駁指南 | Camino Plan`,
       description: `提供抵達${routeMeta.chineseName}（${routeMeta.name}）起點的大眾運輸攻略、巴黎/馬德里/波多轉乘火車巴士班次、避坑提醒與官方訂票連結。`,
-      keywords: `${routeMeta.chineseName}交通, 起點轉乘, 機場接駁, 高鐵巴士班次, 官方訂票`,
     }
   }
 
@@ -600,13 +540,11 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
       return {
         title: `${routeMeta.name} Route Map, Stages & Difficulty Guide | Camino Plan`,
         description: `Complete guide to ${routeMeta.name} (~${routeMeta.totalDistanceKm}km, ${routeMeta.recommendedDays} days): terrain breakdown, best walking months, trailhead transit, and key pitfalls.`,
-        keywords: `${routeMeta.name} guide, ${routeMeta.name} difficulty, Camino route guide, Santiago de Compostela`,
       }
     }
     return {
       title: `朝聖${routeMeta.chineseName}深度攻略與難度評估 (${routeMeta.name}) | Camino Plan`,
       description: `完整解析朝聖${routeMeta.chineseName}（約 ${routeMeta.totalDistanceKm}km、建議 ${routeMeta.recommendedDays} 天）之地形特色、鋪裝材質比例、最佳行走季節、起點交通銜接與實戰避坑提醒。`,
-      keywords: `朝聖${routeMeta.chineseName}攻略, ${routeMeta.chineseName}難度, ${routeMeta.name}, 朝聖之路路線比較`,
     }
   }
 
@@ -617,13 +555,11 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
         return {
           title: `${article.seoTitleEn || article.titleEn} | Camino Plan`,
           description: article.seoDescriptionEn,
-          keywords: article.keywordsEn,
         }
       }
       return {
         title: `${article.title} | Camino Plan`,
         description: article.seoDescription,
-        keywords: article.keywords,
       }
     }
   }
@@ -633,12 +569,10 @@ function resolveRouteSeoMeta(to: RouteLocationNormalized, isEn: boolean) {
       ? {
           title: 'Page Not Found (404) | Camino Plan',
           description: 'The page you are looking for does not exist or has been moved.',
-          keywords: '',
         }
       : {
           title: '找不到頁面 (404) | Camino Plan',
           description: '您所尋找的頁面不存在、已被移動或網址輸入有誤。',
-          keywords: '',
         }
   }
 
@@ -671,7 +605,8 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description)
   upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl)
 
-  // 同步更新全站 WebApplication JSON-LD 語系與內容（僅首頁與互動工具頁適用，文章／法規／noindex 頁則移除以維持語意匹配）
+  // 同步更新結構化資料：互動工具頁輸出 WebApplication（首頁附 WebSite、子頁附 BreadcrumbList）；
+  // 知識與品牌頁（guides / history / faq / about / contact）輸出 BreadcrumbList；其餘自備或 noindex 頁則移除。
   const WEBAPP_SCHEMA_ROUTES = new Set([
     'landing',
     'schedule',
@@ -682,8 +617,13 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
     'calendar',
     'stats',
   ])
+  const BREADCRUMB_ONLY_ROUTES = new Set(['guides', 'history', 'faq', 'about', 'contact'])
+  const routeName = String(activeRoute.name)
+  const isWebAppRoute = WEBAPP_SCHEMA_ROUTES.has(routeName)
+  const isBreadcrumbOnlyRoute = BREADCRUMB_ONLY_ROUTES.has(routeName)
+
   let appSchemaEl = document.head.querySelector<HTMLScriptElement>('#webapp-schema-jsonld')
-  if (activeRoute.meta?.robots || !WEBAPP_SCHEMA_ROUTES.has(String(activeRoute.name))) {
+  if (activeRoute.meta?.robots || (!isWebAppRoute && !isBreadcrumbOnlyRoute)) {
     appSchemaEl?.remove()
   } else {
     if (!appSchemaEl) {
@@ -693,6 +633,24 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
       document.head.appendChild(appSchemaEl)
     }
     const pageLabel = seo.title.replace(/\s*\|\s*Camino Plan.*$/, '')
+    const breadcrumbNode = {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Camino Plan',
+          item: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: pageLabel,
+          item: seoUrls.canonicalUrl,
+        },
+      ],
+    }
+
     const webAppNode = {
       '@type': 'WebApplication',
       name: pageLabel,
@@ -708,8 +666,9 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
       },
     }
 
-    const graphNodes: Record<string, unknown>[] =
-      activeRoute.name === 'landing'
+    const graphNodes: Record<string, unknown>[] = isBreadcrumbOnlyRoute
+      ? [breadcrumbNode]
+      : activeRoute.name === 'landing'
         ? [
             {
               '@type': 'WebSite',
@@ -722,26 +681,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
             },
             webAppNode,
           ]
-        : [
-            webAppNode,
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: [
-                {
-                  '@type': 'ListItem',
-                  position: 1,
-                  name: 'Camino Plan',
-                  item: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: pageLabel,
-                  item: seoUrls.canonicalUrl,
-                },
-              ],
-            },
-          ]
+        : [webAppNode, breadcrumbNode]
 
     appSchemaEl.text = JSON.stringify({
       '@context': 'https://schema.org',
