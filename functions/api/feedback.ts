@@ -95,11 +95,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       return jsonResponse({ success: false, error: '非法請求來源' }, 403)
     }
 
-    const clientIp =
-      request.headers.get('CF-Connecting-IP') ||
-      request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
-      ''
-    if (!isLocalReq && (await isRateLimited(clientIp))) {
+    const clientIp = request.headers.get('CF-Connecting-IP')?.trim() || ''
+    const rateLimitKey = clientIp || 'unknown-client'
+    if (!isLocalReq && (await isRateLimited(rateLimitKey))) {
       return new Response(
         JSON.stringify({ success: false, error: '請求過於頻繁，請稍後再試' }),
         {
