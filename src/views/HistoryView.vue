@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watchEffect, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   Scroll,
@@ -95,7 +95,8 @@ function selectChapter(id: string) {
 let observer: IntersectionObserver | null = null
 
 // 動態同步 Schema.org Article 結構化資料
-function updateArticleSchema() {
+watchEffect(() => {
+  if (typeof document === 'undefined') return
   const existing = document.getElementById('history-article-schema')
   if (existing) {
     existing.remove()
@@ -114,7 +115,7 @@ function updateArticleSchema() {
     image: [ogImageUrl],
     datePublished: '2026-11-23T00:00:00+08:00',
     dateModified: '2026-11-23T00:00:00+08:00',
-    inLanguage: currentLocale,
+    inLanguage: currentLocale === 'en' ? 'en' : 'zh-Hant-TW',
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': historyUrl,
@@ -138,11 +139,9 @@ function updateArticleSchema() {
   script.id = 'history-article-schema'
   script.text = JSON.stringify(articleSchema).replaceAll('<', '\\u003c')
   document.head.appendChild(script)
-}
+})
 
 onMounted(() => {
-  updateArticleSchema()
-
   // 監聽各章節是否進入視窗上半部中央
   observer = new IntersectionObserver(
     (entries) => {
@@ -164,10 +163,6 @@ onMounted(() => {
     const el = document.getElementById(`chapter-${chapter.id}`)
     if (el) observer?.observe(el)
   })
-})
-
-watch(locale, () => {
-  updateArticleSchema()
 })
 
 onUnmounted(() => {

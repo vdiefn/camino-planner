@@ -655,7 +655,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
       '@type': 'WebApplication',
       name: pageLabel,
       url: seoUrls.canonicalUrl,
-      inLanguage: isEn ? 'en' : 'zh-TW',
+      inLanguage: isEn ? 'en' : 'zh-Hant-TW',
       description: seo.description,
       applicationCategory: 'TravelApplication',
       operatingSystem: 'All',
@@ -677,7 +677,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
                 ? 'Camino de Santiago Planner'
                 : 'Camino Plan 朝聖之路規劃工具',
               url: isEn ? `${SITE_ORIGIN}/en` : `${SITE_ORIGIN}/`,
-              inLanguage: isEn ? 'en' : 'zh-TW',
+              inLanguage: isEn ? 'en' : 'zh-Hant-TW',
             },
             webAppNode,
           ]

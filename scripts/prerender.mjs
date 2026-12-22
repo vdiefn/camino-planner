@@ -120,9 +120,12 @@ async function prerender() {
       return route.abort()
     })
 
-    console.log(`[prerender] 開始預渲染 ${routes.length} 個路由...`)
+    console.log(`[prerender] 開始預渲染 ${routes.length} 個公開路由與 404 頁面...`)
 
-    for (const routePath of routes) {
+    const renderTargets = [...routes, '/404-not-found']
+
+    for (const routePath of renderTargets) {
+      const isNotFoundPage = routePath === '/404-not-found'
       const expectedLang = routePath === '/en' || routePath.startsWith('/en/') ? 'en' : 'zh-Hant-TW'
 
       await page.goto(`${origin}${routePath}`, { waitUntil: 'domcontentloaded' })
@@ -167,7 +170,7 @@ async function prerender() {
       if (seoAudit.h1Count !== 1) {
         throw new Error(`[SEO Audit] ${routePath} 的 <h1> 數量應為 1，實際為 ${seoAudit.h1Count}`)
       }
-      if (!seoAudit.canonicalHref.startsWith('https://camino-plan.com/')) {
+      if (!isNotFoundPage && !seoAudit.canonicalHref.startsWith('https://camino-plan.com/')) {
         throw new Error(`[SEO Audit] ${routePath} 缺少有效的 canonical URL: "${seoAudit.canonicalHref}"`)
       }
       if (!seoAudit.description) {
@@ -176,15 +179,18 @@ async function prerender() {
       if (!seoAudit.jsonLdValid) {
         throw new Error(`[SEO Audit] ${routePath} 存在無法解析的 JSON-LD 結構化資料`)
       }
-      if (seoAudit.robotsContent.toLowerCase().includes('noindex')) {
+      if (!isNotFoundPage && seoAudit.robotsContent.toLowerCase().includes('noindex')) {
         throw new Error(`[SEO Audit] 公開路由 ${routePath} 誤掛了 noindex: "${seoAudit.robotsContent}"`)
+      }
+      if (isNotFoundPage && !seoAudit.robotsContent.toLowerCase().includes('noindex')) {
+        throw new Error(`[SEO Audit] 404 頁面應包含 noindex: "${seoAudit.robotsContent}"`)
       }
 
       const rawHtml = await page.content()
       // 清除預渲染本機伺服器 Origin，避免動態 modulepreload 殘留 http://127.0.0.1:<port>
       const html = rawHtml.replaceAll(origin, '')
       const title = await page.title()
-      const outPath = resolveOutputPath(routePath)
+      const outPath = isNotFoundPage ? path.join(DIST_DIR, '404.html') : resolveOutputPath(routePath)
 
       fs.mkdirSync(path.dirname(outPath), { recursive: true })
       fs.writeFileSync(outPath, html, 'utf-8')

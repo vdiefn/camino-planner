@@ -73,7 +73,7 @@ watchEffect(() => {
         dateModified: item.updatedAt.includes('T')
           ? item.updatedAt
           : `${item.updatedAt}T00:00:00+08:00`,
-        inLanguage: currentLocale,
+        inLanguage: isEn.value ? 'en' : 'zh-Hant-TW',
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': articleUrl,
