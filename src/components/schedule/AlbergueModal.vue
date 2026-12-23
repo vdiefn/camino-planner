@@ -214,7 +214,7 @@ function handleReport(albergueName?: string) {
               <div class="mt-3 space-y-2">
                 <div class="flex items-center gap-2 flex-wrap text-xs">
                   <a
-                    :href="`https://www.google.com/maps/search/alojamiento+hotel+albergue+${endWaypoint?.spanishName || ''}`"
+                    :href="`https://www.google.com/maps/search/alojamiento+hotel+albergue+${encodeURIComponent(endWaypoint?.spanishName || '')}`"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1 font-normal"

@@ -193,16 +193,6 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
         'Practical Camino de Santiago guides covering best seasons, crossing the Pyrenees, the last 100 km rules, albergue etiquette, footwear, and daily costs.',
     },
   },
-  'not-found': {
-    'zh-TW': {
-      title: '找不到頁面 (404) | Camino Plan',
-      description: '您所尋找的頁面不存在、已被移動或網址輸入有誤。',
-    },
-    en: {
-      title: 'Page Not Found (404) | Camino Plan',
-      description: 'The page you are looking for does not exist or has been moved.',
-    },
-  },
 }
 
 const router = createRouter({
@@ -596,6 +586,12 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
   document.documentElement.lang = isEn ? 'en' : 'zh-Hant-TW'
 
   upsertMeta('meta[name="description"]', 'name', 'description', seo.description)
+  upsertMeta(
+    'meta[property="og:type"]',
+    'property',
+    'og:type',
+    activeRoute.name === 'guide-detail' ? 'article' : 'website',
+  )
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.title)
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.description)
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', seoUrls.canonicalUrl)
