@@ -613,7 +613,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
     'calendar',
     'stats',
   ])
-  const BREADCRUMB_ONLY_ROUTES = new Set(['guides', 'history', 'faq', 'about', 'contact'])
+  const BREADCRUMB_ONLY_ROUTES = new Set(['routes', 'guides', 'history', 'faq', 'about', 'contact'])
   const routeName = String(activeRoute.name)
   const isWebAppRoute = WEBAPP_SCHEMA_ROUTES.has(routeName)
   const isBreadcrumbOnlyRoute = BREADCRUMB_ONLY_ROUTES.has(routeName)

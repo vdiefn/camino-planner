@@ -469,6 +469,8 @@ function handleConfirmImport() {
                       <img
                         :src="qrCodeDataUrl"
                         :alt="t('syncModal.qrAlt')"
+                        width="128"
+                        height="128"
                         class="w-full h-full object-contain"
                       />
                     </div>
