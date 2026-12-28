@@ -602,7 +602,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
   upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl)
 
   // 同步更新結構化資料：互動工具頁輸出 WebApplication（首頁附 WebSite、子頁附 BreadcrumbList）；
-  // 知識與品牌頁（guides / history / faq / about / contact）輸出 BreadcrumbList；其餘自備或 noindex 頁則移除。
+  // 知識與品牌頁（guides / history / faq / about / contact）輸出 BreadcrumbList；routes 與 guide-detail 由頁面元件自行維護專屬 Schema；其餘或 noindex 頁則移除。
   const WEBAPP_SCHEMA_ROUTES = new Set([
     'landing',
     'schedule',
@@ -613,7 +613,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
     'calendar',
     'stats',
   ])
-  const BREADCRUMB_ONLY_ROUTES = new Set(['routes', 'guides', 'history', 'faq', 'about', 'contact'])
+  const BREADCRUMB_ONLY_ROUTES = new Set(['guides', 'history', 'faq', 'about', 'contact'])
   const routeName = String(activeRoute.name)
   const isWebAppRoute = WEBAPP_SCHEMA_ROUTES.has(routeName)
   const isBreadcrumbOnlyRoute = BREADCRUMB_ONLY_ROUTES.has(routeName)

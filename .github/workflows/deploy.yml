@@ -33,8 +33,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Audit production dependencies
-        run: pnpm audit --prod --audit-level=high
+      - name: Audit production and build dependencies
+        run: pnpm audit --prod --audit-level=high && pnpm audit --audit-level=critical
 
       - name: Run unit tests
         run: pnpm test

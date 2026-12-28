@@ -151,21 +151,25 @@ async function prerender() {
       // 預留短暫時間讓 router.afterEach 與 watchEffect 完成 SEO Meta / hreflang / JSON-LD 寫入
       await page.waitForTimeout(150)
 
-      // 自動化 SEO 迴歸檢查：確保每頁僅有唯一 <h1>、具備正確 canonical、非空 description、合法 JSON-LD 且未誤掛 noindex
+      // 自動化 SEO 迴歸檢查：確保每頁僅有唯一 <h1>、具備正確 canonical、非空 description、合法且不重複之 JSON-LD、hreflang 齊全且未誤掛 noindex
       const seoAudit = await page.evaluate(() => {
         const h1Count = document.querySelectorAll('h1').length
         const canonicalHref = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
         const robotsContent = document.querySelector('meta[name="robots"]')?.getAttribute('content') || ''
         const description = document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim() || ''
+        const hreflangCount = document.querySelectorAll('link[rel="alternate"][hreflang]').length
+        let breadcrumbCount = 0
         const jsonLdValid = [...document.querySelectorAll('script[type="application/ld+json"]')].every((el) => {
           try {
-            JSON.parse(el.textContent || '')
+            const parsed = JSON.parse(el.textContent || '')
+            const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed]
+            breadcrumbCount += nodes.filter((n) => n && n['@type'] === 'BreadcrumbList').length
             return true
           } catch {
             return false
           }
         })
-        return { h1Count, canonicalHref, robotsContent, description, jsonLdValid }
+        return { h1Count, canonicalHref, robotsContent, description, hreflangCount, breadcrumbCount, jsonLdValid }
       })
       if (seoAudit.h1Count !== 1) {
         throw new Error(`[SEO Audit] ${routePath} 的 <h1> 數量應為 1，實際為 ${seoAudit.h1Count}`)
@@ -173,11 +177,17 @@ async function prerender() {
       if (!isNotFoundPage && !seoAudit.canonicalHref.startsWith('https://camino-plan.com/')) {
         throw new Error(`[SEO Audit] ${routePath} 缺少有效的 canonical URL: "${seoAudit.canonicalHref}"`)
       }
+      if (!isNotFoundPage && seoAudit.hreflangCount < 3) {
+        throw new Error(`[SEO Audit] ${routePath} 缺少完整成對的 hreflang 標籤，實際數量為 ${seoAudit.hreflangCount}`)
+      }
       if (!seoAudit.description) {
         throw new Error(`[SEO Audit] ${routePath} 缺少非空的 <meta name="description">`)
       }
       if (!seoAudit.jsonLdValid) {
         throw new Error(`[SEO Audit] ${routePath} 存在無法解析的 JSON-LD 結構化資料`)
+      }
+      if (seoAudit.breadcrumbCount > 1) {
+        throw new Error(`[SEO Audit] ${routePath} 出現重複的 BreadcrumbList Schema（數量: ${seoAudit.breadcrumbCount}）`)
       }
       if (!isNotFoundPage && seoAudit.robotsContent.toLowerCase().includes('noindex')) {
         throw new Error(`[SEO Audit] 公開路由 ${routePath} 誤掛了 noindex: "${seoAudit.robotsContent}"`)
