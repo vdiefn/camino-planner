@@ -114,7 +114,7 @@ watchEffect(() => {
     description: t('history.pageDescription'),
     image: [ogImageUrl],
     datePublished: '2026-11-23T00:00:00+08:00',
-    dateModified: '2026-11-23T00:00:00+08:00',
+    dateModified: '2026-12-02T00:00:00+08:00',
     inLanguage: currentLocale === 'en' ? 'en' : 'zh-Hant-TW',
     mainEntityOfPage: {
       '@type': 'WebPage',
