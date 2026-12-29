@@ -1,0 +1,21 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Taipei 0 9 1 * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "請在 {{WORKSPACE_PATH}} 工作區使用 camino-stats-auditor skill 查證 https://oficinadelperegrino.com/en/statistics/ 與 https://oficinadelperegrino.com/en/pilgrimage/the-compostela/ 的最新年度與歷年數據，並對比 src/data/stats.ts。若無任何數值異動，直接回報「無異動」即可；若有新年度釋出或歷史數字修正，請依樣板產出完整數值 Diff 稽核報告，並一併檢查 src/i18n/locales/zh-TW.ts 與 en.ts 的 editorial.statsGuide 網頁導讀文字是否需要同步更新，於報告中詢問我是否一併更新資料與網頁內容（先不要直接修改檔案）。"
+  ],
+  "restart_policy": "always",
+  "display_name": "每月朝聖統計稽核",
+  "description": "每月 1 日上午 9:00 (Asia/Taipei) 自動執行 camino-stats-auditor，比對 Oficina del Peregrino 最新官方數據與 src/data/stats.ts 並產出差異報告。",
+  "agent_permissions": {
+    "workspace_uris": [
+      "{{WORKSPACE_URI}}"
+    ],
+    "access_grants": [
+      "command(npx vitest run)"
+    ]
+  }
+}

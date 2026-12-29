@@ -10,6 +10,7 @@ import {
   localizePath,
   type SupportedLocale,
 } from '@/utils/localeRoute'
+import { ensureAdSenseScriptLoaded, isAdSenseEligibleRoute } from '@/utils/adSenseLoader'
 import type { RouteId } from '@/types/route'
 
 const SITE_ORIGIN = 'https://camino-plan.com'
@@ -716,6 +717,9 @@ router.afterEach((to) => {
     sessionStorage.removeItem(CHUNK_RELOAD_KEY)
   }
   updateDocumentSeo(to)
+  if (!to.meta?.robots && isAdSenseEligibleRoute(to.name)) {
+    ensureAdSenseScriptLoaded()
+  }
 })
 
 router.onError((error, to) => {

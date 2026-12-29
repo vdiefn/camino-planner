@@ -1,0 +1,22 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Taipei 30 9 1 * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "請在 {{WORKSPACE_POSIX_PATH}} 工作區使用 camino-calendar-auditor skill，依西班牙官方公報（BOE）、葡萄牙官方假日與朝聖宗教組織（Oficina del Peregrino / Gronze / 地方市政公告）三層交叉查證 {{WORKSPACE_POSIX_PATH}}/src/data/calendar/holidays.ts（未獲授權前嚴格唯讀，絕不修改檔案）。請先執行 node {{WORKSPACE_POSIX_PATH}}/.agent/skills/camino-calendar-auditor/scripts/audit_calendar.mjs 進行完整性初篩；若無任何異動，直接回報「無異動」即可；若有新增假日、宗教節慶或日期／影響層級調整，請產出年度日曆變更報告供我確認後再更新。"
+  ],
+  "restart_policy": "always",
+  "display_name": "Camino 朝聖日曆週期稽核",
+  "description": "每月 1 日上午 9:30 (Asia/Taipei) 自動執行 camino-calendar-auditor，三層交叉查證西葡官方假日與聖年活動並產出差異報告。",
+  "agent_permissions": {
+    "workspace_uris": [
+      "{{WORKSPACE_URI}}"
+    ],
+    "access_grants": [
+      "command(node {{WORKSPACE_POSIX_PATH}}/.agent/skills/camino-calendar-auditor/scripts/audit_calendar.mjs)",
+      "command(npx vitest run)"
+    ]
+  }
+}

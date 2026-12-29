@@ -1154,6 +1154,47 @@ export default {
         { to: "/guides/best-seasons", label: "Best Months & Crowd Analysis" },
       ],
     },
+    statsGuide: {
+      title: "Data Notes & Statistical Methodology",
+      subtitle:
+        "Objective overview of annual total trends, official counting scope, and chart reading guidelines based on Oficina del Peregrino records",
+      blocks: [
+        {
+          heading: "1. Multi-Year Totals and Holy Year Cycles (2019–2025)",
+          paragraphs: [
+            "According to annual statistics from the Pilgrim's Reception Office in Santiago (Oficina del Peregrino), 347,578 pilgrims received a Compostela certificate in 2019. In 2020, cross-border travel restrictions during the COVID-19 pandemic reduced the annual total to 54,144.",
+            "Following the gradual easing of restrictions and the papal extension of the 2021 Jacobean Holy Year (Año Santo Jacobeo) into 2022, annual totals rebounded steadily and reached 530,987 in 2025—the highest figure in the 2019–2025 dataset.",
+            "Under Catholic tradition, a Holy Year occurs whenever the Feast of St. James (July 25) falls on a Sunday. The next regular Holy Year is 2027, and the multi-year curve above provides a baseline for comparing Holy Year and regular-year volume.",
+          ],
+        },
+        {
+          heading: "2. Country Distribution & Filtering Views",
+          paragraphs: [
+            "Domestic Spanish pilgrims consistently account for the largest share of annual certificates, alongside international pilgrims primarily from Europe, the Americas, and Asia-Pacific. In the \"By Year\" view, the ranking table and share column display the top 30 countries and the combined total for all other origins.",
+            "To examine multi-year shifts for specific nations, switch to the \"By Country\" tab and use the preset groups (such as Global Top 5, Top 5 International, or Key Asian Origins) or select up to 5 countries to compare side by side.",
+          ],
+        },
+        {
+          heading: "3. Scope and Interpretation Limits",
+          paragraphs: [
+            "This page uses the official Oficina del Peregrino statistical system as its single reference source and counts only pilgrims who arrived in Santiago and formally registered for a Compostela certificate. Walkers who completed earlier stages only, did not meet the minimum 100 km walking (or 200 km cycling, with walkers starting outside Spain still required to complete at least 70 km within Spanish territory) eligibility requirement, or opted not to claim a certificate are not included.",
+            "In addition, annual country totals do not separate figures by individual route or month. Actual trail density varies considerably across routes (such as Camino Francés, Portugués, and del Norte) and seasons, so route guides and calendar tools should be consulted alongside these totals. Nationality is recorded based on the information provided at certificate registration.",
+          ],
+        },
+        {
+          heading: "4. Chart Scale Guide (Actual Count vs. Compressed Scale)",
+          paragraphs: [
+            "In the \"By Country\" trend view, annual counts between Spain and smaller origin countries can differ by an order of magnitude or more. \"Actual Count\" uses a linear axis with equal numerical intervals to show true absolute differences.",
+            "When comparing countries of vastly different sizes in the same chart (such as Spain alongside smaller origin countries like Taiwan or Japan), switching to \"Compressed Scale\" (logarithmic axis with multiplier intervals like 100, 1,000, and 10,000) makes relative growth slopes easier to read.",
+          ],
+        },
+      ],
+      links: [
+        { to: "/calendar", label: "View 2026–2027 Holy Year Calendar" },
+        { to: "/routes/frances", label: "Compare Major Camino Routes" },
+        { to: "/guides/last-100km-guide", label: "Read: Last 100 km & Compostela Rules" },
+      ],
+    },
     relatedGuides: "Related Guides",
   },
   stats: {
@@ -1213,11 +1254,12 @@ export default {
       nextPage: "Next",
     },
     disclaimer: {
-      title: "Data Scope & Official Source",
-      bodyPrefix:
-        "Figures cover the top 30 countries of origin (with remaining nationalities grouped under 'Other Countries Combined'). For the complete 180+ country dataset and monthly/route breakdowns, visit the ",
-      linkText: "Oficina del Peregrino Official Statistics",
-      bodySuffix: ".",
+      title: "Data Scope & Official Sources",
+      body: "Figures cover the top 30 countries of origin (with remaining nationalities grouped under 'Other Countries Combined'). For the latest complete dataset, annual PDF reports, and official rules, please refer to the Oficina del Peregrino:",
+      statsLinkText: "Oficina del Peregrino Official Statistics",
+      statsLinkDesc: "Annual PDF reports and monthly statistical queries",
+      rulesLinkText: "Oficina del Peregrino Compostela Requirements",
+      rulesLinkDesc: "Official distance, route, and eligibility rules (including the 70 km minimum inside Spain for foreign starters)",
     },
   },
 };

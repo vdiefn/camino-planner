@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { BookOpen } from 'lucide-vue-next'
+import { BookOpen, ArrowRight } from 'lucide-vue-next'
 
 interface EditorialBlock {
   heading: string
@@ -30,20 +30,6 @@ const links = computed<EditorialLink[]>(() => {
   const raw = tm(`${props.i18nPrefix}.links`)
   return Array.isArray(raw) ? (raw as EditorialLink[]) : []
 })
-
-const LINK_TONE_PALETTE = [
-  'border-sky-200/80 bg-sky-50/50 text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800',
-  'border-violet-200/80 bg-violet-50/50 text-slate-700 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-800',
-  'border-amber-200/80 bg-amber-50/50 text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-900',
-  'border-emerald-200/80 bg-emerald-50/50 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800',
-]
-
-function getLinkToneClass(to: string, index: number): string {
-  if (to.startsWith('/weather')) return LINK_TONE_PALETTE[0]!
-  if (to.startsWith('/guides') && index === 0) return LINK_TONE_PALETTE[1]!
-  if (to.startsWith('/calendar')) return LINK_TONE_PALETTE[2]!
-  return LINK_TONE_PALETTE[(index + 1) % LINK_TONE_PALETTE.length]!
-}
 </script>
 
 <template>
@@ -89,17 +75,20 @@ function getLinkToneClass(to: string, index: number): string {
       <div class="text-xs font-semibold tracking-wide text-slate-400 uppercase">
         {{ t('editorial.relatedGuides') }}
       </div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <LocaleLink
-          v-for="(link, idx) in links"
+      <ul class="space-y-2">
+        <li
+          v-for="link in links"
           :key="link.to"
-          :to="link.to"
-          class="inline-flex items-center rounded-lg border px-3 py-1 text-xs sm:text-sm font-medium transition-colors"
-          :class="getLinkToneClass(link.to, idx)"
         >
-          <span>{{ link.label }}</span>
-        </LocaleLink>
-      </div>
+          <LocaleLink
+            :to="link.to"
+            class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+          >
+            <ArrowRight class="w-3.5 h-3.5 text-amber-500/80 shrink-0 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+            <span>{{ link.label }}</span>
+          </LocaleLink>
+        </li>
+      </ul>
     </div>
   </article>
 </template>
