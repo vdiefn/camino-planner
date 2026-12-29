@@ -1,0 +1,21 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Asia/Taipei 0 9 * * 1",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "在工作區 {{WORKSPACE_POSIX_PATH}} 執行住宿點週期稽核（未獲授權前嚴格唯讀，絕不修改 src/data/accommodations.ts）。強制覆寫規則：嚴禁停下來詢問要查核哪個路線或航點範圍，必須直接依游標連續執行到底。(1) 讀取 {{WORKSPACE_POSIX_PATH}}/scratch/audit-progress.json 取得 completedWaypoints 清單（若無則從頭開始）。(2) 掃描 {{WORKSPACE_POSIX_PATH}}/src/data/accommodations.ts 收集所有不重複 waypointId 順序清單，跳過 completedWaypoints 後依序納入完整城鎮（含後半段補充項目），累計達約 100 家住宿點即停止作為本次範圍。(3) 讀取 {{WORKSPACE_POSIX_PATH}}/.agent/skills/camino-accommodation-auditor/rules/accommodation-audit-規範.md 並套用四維交叉查證、幽靈分類與季節性休業保護規則。(4) 分派多個 research subagent（建議用 flash 模型）分段平行查證該批約 100 家住宿點。(5) 執行 node {{WORKSPACE_POSIX_PATH}}/.agent/skills/camino-accommodation-auditor/scripts/audit_accommodations.mjs。(6) 將本次摘要寫入 {{WORKSPACE_POSIX_PATH}}/scratch/accommodation-audit-report.md 並更新 {{WORKSPACE_POSIX_PATH}}/scratch/audit-progress.json 的 completedWaypoints（全線 309 航點輪完即歸零重頭）。(7) 於最終回覆呈現本次核心變更摘要（幽靈移除、重大修訂、P0 缺漏）與報告檔連結，並主動詢問使用者是否授權直接套用修正至 src/data/accommodations.ts 與執行測試。"
+  ],
+  "restart_policy": "always",
+  "display_name": "Camino 住宿點週期稽核",
+  "description": "每週一上午 9:00 (Asia/Taipei) 自動接續輪巡約 100 家朝聖之路住宿點，嚴格唯讀並產出稽核報告與進度游標；亦支援隨時手動觸發接續下一批。",
+  "agent_permissions": {
+    "workspace_uris": [
+      "{{WORKSPACE_URI}}"
+    ],
+    "access_grants": [
+      "command(node {{WORKSPACE_POSIX_PATH}}/.agent/skills/camino-accommodation-auditor/scripts/audit_accommodations.mjs)"
+    ]
+  }
+}
