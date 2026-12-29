@@ -282,7 +282,7 @@ export default {
     titleLong: "Camino Packing List & Pack Weight",
     printList: "Print List",
     print: "Print",
-    guideBtn: "Packing Guide",
+    guideBtn: "Go to Packing Guide",
     guideShort: "Guide",
     addItem: "Add Custom Item",
     add: "Add",
@@ -1045,7 +1045,7 @@ export default {
           heading: "2. Footwear Selection & Blister Prevention",
           paragraphs: [
             "Unlike pure alpine trails, the Camino includes significant stretches of asphalt, gravel farm tracks, and stone cobbles. Stiff, heavy mountaineering boots often trap heat and cause blisters on hard pavement. Most pilgrims prefer breathable trail runners or lightweight hiking shoes sized half to one full size larger than everyday shoes to accommodate afternoon foot swelling.",
-            "Pair your shoes with merino wool blend socks for superior moisture wicking and odor control. If you are prone to toe friction, consider wearing thin liner toe-socks underneath wool hiking socks and applying leukotape or anti-chafe balm proactively to hot spots.",
+            "Pair your shoes with wool socks for superior moisture wicking and odor control. If you are prone to toe friction, consider wearing thin liner toe-socks underneath wool hiking socks and applying leukotape or anti-chafe balm proactively to hot spots.",
           ],
         },
         {
