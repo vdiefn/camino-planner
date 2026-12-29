@@ -22,6 +22,7 @@ import {
 } from 'lucide-vue-next'
 import AppHeader from '@/components/common/AppHeader.vue'
 import AppFooter from '@/components/common/AppFooter.vue'
+import EditorialGuideSection from '@/components/common/EditorialGuideSection.vue'
 import YearlyRankingChart from '@/components/stats/YearlyRankingChart.vue'
 const CountryTrendChart = defineAsyncComponent(
   () => import('@/components/stats/CountryTrendChart.vue'),
@@ -703,22 +704,36 @@ const selectedCountryMetas = computed(() =>
         </div>
       </section>
 
-      <!-- 資料收錄範圍聲明與官方來源連結（行內超連結） -->
+      <!-- 數據解讀與統計口徑說明 -->
+      <EditorialGuideSection i18n-prefix="editorial.statsGuide" />
+
+      <!-- 資料收錄範圍聲明與官方來源連結 -->
       <footer class="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 text-xs sm:text-sm text-slate-600">
         <div class="flex items-start gap-2.5">
           <Info class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-          <div class="space-y-1 leading-relaxed">
+          <div class="space-y-2 leading-relaxed">
             <p class="font-semibold text-slate-800">{{ t('stats.disclaimer.title') }}</p>
-            <p>
-              <span>{{ t('stats.disclaimer.bodyPrefix') }}</span>
-              <a
-                href="https://oficinadelperegrino.com/en/statistics/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-sky-600 hover:text-sky-700 font-medium transition-colors"
-              >{{ t('stats.disclaimer.linkText') }}</a>
-              <span>{{ t('stats.disclaimer.bodySuffix') }}</span>
-            </p>
+            <p>{{ t('stats.disclaimer.body') }}</p>
+            <ul class="space-y-1 pl-4 list-disc text-slate-600">
+              <li>
+                <a
+                  href="https://oficinadelperegrino.com/en/statistics/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sky-600 hover:text-sky-700 font-medium underline underline-offset-2 transition-colors"
+                >{{ t('stats.disclaimer.statsLinkText') }}</a>
+                <span class="text-slate-500"> — {{ t('stats.disclaimer.statsLinkDesc') }}</span>
+              </li>
+              <li>
+                <a
+                  href="https://oficinadelperegrino.com/en/pilgrimage/the-compostela/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sky-600 hover:text-sky-700 font-medium underline underline-offset-2 transition-colors"
+                >{{ t('stats.disclaimer.rulesLinkText') }}</a>
+                <span class="text-slate-500"> — {{ t('stats.disclaimer.rulesLinkDesc') }}</span>
+              </li>
+            </ul>
           </div>
         </div>
       </footer>
