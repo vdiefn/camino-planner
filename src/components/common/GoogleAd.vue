@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { ensureAdSenseScriptLoaded } from '@/utils/adSenseLoader'
 
 const { t } = useI18n()
 
@@ -32,12 +33,21 @@ const isVisible = ref(Boolean(isAdEnabled && adClientId && isValidSlot))
 
 onMounted(() => {
   if (!isVisible.value) return
+  ensureAdSenseScriptLoaded(adClientId, () => {
+    if (import.meta.env.DEV) {
+      console.warn('[GoogleAd] adsbygoogle.js 載入受阻（離線或 AdBlock），已隱藏版位。')
+    }
+    isVisible.value = false
+  })
   try {
     // 呼叫 Google AdSense 渲染
     // @ts-expect-error window.adsbygoogle 是外部注入的全域物件
     ;(window.adsbygoogle = window.adsbygoogle || []).push({})
-  } catch {
-    // 離線斷網或被 AdBlock 阻擋時安靜降級隱藏
+  } catch (err) {
+    if (import.meta.env.DEV) {
+      console.warn('[GoogleAd] push 失敗:', err)
+    }
+    // 降級隱藏佔位框
     isVisible.value = false
   }
 })
