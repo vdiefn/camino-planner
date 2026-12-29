@@ -395,10 +395,10 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- 捲動離開上方控制列時顯示：精簡負重狀態 + 分類快速篩選吸頂列 -->
+      <!-- 捲動離開上方控制列時顯示：以絕對定位浮出於標題列正下方，不改變流內高度避免臨界點閃爍 -->
       <div
         v-if="isControlBarSticky"
-        class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2"
+        class="absolute left-0 right-0 top-full px-4 py-2 bg-slate-50/90 backdrop-blur-md border-b border-slate-200/70 shadow-xs flex items-center justify-between gap-2"
       >
         <div class="flex items-center gap-2 shrink-0">
           <span
@@ -456,9 +456,9 @@ onUnmounted(() => {
               class="flex items-center justify-between cursor-pointer lg:cursor-default select-none"
             >
               <div class="flex items-center gap-1.5">
-                <h3 class="text-sm sm:text-base text-slate-800">
+                <h2 class="text-sm sm:text-base font-normal text-slate-800">
                   {{ t('packing.weightDashboard') }}
-                </h3>
+                </h2>
 
                 <!-- 減重黃金法則符號按鈕 (點擊開啟 Modal) -->
                 <button
@@ -633,37 +633,43 @@ onUnmounted(() => {
         </div>
 
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-          <button
+          <div
             v-for="cat in allCategories"
             :key="cat.id"
-            type="button"
             :class="[
-              'relative inline-flex items-center justify-center rounded-lg py-1 text-xs sm:text-sm font-normal transition-all cursor-pointer truncate border border-transparent focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400/60',
-              !officialCategoryIds.has(cat.id) ? 'px-5' : 'px-2',
+              'relative flex items-center rounded-lg text-xs sm:text-sm font-normal transition-all border border-transparent',
               activeCategorySet.has(cat.id)
                 ? 'bg-amber-500 font-medium text-white'
                 : 'bg-slate-100 text-slate-500 hover:bg-slate-200/70',
             ]"
-            @click="toggleCategory(cat.id)"
           >
-            <span class="truncate">{{ cat.label }}</span>
-            <!-- 自訂分類專屬：固定於按鈕最右側刪除 -->
-            <span
-              v-if="!officialCategoryIds.has(cat.id)"
-              role="button"
-              tabindex="0"
+            <button
+              type="button"
               :class="[
-                'absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded transition-colors shrink-0',
+                'w-full py-1 text-center truncate cursor-pointer rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400/60',
+                !officialCategoryIds.has(cat.id) ? 'px-5' : 'px-2',
+              ]"
+              @click="toggleCategory(cat.id)"
+            >
+              {{ cat.label }}
+            </button>
+            <!-- 自訂分類專屬：固定於最右側刪除（同層獨立 button） -->
+            <button
+              v-if="!officialCategoryIds.has(cat.id)"
+              type="button"
+              :class="[
+                'absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded transition-colors cursor-pointer shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400/60',
                 activeCategorySet.has(cat.id)
                   ? 'text-white/80 hover:text-white'
                   : 'text-slate-400 hover:text-slate-700',
               ]"
               :title="t('packing.deleteCustomCategory')"
-              @click.stop="promptDeleteCategory(cat.id)"
+              :aria-label="t('packing.deleteCustomCategory')"
+              @click="promptDeleteCategory(cat.id)"
             >
               <Trash2 class="h-3 w-3" />
-            </span>
-          </button>
+            </button>
+          </div>
         </div>
       </div>
     </div>
