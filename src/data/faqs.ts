@@ -283,10 +283,10 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         paragraphsEn: [
           "Prioritize quick-drying, lightweight, and easily washable fabrics. Follow the 'wear one, carry one (or two)' rule rather than packing a fresh outfit for every day.",
           "Recommended clothing list:",
-          "1. Tops: 2–3 quick-dry technical or merino wool t-shirts for daily rotation.",
+          "1. Tops: 2–3 quick-dry technical or wool t-shirts for daily rotation.",
           "2. Bottoms: 1–2 pairs of hiking pants or convertible shorts.",
           "3. Underwear: 2–3 pairs of moisture-wicking underwear.",
-          "4. Socks: 2–3 pairs of high-density merino wool hiking socks to prevent blisters and manage moisture.",
+          "4. Socks: 2–3 pairs of high-density wool hiking socks to prevent blisters and manage moisture.",
           "5. Warm Layer: A lightweight fleece or ultralight down jacket for cool mornings and mountain passes.",
           "6. Sleep / Rest Wear: A comfortable, clean change of clothes reserved for inside albergues.",
           "Laundry Logistics: Most albergues provide coin-operated washers/dryers or outdoor hand-washing sinks. Bring travel laundry soap and a lightweight clothesline. In damp or rainy weather, clothes dry slowly, so always keep one dry set ready.",

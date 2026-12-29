@@ -50,7 +50,7 @@ const PUBLIC_ROUTES = [
   { path: '/transport/portugues/costa', lastmod: '2026-11-23' },
   { path: '/transport/norte', lastmod: '2026-11-23' },
   // 核心工具與知識庫
-  { path: '/packing', lastmod: '2026-12-03' },
+  { path: '/packing', lastmod: '2026-12-29' },
   { path: '/budget', lastmod: '2026-11-23' },
   { path: '/faq', lastmod: '2026-12-02' },
   { path: '/history', lastmod: '2026-12-02' },
@@ -62,7 +62,7 @@ const PUBLIC_ROUTES = [
   ...loadGuideRoutes(),
   { path: '/weather', lastmod: '2026-11-23' },
   { path: '/calendar', lastmod: '2026-12-02' },
-  { path: '/stats', lastmod: '2026-12-07' },
+  { path: '/stats', lastmod: '2026-12-29' },
   // 關於、聯絡與隱私權
   { path: '/about', lastmod: '2026-11-23' },
   { path: '/contact', lastmod: '2026-11-23' },

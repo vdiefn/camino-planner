@@ -518,6 +518,16 @@ function reconstructSingleRouteSchedule(
   }
 }
 
+const DANGEROUS_JSON_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+
+/**
+ * 安全解析 JSON 字串，於反序列化階段直接過濾原型鏈危險鍵值。
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function safeJsonParse(text: string): any {
+  return JSON.parse(text, (key, value) => (DANGEROUS_JSON_KEYS.has(key) ? undefined : value))
+}
+
 /**
  * 串流解壓縮並即時檢核容量上限，防範高壓縮比 Zip Bomb 耗盡瀏覽器記憶體
  */
@@ -561,7 +571,7 @@ export function decodeCompactUrlPayload(token: string): DecodeResult {
       throw err
     }
 
-    const raw = JSON.parse(strFromU8(decompressed))
+    const raw = safeJsonParse(strFromU8(decompressed))
     if (!raw || typeof raw !== 'object' || raw.v !== 1 || (!raw.s && !raw.p)) {
       return { ok: false, error: '無效或不相容的同步連結格式' }
     }
@@ -735,7 +745,7 @@ export function parseBackupJson(rawJson: string): DecodeResult {
       return { ok: false, error: '備份檔案空白或超過大小限制' }
     }
 
-    const parsed = JSON.parse(rawJson)
+    const parsed = safeJsonParse(rawJson)
     if (
       !parsed ||
       typeof parsed !== 'object' ||

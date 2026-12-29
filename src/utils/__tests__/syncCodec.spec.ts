@@ -387,4 +387,32 @@ describe('syncCodec 跨裝置同步與備份編解碼測試', () => {
       expect(bombResult.error).toContain('超過安全容量上限')
     }
   })
+
+  it('TC-07: 原型鏈污染防禦測試 — 含 __proto__ 與 constructor 鍵值之備份與同步資料不得污染原型', () => {
+    const maliciousBackup =
+      '{"app":"camino-planner","version":1,"exportedAt":"2026-12-29T00:00:00Z","__proto__":{"polluted":true},"packing":{"version":2,"bodyWeightKg":60,"userItemStates":{"__proto__":[1,0,100,1],"constructor":[1,0,100,1]},"customItems":[],"activeCategories":["PACK"],"categoryOrder":["PACK"]}}'
+
+    const backupResult = parseBackupJson(maliciousBackup)
+    expect(backupResult.ok).toBe(true)
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+    if (backupResult.ok && backupResult.data.packing) {
+      expect(Object.prototype.hasOwnProperty.call(backupResult.data.packing.userItemStates, '__proto__')).toBe(false)
+      expect(Object.prototype.hasOwnProperty.call(backupResult.data.packing.userItemStates, 'constructor')).toBe(false)
+    }
+
+    const maliciousCompact = JSON.stringify({
+      v: 1,
+      p: {
+        w: 60,
+        ac: ['PACK'],
+        co: ['PACK'],
+        u: { __proto__: [1, 0, 100, 1], constructor: [1, 0, 100, 1] },
+        c: [],
+      },
+    })
+    const compactToken = uint8ToBase64Url(zlibSync(strToU8(maliciousCompact)))
+    const compactResult = decodeCompactUrlPayload(compactToken)
+    expect(compactResult.ok).toBe(true)
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+  })
 })

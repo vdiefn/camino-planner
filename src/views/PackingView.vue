@@ -2,8 +2,6 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import {
-  AlertOctagon,
-  ShieldCheck,
   PlusCircle,
   RotateCcw,
   X,
@@ -12,7 +10,7 @@ import {
   GripVertical,
   MessageCircleWarning,
   Printer,
-  BookOpen,
+  ArrowDown,
 } from "lucide-vue-next";
 import { usePackingStore } from "@/stores/packing";
 import type { PackingCategory, PackingItem } from "@/types/camino";
@@ -22,9 +20,8 @@ import AddCustomItemModal from "@/components/packing/AddCustomItemModal.vue";
 import PrintChecklistModal from "@/components/packing/PrintChecklistModal.vue";
 import ConfirmModal from "@/components/common/ConfirmModal.vue";
 import TipsModal from "@/components/common/TipsModal.vue";
-import { useStickySidebar } from "@/composables/useStickySidebar";
 import GoogleAd from "@/components/common/GoogleAd.vue";
-import EditorialGuideDrawer from "@/components/common/EditorialGuideDrawer.vue";
+import EditorialGuideSection from "@/components/common/EditorialGuideSection.vue";
 
 const { t, tm } = useI18n();
 const packingStore = usePackingStore();
@@ -296,7 +293,11 @@ const isResetModalOpen = ref(false);
 // 紙本清單預覽與列印對話框狀態控制
 const isPrintModalOpen = ref(false);
 // 右側打包攻略抽屜狀態控制
-const isGuideDrawerOpen = ref(false);
+const packingGuideRef = ref<HTMLElement | null>(null);
+
+function scrollToPackingGuide() {
+  packingGuideRef.value?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 function handleConfirmReset() {
   packingStore.resetToDefaults();
@@ -309,16 +310,32 @@ const handleScroll = () => {
   isScrolled.value = window.scrollY > 10;
 };
 
-const stickyHeaderRef = ref<HTMLElement | null>(null);
-const sidebarTopOffset = useStickySidebar(stickyHeaderRef);
+const controlPanelRef = ref<HTMLElement | null>(null);
+const isControlBarSticky = ref(false);
+let controlObserver: IntersectionObserver | null = null;
 
 onMounted(() => {
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
+
+  if (controlPanelRef.value && typeof IntersectionObserver !== "undefined") {
+    controlObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        // 僅當上方控制列向上滑出視窗頂部時顯示吸頂狀態列
+        isControlBarSticky.value = !entry.isIntersecting && entry.boundingClientRect.top < 120;
+      },
+      { threshold: 0, rootMargin: "-110px 0px 0px 0px" },
+    );
+    controlObserver.observe(controlPanelRef.value);
+  }
 });
 
 onUnmounted(() => {
   window.removeEventListener("scroll", handleScroll);
+  controlObserver?.disconnect();
+  controlObserver = null;
 });
 </script>
 
@@ -326,7 +343,6 @@ onUnmounted(() => {
   <div class="container mx-auto px-4 pt-0 pb-6 max-w-7xl">
     <!-- 頂部吸頂列：標題 ＋ 功能按鈕群（Sticky 零位移、無底線、無陰影，滾動純毛玻璃） -->
     <div
-      ref="stickyHeaderRef"
       :class="[
         'sticky top-14 sm:top-16 z-30 -mx-4 px-4 py-2 sm:py-2.5 mb-1.5 sm:mb-3 transition-[background-color,backdrop-filter] duration-200',
         isScrolled
@@ -335,26 +351,27 @@ onUnmounted(() => {
       ]"
     >
       <div class="flex items-center justify-between gap-2 sm:gap-3">
-        <h1
-          class="text-base sm:text-lg md:text-xl text-slate-800 flex items-center gap-2 truncate"
-        >
-          <span class="sm:hidden">{{ t('packing.title') }}</span>
-          <span class="hidden sm:inline font-bold">{{ t('packing.titleLong') }}</span>
-        </h1>
-
-        <!-- 右側精巧功能按鈕群（手機端精簡文字防折行） -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            @click="isGuideDrawerOpen = true"
-            class="text-xs border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-800 text-slate-600 px-2 sm:px-2.5 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1 sm:gap-1.5"
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <h1
+            class="text-base sm:text-lg md:text-xl text-slate-800 flex items-center gap-2 truncate"
+          >
+            <span class="sm:hidden">{{ t('packing.title') }}</span>
+            <span class="hidden sm:inline font-bold">{{ t('packing.titleLong') }}</span>
+          </h1>
+          <a
+            href="#packing-guide"
+            @click.prevent="scrollToPackingGuide"
+            class="group inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors shrink-0"
             :title="t('packing.guideBtn')"
           >
-            <BookOpen class="w-3.5 h-3.5 text-amber-500" />
             <span class="sm:hidden">{{ t('packing.guideShort') }}</span>
             <span class="hidden sm:inline">{{ t('packing.guideBtn') }}</span>
-          </button>
+            <ArrowDown class="w-3.5 h-3.5 text-amber-500/80 group-hover:translate-y-0.5 transition-transform" />
+          </a>
+        </div>
 
+        <!-- 右側工具操作按鈕群 -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             @click="isPrintModalOpen = true"
@@ -377,29 +394,71 @@ onUnmounted(() => {
           </button>
         </div>
       </div>
+
+      <!-- 捲動離開上方控制列時顯示：以絕對定位浮出於標題列正下方，不改變流內高度避免臨界點閃爍 -->
+      <div
+        v-if="isControlBarSticky"
+        class="absolute left-0 right-0 top-full px-4 py-2 bg-slate-50/90 backdrop-blur-md border-b border-slate-200/70 shadow-xs flex items-center justify-between gap-2"
+      >
+        <div class="flex items-center gap-2 shrink-0">
+          <span
+            :class="[
+              'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border',
+              packingStore.isOverweight
+                ? 'bg-red-50 text-red-700 border-red-300'
+                : 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            ]"
+          >
+            <span v-if="packingStore.isOverweight">
+              {{ t('packing.statusExceeded') }} +{{ (packingStore.backpackWeightKg - packingStore.maxRecommendedWeightKg).toFixed(2) }} kg
+            </span>
+            <span v-else>
+              {{ t('packing.statusQualified') }}
+            </span>
+          </span>
+          <span class="font-mono text-xs text-slate-600">
+            {{ packingStore.backpackWeightKg }} / {{ packingStore.maxRecommendedWeightKg }} kg
+            <span class="text-slate-400">({{ packingStore.weightPercentage }}%)</span>
+          </span>
+        </div>
+
+        <!-- 大螢幕桌機：空間充裕時直接顯示快速分類切換 -->
+        <div class="hidden xl:flex items-center gap-1">
+          <button
+            v-for="cat in allCategories"
+            :key="`sticky-${cat.id}`"
+            type="button"
+            :class="[
+              'shrink-0 rounded-md px-2 py-1 text-xs transition-colors cursor-pointer border border-transparent focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400/60',
+              activeCategorySet.has(cat.id)
+                ? 'bg-amber-500 font-medium text-white'
+                : 'bg-slate-100 text-slate-500 hover:bg-slate-200/70',
+            ]"
+            @click="toggleCategory(cat.id)"
+          >
+            {{ cat.label }}
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- 二欄式響應式佈局 (左:負重儀表板與減重法則 / 右:裝備分類清單) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-start">
-      <!-- 左欄：Sticky 負重儀表板、減重法則與廣告 (lg: 4 欄) -->
-      <div
-        class="lg:col-span-4 space-y-3 sm:space-y-4 lg:sticky"
-        :style="{ top: `${sidebarTopOffset}px` }"
-      >
-        <!-- 負重儀表板卡片 (獨佔整行) -->
-        <div
-          class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between"
-        >
-          <div>
+    <!-- 上方雙欄控制卡 (單一全寬卡片，左:負重儀表板 / 右:裝備分類篩選，以細線分隔) -->
+    <div
+      ref="controlPanelRef"
+      class="scroll-mt-20 rounded-xl border border-slate-200 bg-white shadow-xs grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-slate-100 mb-4 sm:mb-5"
+    >
+      <!-- 左側：負重儀表板 (lg: 5 欄) -->
+      <div class="lg:col-span-5 p-3.5 sm:p-4 flex flex-col justify-center">
+        <div>
             <!-- 標題列：手機與平板支援點擊整列切換折疊（桌機直接展開） -->
             <div
               @click="isWeightSettingsOpen = !isWeightSettingsOpen"
               class="flex items-center justify-between cursor-pointer lg:cursor-default select-none"
             >
               <div class="flex items-center gap-1.5">
-                <h3 class="text-sm sm:text-base text-slate-800">
+                <h2 class="text-sm sm:text-base font-normal text-slate-800">
                   {{ t('packing.weightDashboard') }}
-                </h3>
+                </h2>
 
                 <!-- 減重黃金法則符號按鈕 (點擊開啟 Modal) -->
                 <button
@@ -414,6 +473,23 @@ onUnmounted(() => {
               </div>
 
               <div class="flex items-center gap-2">
+                <!-- 精簡狀態膠囊（純文字，超標時直接顯示超重公斤數） -->
+                <span
+                  :class="[
+                    'hidden lg:inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border',
+                    packingStore.isOverweight
+                      ? 'bg-red-50 text-red-700 border-red-300'
+                      : 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                  ]"
+                >
+                  <span v-if="packingStore.isOverweight">
+                    {{ t('packing.statusExceeded') }} +{{ (packingStore.backpackWeightKg - packingStore.maxRecommendedWeightKg).toFixed(2) }} kg
+                  </span>
+                  <span v-else>
+                    {{ t('packing.statusQualified') }}
+                  </span>
+                </span>
+
                 <!-- 手機與平板折疊按鈕（桌機隱藏） -->
                 <button
                   type="button"
@@ -446,7 +522,7 @@ onUnmounted(() => {
                   class="font-bold font-mono"
                   :class="
                     packingStore.isOverweight
-                      ? 'text-rose-600'
+                      ? 'text-red-600'
                       : 'text-slate-800'
                   "
                 >
@@ -458,7 +534,7 @@ onUnmounted(() => {
                   class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium"
                   :class="
                     packingStore.isOverweight
-                      ? 'bg-rose-100 text-rose-700'
+                      ? 'bg-red-100 text-red-700'
                       : 'bg-emerald-100 text-emerald-700'
                   "
                 >
@@ -471,182 +547,139 @@ onUnmounted(() => {
 
             <!-- 可折疊內容區塊：手機與平板依 isWeightSettingsOpen 顯示/隱藏，桌機永遠顯示（lg:block） -->
             <div
-              class="space-y-4 mt-4"
+              class="space-y-2 mt-2.5"
               :class="isWeightSettingsOpen ? 'block' : 'hidden lg:block'"
             >
-              <!-- 體重輸入框 -->
-              <div class="rounded-xl flex items-center justify-between">
-                <label class="text-sm text-slate-500">{{ t('packing.bodyWeight') }}</label>
+              <!-- 體重輸入 ＋ 背包淨重/上限 同一行 -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
+                  <label class="text-xs sm:text-sm text-slate-500">{{ t('packing.bodyWeightShort') }}</label>
                   <input
                     v-model.number="packingStore.bodyWeightKg"
                     type="number"
                     min="20"
                     max="150"
                     step="0.5"
-                    class="w-20 rounded-lg border border-slate-200 bg-white px-0 py-1 text-center font-mono text-base text-slate-900 focus:border-amber-500 focus:outline-hidden [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    class="w-16 rounded-lg border border-slate-200 bg-white px-0 py-0.5 text-center font-mono text-sm text-slate-900 focus:border-amber-500 focus:outline-hidden [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   />
-                  <span class="text-xs text-slate-500">kg</span>
+                  <span class="text-xs text-slate-400">kg</span>
                 </div>
-              </div>
 
-              <!-- 負重進度條儀表 -->
-              <div class="space-y-2">
-                <div class="flex items-baseline justify-between text-xs">
-                  <span class="text-slate-500 text-sm"
-                    >{{ t('packing.backpackNetWeight') }}</span
-                  >
+                <div class="flex items-baseline gap-1.5 text-xs sm:text-sm">
+                  <span class="text-slate-500">{{ t('packing.backpackNetWeightShort') }}</span>
                   <span
-                    class="font-mono text-base"
+                    class="font-mono text-base font-semibold"
                     :class="
                       packingStore.isOverweight
-                        ? 'text-rose-600'
+                        ? 'text-red-600'
                         : 'text-slate-900'
                     "
                   >
                     {{ packingStore.backpackWeightKg }}
-                    <span class="text-xs font-normal">kg</span>
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">
+                    / {{ packingStore.maxRecommendedWeightKg }} kg
                   </span>
                 </div>
+              </div>
 
-                <!-- 進度條軌道 -->
+              <!-- 負重進度條軌道 -->
+              <div
+                class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 p-0.5"
+              >
                 <div
-                  class="h-3 w-full overflow-hidden rounded-full bg-slate-100 p-0.5"
-                >
-                  <div
-                    class="h-full rounded-full transition-all duration-300"
-                    :class="[
-                      packingStore.isOverweight
-                        ? 'bg-rose-300'
-                        : packingStore.weightPercentage >= 9.0
-                          ? 'bg-amber-300'
-                          : 'bg-emerald-500',
-                    ]"
-                    :style="{
-                      width: `${Math.min(100, (packingStore.weightPercentage / 10) * 100)}%`,
-                    }"
-                  />
-                </div>
-
-                <div class="flex justify-between text-xs sm:text-sm text-slate-500">
-                  <span>{{ t('packing.currentWeightPercent', { pct: packingStore.weightPercentage }) }}</span>
-                  <span
-                    >{{ t('packing.warningLimit', { limit: packingStore.maxRecommendedWeightKg }) }}</span
-                  >
-                </div>
+                  class="h-full rounded-full transition-all duration-300"
+                  :class="[
+                    packingStore.isOverweight
+                      ? 'bg-red-500'
+                      : packingStore.weightPercentage >= 9.0
+                        ? 'bg-amber-400'
+                        : 'bg-emerald-500',
+                  ]"
+                  :style="{
+                    width: `${Math.min(100, (packingStore.weightPercentage / 10) * 100)}%`,
+                  }"
+                />
               </div>
 
-              <!-- 狀態提示框 -->
-              <div
-                :class="[
-                  'flex items-start gap-2.5 rounded-xl p-3.5 text-xs sm:text-sm',
-                  packingStore.isOverweight
-                    ? 'bg-rose-50 text-rose-900 border border-rose-200'
-                    : 'bg-emerald-50 text-emerald-900 border border-emerald-200',
-                ]"
-              >
-                <AlertOctagon
-                  v-if="packingStore.isOverweight"
-                  class="h-4 w-4 shrink-0 text-rose-600 mt-0.5"
-                />
-                <ShieldCheck
-                  v-else
-                  class="h-4 w-4 shrink-0 text-emerald-800 mt-0.5"
-                />
-                <div>
-                  <div class="font-medium text-sm sm:text-base">
-                    {{
-                      packingStore.isOverweight
-                        ? t('packing.statusOverweight')
-                        : t('packing.statusSafe')
-                    }}
-                  </div>
-                  <div
-                    class="mt-0.5 text-xs sm:text-sm leading-relaxed opacity-90 font-normal"
-                    v-if="packingStore.isOverweight"
-                  >
-                    {{
-                      t('packing.statusOverweightDesc', {
-                        over: (packingStore.backpackWeightKg - packingStore.maxRecommendedWeightKg).toFixed(2)
-                      })
-                    }}
-                  </div>
-                </div>
-              </div>
-
-              <!-- 身上穿戴總重統計 -->
-              <div
-                class="rounded-xl text-xs flex items-center justify-between"
-              >
-                <div class="font-normal text-sm text-slate-500">
+              <!-- 底行：目前佔比 ＋ 身上穿戴重量 並排 -->
+              <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+                <span>{{ t('packing.currentWeightPercent', { pct: packingStore.weightPercentage }) }}</span>
+                <span>
                   {{ t('packing.wornWeight') }}
-                </div>
-                <div class="font-mono font-medium text-slate-500 text-sm">
-                  {{ packingStore.wornWeightKg }} kg
-                </div>
+                  <span class="font-mono font-medium text-slate-700 ml-1">{{ packingStore.wornWeightKg }} kg</span>
+                </span>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- 側邊商業廣告欄位 -->
-        <GoogleAd slot-id="packing-sidebar-ad" format="rectangle" />
       </div>
 
-      <!-- 右欄：頂部分類標籤開關 + 瀑布流分類卡片 (lg: 8 欄) -->
-      <div class="lg:col-span-8 space-y-3 sm:space-y-4">
-        <!-- 頂部分類 Chips 快速開關列 -->
-        <div
-          class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-2.5"
-        >
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm sm:text-base font-medium text-slate-800">{{ t('packing.categoryFilter') }}</span>
-            <button
-              type="button"
-              @click="isCustomModalOpen = true"
-              class="text-xs border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-800 text-slate-600 px-2.5 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0"
-            >
-              <PlusCircle class="w-3.5 h-3.5 text-slate-500" />
-              <span class="sm:hidden">{{ t('packing.add') }}</span>
-              <span class="hidden sm:inline">{{ t('packing.addItem') }}</span>
-            </button>
-          </div>
+      <!-- 右側：裝備分類篩選 (lg: 7 欄，等寬排整齊；手機版隨體重控制列同步摺疊) -->
+      <div
+        class="lg:col-span-7 p-3.5 sm:p-4 flex-col justify-center gap-2.5 border-t border-slate-100 lg:border-t-0"
+        :class="isWeightSettingsOpen ? 'flex' : 'hidden lg:flex'"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm sm:text-base font-medium text-slate-800">{{ t('packing.categoryFilter') }}</span>
+          <button
+            type="button"
+            @click="isCustomModalOpen = true"
+            class="text-xs border border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-800 text-slate-600 px-2.5 py-1 rounded-lg shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+          >
+            <PlusCircle class="w-3.5 h-3.5 text-slate-500" />
+            <span class="sm:hidden">{{ t('packing.add') }}</span>
+            <span class="hidden sm:inline">{{ t('packing.addItem') }}</span>
+          </button>
+        </div>
 
-          <div class="flex flex-wrap gap-1.5">
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+          <div
+            v-for="cat in allCategories"
+            :key="cat.id"
+            :class="[
+              'relative flex items-center rounded-lg text-xs sm:text-sm font-normal transition-all border border-transparent',
+              activeCategorySet.has(cat.id)
+                ? 'bg-amber-500 font-medium text-white'
+                : 'bg-slate-100 text-slate-500 hover:bg-slate-200/70',
+            ]"
+          >
             <button
-              v-for="cat in allCategories"
-              :key="cat.id"
               type="button"
               :class="[
-                'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-normal transition-all cursor-pointer',
-                activeCategorySet.has(cat.id)
-                  ? 'border border-amber-300 bg-amber-50 font-medium text-slate-800 shadow-xs'
-                  : 'border border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100',
+                'w-full py-1 text-center truncate cursor-pointer rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400/60',
+                !officialCategoryIds.has(cat.id) ? 'px-5' : 'px-2',
               ]"
               @click="toggleCategory(cat.id)"
             >
-              <span>{{ cat.label }}</span>
-              <!-- 自訂分類專屬：直接在頂部標籤刪除 -->
-              <span
-                v-if="!officialCategoryIds.has(cat.id)"
-                role="button"
-                tabindex="0"
-                class="ml-0.5 -mr-1 p-0.5 rounded text-slate-400 hover:bg-rose-100 hover:text-rose-600 transition-colors"
-                :title="t('packing.deleteCustomCategory')"
-                @click.stop="promptDeleteCategory(cat.id)"
-              >
-                <Trash2 class="h-3 w-3" />
-              </span>
+              {{ cat.label }}
+            </button>
+            <!-- 自訂分類專屬：固定於最右側刪除（同層獨立 button） -->
+            <button
+              v-if="!officialCategoryIds.has(cat.id)"
+              type="button"
+              :class="[
+                'absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded transition-colors cursor-pointer shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400/60',
+                activeCategorySet.has(cat.id)
+                  ? 'text-white/80 hover:text-white'
+                  : 'text-slate-400 hover:text-slate-700',
+              ]"
+              :title="t('packing.deleteCustomCategory')"
+              :aria-label="t('packing.deleteCustomCategory')"
+              @click="promptDeleteCategory(cat.id)"
+            >
+              <Trash2 class="h-3 w-3" />
             </button>
           </div>
         </div>
+      </div>
+    </div>
 
-        <!-- 緊湊多欄瀑布流排版區（支援即時位置交換） -->
-        <div
-          class="columns-1 md:columns-2 gap-4 space-y-4"
-          @dragover.prevent
-          @drop.prevent="handleDrop"
-        >
+    <!-- 下方 3 欄裝備清單瀑布流區（支援即時位置交換） -->
+    <div
+      class="columns-1 md:columns-2 xl:columns-3 gap-4 space-y-4"
+      @dragover.prevent
+      @drop.prevent="handleDrop"
+    >
           <div
             v-for="cat in sortedActiveCategories"
             :key="cat.id"
@@ -738,11 +771,17 @@ onUnmounted(() => {
               />
             </div>
           </div>
-        </div>
-      </div>
     </div>
 
-    <!-- 彈窗與右側攻略抽屜群 -->
+    <!-- 商業廣告欄位 -->
+    <GoogleAd slot-id="packing-sidebar-ad" format="auto" />
+
+    <!-- 全寬裝備打包指南（橫向三欄重點卡，直接展開供爬蟲與讀者檢視） -->
+    <div id="packing-guide" ref="packingGuideRef" class="scroll-mt-20">
+      <EditorialGuideSection i18n-prefix="editorial.packingGuide" :columns="3" />
+    </div>
+
+    <!-- 彈窗群 -->
     <AddCustomItemModal
       :is-open="isCustomModalOpen"
       :custom-categories="existingCustomCategories"
@@ -812,13 +851,6 @@ onUnmounted(() => {
       :is-open="isPrintModalOpen"
       :categories="sortedActiveCategories"
       @close="isPrintModalOpen = false"
-    />
-
-    <!-- 右側裝備打包攻略抽屜 -->
-    <EditorialGuideDrawer
-      :is-open="isGuideDrawerOpen"
-      i18n-prefix="editorial.packingGuide"
-      @close="isGuideDrawerOpen = false"
     />
   </div>
 </template>

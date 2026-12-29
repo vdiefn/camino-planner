@@ -16,9 +16,13 @@ interface EditorialLink {
 interface Props {
   /** i18n 鍵值前綴，例如 "editorial.packingGuide" */
   i18nPrefix: string
+  /** 內文區塊欄數：預設單欄，設為 3 時於桌機呈現橫向三欄重點卡 */
+  columns?: 1 | 3
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  columns: 1,
+})
 const { t, tm } = useI18n()
 
 const blocks = computed<EditorialBlock[]>(() => {
@@ -34,9 +38,9 @@ const links = computed<EditorialLink[]>(() => {
 
 <template>
   <article
-    class="mt-8 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-8 shadow-xs space-y-6"
+    class="mt-8 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4"
   >
-    <header class="space-y-1.5 border-b border-slate-100 pb-4">
+    <header class="space-y-1.5 border-b border-slate-100 pb-3">
       <h2 class="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2">
         <BookOpen class="w-5 h-5 text-amber-500 shrink-0" />
         <span>{{ t(`${i18nPrefix}.title`) }}</span>
@@ -49,11 +53,21 @@ const links = computed<EditorialLink[]>(() => {
       </p>
     </header>
 
-    <div class="space-y-6">
+    <div
+      :class="
+        columns === 3
+          ? 'grid grid-cols-1 md:grid-cols-3 divide-y divide-slate-100 md:divide-y-0 md:divide-x'
+          : 'space-y-6'
+      "
+    >
       <section
         v-for="block in blocks"
         :key="block.heading"
-        class="space-y-2.5"
+        :class="
+          columns === 3
+            ? 'py-3 first:pt-0 last:pb-0 md:py-0 md:px-4 first:md:pl-0 last:md:pr-0 space-y-2'
+            : 'space-y-2.5'
+        "
       >
         <h3 class="text-sm sm:text-base font-bold text-slate-800">
           {{ block.heading }}
