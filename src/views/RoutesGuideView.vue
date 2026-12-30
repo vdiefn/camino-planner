@@ -432,13 +432,15 @@ onUnmounted(() => {
                   {{ locale === 'en' && item.targetAudienceEn ? item.targetAudienceEn : item.targetAudience }}
                 </p>
               </div>
-              <LocaleLink
-                :to="`/routes/${item.id}`"
-                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-600 hover:text-amber-700"
-              >
-                <span>{{ t('routesGuide.viewDetail') }}</span>
-                <ArrowRight class="w-3.5 h-3.5" />
-              </LocaleLink>
+              <div class="pt-1 flex justify-end">
+                <LocaleLink
+                  :to="`/routes/${item.id}`"
+                  class="group inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-amber-600 hover:text-amber-700 transition-colors"
+                >
+                  <span>{{ t('routesGuide.viewDetail') }}</span>
+                  <ArrowRight class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </LocaleLink>
+              </div>
             </div>
           </div>
         </section>
