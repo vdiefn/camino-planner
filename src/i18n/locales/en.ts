@@ -934,9 +934,97 @@ export default {
     subtitle: "A practical, intuitive pre-departure planner and route guide for Camino de Santiago pilgrims",
     missionTitle: "Why We Built Camino Plan",
     missionP1:
-      "Planning a Camino de Santiago pilgrimage often requires cross-referencing Spanish trail portals, elevation profiles, albergue directories, and cross-border train/bus timetables, leaving many pilgrims overwhelmed by scattered details.",
+      "Planning a Camino de Santiago pilgrimage often involves far more preparation than most people first expect.",
     missionP2:
-      "Camino Plan brings these details together into convenient, practical, and intuitive tools and guides—including dynamic stage scheduling, a 10% body-weight packing checklist, a dual-currency budget estimator, and cultural background articles.",
+      "From choosing a route, pacing daily distances, and checking elevation profiles to finding albergues, verifying seasonal opening dates, and arranging cross-border trains and buses, every detail takes time to piece together. Much of this information is scattered across local portals—often only in Spanish or Portuguese—which can quickly overwhelm first-time pilgrims.",
+    missionP3:
+      "We built Camino Plan to bring these fragmented pieces together into one clear space, so you can prepare step by step without constantly bouncing between dozens of tabs.",
+    missionP4:
+      "Beyond organizing trail facts, our goal is to offer practical planning tools and thorough route guides that give you clarity from your very first route decision to your gear, transit, and budget.",
+    toolsTitle: "Four Core Planners: Clear Direction Before You Walk",
+    toolsIntro:
+      "Whether this is your first long-distance walk or you simply want to turn scattered notes into a concrete plan, Camino Plan offers four focused tools for the decisions pilgrims face most.",
+    tools: {
+      schedule: {
+        title: "Stage & Itinerary Planner",
+        p1: "One of the biggest questions for first-time pilgrims is knowing how far to walk each day.",
+        p2: "Daily distance shapes your energy, accommodation options, and resupply stops. Camino Plan compiles stage distances and elevation data for Camino Francés, Portugués, and del Norte so you can plan around real terrain—not just total kilometers.",
+        p3: "It also integrates albergue directories, seasonal operating statuses, and winter trailhead alerts, helping you shape a realistic pace that matches your fitness and schedule.",
+        cta: "Open Stage Planner",
+      },
+      packing: {
+        title: "Packing Checklist & Weight",
+        p1: "Deciding what goes into your pack is often filled with second-guessing. Fear of missing an essential makes it easy to overpack—yet once on the trail, every extra kilogram is felt with every step.",
+        p2: "Camino Plan organizes essentials into nine practical categories with built-in weight tracking so you can see your estimated pack weight before you zip your bag.",
+        p3: "Using the 10% body-weight guideline as a reference, the checklist helps you spot unnecessary weight early—because a good Camino pack carries what fits you, not every 'just in case' item.",
+        cta: "Open Packing List",
+      },
+      transport: {
+        title: "Trailhead Transit Guide",
+        p1: "Once you've chosen a route, the next challenge is getting to the starting town.",
+        p2: "Traveling from abroad often means coordinating international flights, regional rail, and final bus connections across borders. Each country has different operators, booking rules, and transfer hubs that can be tricky on your first trip.",
+        p3: "Camino Plan outlines practical routes from major hubs like Madrid, Paris, and Porto to each trailhead—linking directly to official carriers (SNCF, Renfe, ALSA, CP) and highlighting key transfer tips so you arrive with confidence.",
+        cta: "Open Transit Guide",
+      },
+      budget: {
+        title: "Budget Calculator",
+        p1: "How much does walking the Camino cost? There is no single number, because duration, lodging choices, meals, and gear needs vary from person to person.",
+        p2: "Camino Plan offers a dual-currency (EUR/TWD) budget estimator tailored to your trip—covering flights, gear, daily albergues, pilgrim meals, miscellaneous expenses, and an emergency buffer.",
+        p3: "Breaking down and totaling each category gives you a grounded financial picture well before departure.",
+        cta: "Open Budget Calculator",
+      },
+    },
+    wikiTitle: "Why We Also Built the Camino Encyclopedia",
+    wikiP1:
+      "Planning tools help you figure out daily stages, what to pack, and how to reach the trailhead. To us, however, preparing for the Camino is about more than checking boxes on an itinerary.",
+    wikiP2:
+      "This route carries centuries of history, culture, and daily rhythms. The yellow arrows, scallop shells, historic chapels, and quiet villages all tell stories—while albergue etiquette, local fiestas, and everyday customs become part of your life on the Way.",
+    wikiP3:
+      "Alongside our calculators, we created the Camino Encyclopedia (Guides, History, Climate, Calendar, Stats & FAQ) to gather essential background knowledge in a clear, approachable format so you step onto the trail informed and curious.",
+    wikiListIntro: "Inside the Camino Encyclopedia, you'll find:",
+    wikiItems: {
+      routes: {
+        label: "Routes & Heritage:",
+        desc: "Compare the character of Camino Francés, Portugués, and del Norte, and learn the stories behind cultural symbols like the scallop shell and yellow arrows.",
+        links: {
+          routes: "Route Guides",
+          history: "History & Heritage",
+        },
+      },
+      weather: {
+        label: "Climate & Holidays:",
+        desc: "Explore official Spanish and Portuguese historical weather trends alongside national, regional, and local feast days.",
+        links: {
+          weather: "Climate Guide",
+          calendar: "Camino Calendar",
+        },
+      },
+      living: {
+        label: "Albergues & Daily Life:",
+        desc: "Understand how albergues operate, basic pilgrim etiquette, bedbug prevention, and everyday tips on food and resupply.",
+        links: {
+          guides: "Field Guides",
+        },
+      },
+      safety: {
+        label: "Safety & Compostela:",
+        desc: "Review solo walking safety principles, common trail challenges, and Compostela certificate rules including the last 100 km requirements.",
+        links: {
+          faq: "FAQ",
+          stats: "Pilgrim Stats",
+        },
+      },
+    },
+    wikiClosing:
+      "We hope these resources serve you not only while planning at home, but whenever a question comes up along the Way.",
+    closingTitle: "Less Guesswork, More Confidence on Every Step",
+    closingP1:
+      "There is no single 'right' way to walk the Camino. Some pilgrims walk within a tight vacation window, others linger in quiet towns; some are taking their first long-distance hike abroad, while others are returning for another route.",
+    closingP2:
+      "Because everyone's time, stamina, and travel style are unique, Camino Plan doesn't prescribe a rigid schedule—it gives you organized facts and practical tools so you can make choices that fit you.",
+    closingP3:
+      "If this site saves you hours of scattered research, deepens your appreciation of the Way, and helps you feel steady before setting off, then it has fulfilled why we built Camino Plan.",
+    closingSignoff: "Buen Camino!",
     standardsTitle: "Editorial Standards & Data Verification",
     standardsItem1: "Stage distances and elevation gains are cross-checked against official Camino associations and field-verified albergue records.",
     standardsItem2: "Transit guides link directly to official carriers (SNCF, Renfe, ALSA, CP) and highlight real-world transfer pitfalls.",
@@ -946,6 +1034,10 @@ export default {
       "Camino Plan is an independently maintained planning tool and is not affiliated with the Pilgrim's Office in Santiago de Compostela or any government agency. Always verify live albergue availability and transit schedules before departure.",
     ctaRoutes: "Explore Route Guides",
     ctaContact: "Contact & Corrections",
+    bottomCta: {
+      title: "Ready to start planning your Camino?",
+      desc: "Compare the three classic routes first, or reach out anytime with trail updates and corrections.",
+    },
   },
   contact: {
     backToPlanner: "Back to Home",
