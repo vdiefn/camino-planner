@@ -122,7 +122,7 @@ function formatDate(dateStr: string): string {
               <span>{{ t('changelog.descriptionPrefix') }}</span>
               <LocaleLink
                 to="/contact"
-                class="text-emerald-600 hover:text-emerald-700 font-medium transition-colors"
+                class="text-amber-600 hover:text-amber-700 font-medium transition-colors"
               >
                 {{ t('changelog.contactLink') }}
               </LocaleLink>
@@ -251,7 +251,7 @@ function formatDate(dateStr: string): string {
                       <LocaleLink
                         v-if="item.link"
                         :to="item.link.to"
-                        class="inline-flex items-center gap-0.5 ml-2 text-xs font-semibold text-emerald-600 hover:text-emerald-700 transition-colors whitespace-nowrap"
+                        class="inline-flex items-center gap-0.5 ml-2 text-xs font-semibold text-amber-600 hover:text-amber-700 transition-colors whitespace-nowrap"
                       >
                         <span>{{ item.link.label[lang] }}</span>
                         <ArrowRight class="w-3 h-3" />
