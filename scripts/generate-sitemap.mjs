@@ -6,7 +6,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT_DIR = path.resolve(__dirname, '..')
 const SITEMAP_PATH = path.join(ROOT_DIR, 'public', 'sitemap.xml')
 const GUIDES_DIR = path.join(ROOT_DIR, 'src', 'data', 'guides')
+const CHANGELOG_PATH = path.join(ROOT_DIR, 'src', 'data', 'changelog.ts')
 const SITE_ORIGIN = 'https://camino-plan.com'
+
+/**
+ * 讀取 src/data/changelog.ts 最新一筆更新的發佈日期作為 /changelog 之 lastmod。
+ */
+function loadLatestChangelogDate() {
+  const content = fs.readFileSync(CHANGELOG_PATH, 'utf-8')
+  const dateMatch = content.match(/date:\s*['"](\d{4}-\d{2}-\d{2})['"]/)
+  return dateMatch ? dateMatch[1] : '2026-12-29'
+}
 
 /**
  * 自動掃描 src/data/guides/*.ts 取得所有實戰攻略 slug 與最後更新日期，
@@ -63,8 +73,9 @@ const PUBLIC_ROUTES = [
   { path: '/weather', lastmod: '2026-11-23' },
   { path: '/calendar', lastmod: '2026-12-02' },
   { path: '/stats', lastmod: '2026-12-29' },
-  // 關於、聯絡與隱私權
+  // 關於、更新日誌、聯絡與隱私權
   { path: '/about', lastmod: '2026-11-23' },
+  { path: '/changelog', lastmod: loadLatestChangelogDate() },
   { path: '/contact', lastmod: '2026-11-23' },
   { path: '/privacy', lastmod: '2026-11-23' },
 ]

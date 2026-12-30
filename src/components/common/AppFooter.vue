@@ -28,6 +28,13 @@ const { openSyncModal } = useSyncBackup()
       </LocaleLink>
       <span class="text-slate-300 hidden sm:inline">|</span>
       <LocaleLink
+        to="/changelog"
+        class="text-slate-400 hover:text-slate-600 underline underline-offset-2 transition-colors cursor-pointer shrink-0"
+      >
+        {{ t('footer.changelog') }}
+      </LocaleLink>
+      <span class="text-slate-300 hidden sm:inline">|</span>
+      <LocaleLink
         to="/contact"
         class="text-slate-400 hover:text-slate-600 underline underline-offset-2 transition-colors cursor-pointer shrink-0"
       >

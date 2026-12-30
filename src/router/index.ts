@@ -194,6 +194,18 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
         'Practical Camino de Santiago guides covering best seasons, crossing the Pyrenees, the last 100 km rules, albergue etiquette, footwear, and daily costs.',
     },
   },
+  changelog: {
+    'zh-TW': {
+      title: '網站更新日誌與版本紀錄 | Camino Plan',
+      description:
+        '追蹤 Camino Plan 朝聖之路規劃工具的重大功能上線、全路線庇護所資料校對、朝聖統計與西葡假日日曆更新紀錄。',
+    },
+    en: {
+      title: 'Changelog & Release Notes | Camino Plan',
+      description:
+        'Follow major feature launches, multi-route albergue data audits, pilgrim stats updates, and experience improvements on Camino Plan.',
+    },
+  },
 }
 
 const router = createRouter({
@@ -324,6 +336,16 @@ const router = createRouter({
             title: '關於我們 | Camino Plan 朝聖之路規劃工具',
             description:
               '認識 Camino Plan 的創立初衷、朝聖之路里程與庇護所資料校對原則，以及免費免登入的社群工具定位。',
+          },
+        },
+        {
+          path: 'changelog',
+          name: 'changelog',
+          component: () => import('@/views/ChangelogView.vue'),
+          meta: {
+            title: '網站更新日誌與版本紀錄 | Camino Plan',
+            description:
+              '追蹤 Camino Plan 朝聖之路規劃工具的重大功能上線、全路線庇護所資料校對、朝聖統計與西葡假日日曆更新紀錄。',
           },
         },
         {
