@@ -13,7 +13,7 @@ const { t } = useI18n()
 
     <!-- 關於我們主體內容 -->
     <main class="flex-1 py-8 sm:py-12 px-4 sm:px-6">
-      <article class="mx-auto max-w-3xl rounded-2xl bg-white p-6 sm:p-10 shadow-xs border border-slate-200/60 space-y-8">
+      <article class="mx-auto max-w-5xl rounded-2xl bg-white p-6 sm:p-10 shadow-xs border border-slate-200/60 space-y-8">
         <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
           <div class="p-2.5 rounded-xl bg-amber-50 text-amber-600">
             <Compass class="w-6 h-6" />
