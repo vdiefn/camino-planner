@@ -354,26 +354,35 @@ function handleRouteSelect(routeId: RouteId) {
             <div class="text-xs font-semibold tracking-wide text-slate-400 uppercase">
               {{ $t('editorial.relatedGuides') }}
             </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <LocaleLink
-                to="/routes/frances"
-                class="inline-flex items-center rounded-lg border border-emerald-200/80 bg-emerald-50/50 px-3 py-1 text-xs sm:text-sm font-medium text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
-              >
-                <span>{{ $t('editorial.landingOverview.links.routes') }}</span>
-              </LocaleLink>
-              <LocaleLink
-                to="/history"
-                class="inline-flex items-center rounded-lg border border-amber-200/80 bg-amber-50/50 px-3 py-1 text-xs sm:text-sm font-medium text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-900 transition-colors"
-              >
-                <span>{{ $t('editorial.landingOverview.links.history') }}</span>
-              </LocaleLink>
-              <LocaleLink
-                to="/faq"
-                class="inline-flex items-center rounded-lg border border-sky-200/80 bg-sky-50/50 px-3 py-1 text-xs sm:text-sm font-medium text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800 transition-colors"
-              >
-                <span>{{ $t('editorial.landingOverview.links.faq') }}</span>
-              </LocaleLink>
-            </div>
+            <ul class="space-y-2">
+              <li>
+                <LocaleLink
+                  to="/routes/frances"
+                  class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                >
+                  <ArrowRight class="w-3.5 h-3.5 text-amber-500/80 shrink-0 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+                  <span>{{ $t('editorial.landingOverview.links.routes') }}</span>
+                </LocaleLink>
+              </li>
+              <li>
+                <LocaleLink
+                  to="/history"
+                  class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                >
+                  <ArrowRight class="w-3.5 h-3.5 text-amber-500/80 shrink-0 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+                  <span>{{ $t('editorial.landingOverview.links.history') }}</span>
+                </LocaleLink>
+              </li>
+              <li>
+                <LocaleLink
+                  to="/faq"
+                  class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                >
+                  <ArrowRight class="w-3.5 h-3.5 text-amber-500/80 shrink-0 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+                  <span>{{ $t('editorial.landingOverview.links.faq') }}</span>
+                </LocaleLink>
+              </li>
+            </ul>
           </div>
         </article>
 
