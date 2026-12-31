@@ -6,8 +6,15 @@ import { useScheduleStore } from '@/stores/schedule'
 import PrintBudgetModal from '@/components/budget/PrintBudgetModal.vue'
 import GoogleAd from '@/components/common/GoogleAd.vue'
 import EditorialGuideSection from '@/components/common/EditorialGuideSection.vue'
-import TipsModal from '@/components/common/TipsModal.vue'
-import type { BudgetExportMeta, BudgetDetails, BudgetPersona } from '@/types/budget'
+import type { BudgetExportMeta, BudgetDetails, BudgetPersona, HomeCurrencyCode } from '@/types/budget'
+import {
+  HOME_CURRENCY_LIST,
+  getHomeCurrencyConfig,
+  convertTwdToHomeAmount,
+  convertHomeAmountToTwd,
+  convertEurToHomeAmount,
+  formatHomeCurrency,
+} from '@/utils/budgetCalculator'
 import {
   Printer,
   RotateCcw,
@@ -15,8 +22,6 @@ import {
   Footprints,
   Train,
   ShieldAlert,
-  Info,
-  MessageCircleWarning,
 } from 'lucide-vue-next'
 
 const { t, locale } = useI18n()
@@ -25,28 +30,45 @@ const scheduleStore = useScheduleStore()
 
 // 列印彈窗狀態
 const isPrintModalOpen = ref(false)
-// 朝聖預算小提醒彈窗狀態
-const isTipsModalOpen = ref(false)
 
-// 預算規劃小提醒條列清單（支援中英雙語）
-const budgetTips = computed(() => [
-  t('budget.tips.0'),
-  t('budget.tips.1'),
-  t('budget.tips.2'),
-  t('budget.tips.3'),
-])
+// 當前生效之結算本幣與設定（未手動選擇前：繁中預設 TWD、英文預設 USD）
+const effectiveHomeCurrency = computed<HomeCurrencyCode>(() =>
+  budgetStore.getEffectiveHomeCurrency(locale.value)
+)
+const homeCurrencyConfig = computed(() =>
+  getHomeCurrencyConfig(effectiveHomeCurrency.value)
+)
+const activeHomeRate = computed(() =>
+  budgetStore.getHomeRate(effectiveHomeCurrency.value)
+)
 
-// 英文模式下的全程預估總歐元 (行前固定換算歐元 + 歐洲當地總開銷)
-const grandTotalEur = computed(() => {
-  const rate = budgetStore.eurToTwdRate || 35.5
-  const fixedEur = budgetStore.summary.totalFixedTwd / rate
-  return budgetStore.summary.totalEur + fixedEur
+// 本幣換算後的行前固定支出小計與全程預估總額
+const fixedSubtotalHome = computed(() =>
+  convertTwdToHomeAmount(
+    budgetStore.summary.totalFixedTwd,
+    effectiveHomeCurrency.value,
+    activeHomeRate.value,
+    budgetStore.eurToTwdRate
+  )
+)
+
+const grandTotalHome = computed(() => {
+  const localInHome = convertEurToHomeAmount(
+    budgetStore.summary.totalEur,
+    effectiveHomeCurrency.value,
+    activeHomeRate.value
+  )
+  return fixedSubtotalHome.value + localInHome
 })
 
-// 英文模式下的行前固定支出小計 (歐元整數)
-const fixedSubtotalEur = computed(() => {
-  const rate = budgetStore.eurToTwdRate || 35.5
-  return Math.round(budgetStore.summary.totalFixedTwd / rate)
+const formattedGrandTotalNumber = computed(() => {
+  if (homeCurrencyConfig.value.decimals === 0) {
+    return Math.round(grandTotalHome.value).toLocaleString()
+  }
+  return grandTotalHome.value.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
 })
 
 // 依語系取得風格標籤與描述
@@ -75,6 +97,8 @@ const exportMeta = computed<BudgetExportMeta>(() => {
     routeName,
     personaName: getPersonaName(budgetStore.persona),
     createdAt: todayStr,
+    homeCurrency: effectiveHomeCurrency.value,
+    homeRate: activeHomeRate.value,
   }
 })
 
@@ -86,18 +110,22 @@ const sliderPercentage = computed(() => {
   return ((val - min) / (max - min)) * 100
 })
 
-// 取得輸入框當前數值：null 呈現乾淨空白，數字（包含 0）如實呈現數字；英文模式下行前固定開銷以歐元換算呈現
+// 取得輸入框當前數值：null 呈現乾淨空白，數字（包含 0）如實呈現；行前固定開銷依所選本幣換算呈現
 function getDetailInputValue(key: keyof BudgetDetails): number | string {
   const val = budgetStore.details[key]
   if (val === null || val === undefined) return ''
-  if (locale.value === 'en' && (key === 'flightTwd' || key === 'gearTwd' || key === 'insuranceAndSimTwd')) {
-    const rate = budgetStore.eurToTwdRate || 35.5
-    return Math.round(val / rate)
+  if (key === 'flightTwd' || key === 'gearTwd' || key === 'insuranceAndSimTwd') {
+    return convertTwdToHomeAmount(
+      val,
+      effectiveHomeCurrency.value,
+      activeHomeRate.value,
+      budgetStore.eurToTwdRate
+    )
   }
   return val
 }
 
-// 統一輸入事件處理：刪空時儲存 null 保持該格空白，輸入 0 則儲存 0；英文模式下行前固定開銷以歐元換算存回台幣
+// 統一輸入事件處理：刪空時儲存 null 保持該格空白，輸入 0 則儲存 0；行前固定開銷換算回台幣基準儲存
 function handleInputChange(key: keyof BudgetDetails, event: Event) {
   const target = event.target as HTMLInputElement
   if (!target) return
@@ -106,9 +134,14 @@ function handleInputChange(key: keyof BudgetDetails, event: Event) {
     budgetStore.updateDetail(key, null)
   } else {
     const num = Number(raw)
-    if (locale.value === 'en' && (key === 'flightTwd' || key === 'gearTwd' || key === 'insuranceAndSimTwd')) {
-      const rate = budgetStore.eurToTwdRate || 35.5
-      budgetStore.updateDetail(key, Math.round(num * rate))
+    if (key === 'flightTwd' || key === 'gearTwd' || key === 'insuranceAndSimTwd') {
+      const twdVal = convertHomeAmountToTwd(
+        num,
+        effectiveHomeCurrency.value,
+        activeHomeRate.value,
+        budgetStore.eurToTwdRate
+      )
+      budgetStore.updateDetail(key, twdVal)
     } else {
       budgetStore.updateDetail(key, num)
     }
@@ -124,15 +157,23 @@ function handleInputFocus(event: FocusEvent) {
   if (!target) return
   target.select()
 }
+
+// 匯率輸入變更：交由 Store 夾擠邊界後強制回寫 DOM，避免非法輸入殘留於畫面上
+function handleRateChange(event: Event) {
+  const target = event.target as HTMLInputElement
+  if (!target) return
+  budgetStore.setHomeRate(effectiveHomeCurrency.value, Number(target.value))
+  target.value = String(activeHomeRate.value)
+}
 </script>
 
 <template>
-  <div class="container mx-auto px-4 pt-0 pb-8 max-w-7xl">
+  <div class="container mx-auto px-4 pt-0 pb-8 max-w-[1440px]">
     <!-- 頂部吸頂標題列 ＋ 核心看板 -->
     <div
-      class="sticky top-14 sm:top-16 z-30 -mx-4 px-4 py-2.5 sm:py-3 mb-4 sm:mb-6 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/60"
+      class="sticky top-14 sm:top-16 z-30 -mx-4 px-4 py-2.5 sm:py-3 mb-4 sm:mb-6 bg-slate-50/85 backdrop-blur-md"
     >
-      <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <!-- 左側：大標題 ＋ 操作按鈕 -->
         <div class="flex items-center justify-between md:justify-start gap-2.5 sm:gap-3">
           <div class="flex items-center gap-2">
@@ -163,14 +204,8 @@ function handleInputFocus(event: FocusEvent) {
           <div class="flex flex-col items-start sm:items-end">
             <span class="text-xs sm:text-sm text-slate-500">{{ t('budget.grandTotal') }}</span>
             <div class="flex items-baseline gap-1 text-slate-900 font-mono text-base sm:text-xl">
-              <template v-if="locale === 'en'">
-                <span>€</span>
-                <span>{{ Math.round(grandTotalEur).toLocaleString() }}</span>
-              </template>
-              <template v-else>
-                <span>NT$</span>
-                <span>{{ budgetStore.summary.grandTotalTwd.toLocaleString() }}</span>
-              </template>
+              <span>{{ homeCurrencyConfig.symbol }}</span>
+              <span>{{ formattedGrandTotalNumber }}</span>
             </div>
           </div>
 
@@ -198,239 +233,196 @@ function handleInputFocus(event: FocusEvent) {
 
     <!-- 主要內容網格 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-      <!-- 左欄：控制面板（風格卡片 ＋ 天數微調 ＋ 匯率自訂）(lg: 5 欄) -->
-      <div class="lg:col-span-5 space-y-4">
-        <!-- 1. 三大風格選擇卡片 -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5">
-              <h2 class="text-sm sm:text-base text-slate-800">
+      <!-- 左欄：整合式控制面板（風格選擇 ＋ 天數微調 ＋ 匯率自訂）(lg: 5 欄) -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden divide-y divide-slate-200/80">
+          <!-- 1. 四大風格選擇 -->
+          <div>
+            <div class="px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between">
+              <h2 class="text-base font-bold text-slate-900">
                 {{ t('budget.budgetStyle') }}
               </h2>
               <button
                 type="button"
-                @click.stop="isTipsModalOpen = true"
-                class="p-1 rounded-full text-amber-500 hover:bg-amber-50 hover:text-amber-600 transition cursor-pointer flex items-center"
-                :title="t('budget.tipsTitle')"
-                :aria-label="t('budget.tipsTitle')"
+                @click="budgetStore.resetToDefaults()"
+                class="text-[12px] text-slate-500 hover:text-slate-700 flex items-center gap-1 transition cursor-pointer"
+                :title="t('budget.resetTitle')"
               >
-                <MessageCircleWarning class="w-4 h-4" />
+                <RotateCcw class="w-3.5 h-3.5" />
+                {{ t('budget.reset') }}
               </button>
             </div>
-            <button
-              type="button"
-              @click="budgetStore.resetToDefaults()"
-              class="text-[12px] text-slate-500 hover:text-slate-700 flex items-center gap-1 transition cursor-pointer"
-              :title="t('budget.resetTitle')"
-            >
-              <RotateCcw class="w-3.5 h-3.5" />
-              {{ t('budget.reset') }}
-            </button>
-          </div>
 
-          <div class="grid grid-cols-1 gap-2.5">
-            <!-- 極簡省錢型 -->
-            <button
-              type="button"
-              @click="budgetStore.setPersona('BUDGET')"
-              class="p-3 rounded-xl border text-left transition-all cursor-pointer relative"
-              :class="[
-                budgetStore.persona === 'BUDGET'
-                  ? 'border-amber-400 ring-2 ring-amber-300 bg-white shadow-xs'
-                  : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50',
-              ]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="text-sm sm:text-base font-medium text-slate-900 flex items-center gap-1.5">
-                  <span>{{ getPersonaName('BUDGET') }}</span>
-                </span>
-                <span class="text-xs sm:text-sm font-mono font-medium px-2 py-0.5 rounded-full text-slate-600">
-                  {{ getPersonaTag('BUDGET') }}
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                {{ getPersonaDesc('BUDGET') }}
-              </p>
-            </button>
-
-            <!-- 經典平衡型 (推薦) -->
-            <button
-              type="button"
-              @click="budgetStore.setPersona('STANDARD')"
-              class="p-3 rounded-xl border text-left transition-all cursor-pointer relative"
-              :class="[
-                budgetStore.persona === 'STANDARD'
-                  ? 'border-amber-500 ring-2 ring-amber-400 bg-white shadow-xs'
-                  : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50',
-              ]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="text-sm sm:text-base font-medium text-slate-900 flex items-center gap-1.5">
-                  <span>{{ getPersonaName('STANDARD') }}</span>
-                  <span class="text-[11px] sm:text-xs font-medium px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50 border border-emerald-200">
-                    {{ t('budget.styles.STANDARD.recommended') }}
+            <div class="border-t border-slate-100 divide-y divide-slate-100">
+              <button
+                v-for="personaId in (['BUDGET', 'STANDARD', 'COMFORT', 'CUSTOM'] as const)"
+                :key="personaId"
+                type="button"
+                @click="budgetStore.setPersona(personaId)"
+                :class="[
+                  'relative w-full px-4 sm:px-5 py-3 text-left transition-colors cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400/60',
+                  budgetStore.persona === personaId
+                    ? 'bg-amber-50/45'
+                    : 'bg-white hover:bg-slate-50/90',
+                ]"
+              >
+                <span
+                  v-if="budgetStore.persona === personaId"
+                  aria-hidden="true"
+                  class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"
+                />
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    :class="[
+                      'text-sm flex items-center gap-2',
+                      budgetStore.persona === personaId
+                        ? 'font-semibold text-slate-900'
+                        : 'font-medium text-slate-700',
+                    ]"
+                  >
+                    <span>{{ getPersonaName(personaId) }}</span>
+                    <span
+                      v-if="personaId === 'STANDARD'"
+                      class="text-[11px] font-medium px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50"
+                    >
+                      {{ t('budget.styles.STANDARD.recommended') }}
+                    </span>
                   </span>
-                </span>
-                <span class="text-xs sm:text-sm font-mono font-medium px-2 py-0.5 rounded-full text-slate-600">
-                  {{ getPersonaTag('STANDARD') }}
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                {{ getPersonaDesc('STANDARD') }}
-              </p>
-            </button>
-
-            <!-- 舒適無憂型 -->
-            <button
-              type="button"
-              @click="budgetStore.setPersona('COMFORT')"
-              class="p-3 rounded-xl border text-left transition-all cursor-pointer relative"
-              :class="[
-                budgetStore.persona === 'COMFORT'
-                  ? 'border-amber-500 ring-2 ring-amber-400 bg-white shadow-xs'
-                  : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50',
-              ]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="text-sm sm:text-base font-medium text-slate-900 flex items-center gap-1.5">
-                  <span>{{ getPersonaName('COMFORT') }}</span>
-                </span>
-                <span class="text-xs sm:text-sm font-mono font-medium px-2 py-0.5 rounded-full text-slate-600">
-                  {{ getPersonaTag('COMFORT') }}
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                {{ getPersonaDesc('COMFORT') }}
-              </p>
-            </button>
-
-            <!-- 個人自訂型 (常態常駐，微調後自動切換高亮) -->
-            <button
-              type="button"
-              @click="budgetStore.setPersona('CUSTOM')"
-              class="p-3 rounded-xl border text-left transition-all cursor-pointer relative"
-              :class="[
-                budgetStore.persona === 'CUSTOM'
-                  ? 'border-amber-500 ring-2 ring-amber-400 bg-white shadow-xs'
-                  : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50',
-              ]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="text-sm sm:text-base font-medium text-slate-900 flex items-center gap-1.5">
-                  <span>{{ getPersonaName('CUSTOM') }}</span>
-                </span>
-                <span class="text-xs sm:text-sm font-mono font-medium px-2 py-0.5 rounded-full text-slate-600">
-                  {{ getPersonaTag('CUSTOM') }}
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                {{ getPersonaDesc('CUSTOM') }}
-              </p>
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. 天數連動與自訂控制器 -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm sm:text-base text-slate-800">
-              {{ t('budget.daysControl.title') }}
-            </h2>
-            <span class="text-sm font-mono text-slate-700 px-2 py-0.5">
-              {{ t('budget.daysControl.daysUnit', { days: budgetStore.effectiveDays }) }}
-            </span>
+                  <span class="text-xs font-mono font-medium text-slate-600 shrink-0">
+                    {{ getPersonaTag(personaId) }}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  {{ getPersonaDesc(personaId) }}
+                </p>
+              </button>
+            </div>
           </div>
 
-          <!-- 直覺 Segmented Control 分段切換 -->
-          <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs sm:text-sm gap-1">
-            <button
-              type="button"
-              @click="budgetStore.syncWithSchedule()"
-              class="py-1.5 px-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer font-medium"
-              :class="[
-                budgetStore.isSyncWithSchedule
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
-                  : 'text-slate-500 hover:text-slate-800',
-              ]"
-            >
-              <span>{{ t('budget.daysControl.syncSchedule', { days: budgetStore.scheduleTotalDays }) }}</span>
-            </button>
-
-            <button
-              type="button"
-              @click="budgetStore.setCustomDays(budgetStore.effectiveDays)"
-              class="py-1.5 px-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer font-medium"
-              :class="[
-                !budgetStore.isSyncWithSchedule
-                  ? 'bg-white text-slate-900 shadow-2xs font-bold'
-                  : 'text-slate-500 hover:text-slate-800',
-              ]"
-            >
-              <span>{{ t('budget.daysControl.customDays') }}</span>
-            </button>
-          </div>
-
-          <!-- 模式狀態提示說明 -->
-          <div class="text-xs sm:text-sm leading-relaxed text-slate-500">
-            <template v-if="budgetStore.isSyncWithSchedule">
-              {{ t('budget.daysControl.syncScheduleHint', { days: budgetStore.scheduleTotalDays }) }}
-            </template>
-            <template v-else>
-              {{ t('budget.daysControl.customDaysHint', { days: budgetStore.effectiveDays }) }}
-              <span v-if="budgetStore.isScheduleDaysDifferent" class="text-amber-700 font-medium ml-1">
-                {{ t('budget.daysControl.diffScheduleHint', { days: budgetStore.scheduleTotalDays }) }}
+          <!-- 2. 天數連動與自訂控制器 -->
+          <div class="p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-slate-900">
+                {{ t('budget.daysControl.title') }}
+              </h2>
+              <span class="text-sm font-mono font-semibold text-slate-700">
+                {{ t('budget.daysControl.daysUnit', { days: budgetStore.effectiveDays }) }}
               </span>
-            </template>
-          </div>
+            </div>
 
-          <!-- 天數滑桿 (精確翡翠綠 #10b981 進度條，絕無暗沉黑化) -->
-          <div class="space-y-2 pt-0.5">
-            <input
-              type="range"
-              min="1"
-              max="60"
-              :value="budgetStore.effectiveDays"
-              @input="budgetStore.setCustomDays(Number(($event.target as HTMLInputElement).value))"
-              class="budget-slider w-full cursor-pointer h-1.5 rounded-lg"
-              :style="{
-                background: `linear-gradient(to right, #10b981 0%, #10b981 ${sliderPercentage}%, #e2e8f0 ${sliderPercentage}%, #e2e8f0 100%)`,
-              }"
-            />
-            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-              <span>{{ t('budget.daysControl.dayMarks.one') }}</span>
-              <span>{{ t('budget.daysControl.dayMarks.twenty') }}</span>
-              <span>{{ t('budget.daysControl.dayMarks.classic') }}</span>
-              <span>{{ t('budget.daysControl.dayMarks.sixty') }}</span>
+            <!-- 直覺 Segmented Control 分段切換 -->
+            <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs sm:text-sm gap-1">
+              <button
+                type="button"
+                @click="budgetStore.syncWithSchedule()"
+                class="py-1.5 px-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer font-medium"
+                :class="[
+                  budgetStore.isSyncWithSchedule
+                    ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                    : 'text-slate-500 hover:text-slate-800',
+                ]"
+              >
+                <span>{{ t('budget.daysControl.syncSchedule', { days: budgetStore.scheduleTotalDays }) }}</span>
+              </button>
+
+              <button
+                type="button"
+                @click="budgetStore.setCustomDays(budgetStore.effectiveDays)"
+                class="py-1.5 px-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer font-medium"
+                :class="[
+                  !budgetStore.isSyncWithSchedule
+                    ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                    : 'text-slate-500 hover:text-slate-800',
+                ]"
+              >
+                <span>{{ t('budget.daysControl.customDays') }}</span>
+              </button>
+            </div>
+
+            <!-- 模式狀態提示說明 -->
+            <div class="text-xs sm:text-sm leading-relaxed text-slate-500">
+              <template v-if="budgetStore.isSyncWithSchedule">
+                {{ t('budget.daysControl.syncScheduleHint', { days: budgetStore.scheduleTotalDays }) }}
+              </template>
+              <template v-else>
+                {{ t('budget.daysControl.customDaysHint', { days: budgetStore.effectiveDays }) }}
+                <span v-if="budgetStore.isScheduleDaysDifferent" class="text-amber-700 font-medium ml-1">
+                  {{ t('budget.daysControl.diffScheduleHint', { days: budgetStore.scheduleTotalDays }) }}
+                </span>
+              </template>
+            </div>
+
+            <!-- 天數滑桿 (精確翡翠綠 #10b981 進度條，絕無暗沉黑化) -->
+            <div class="flex flex-col gap-2 pt-0.5">
+              <input
+                type="range"
+                min="1"
+                max="60"
+                :value="budgetStore.effectiveDays"
+                @input="budgetStore.setCustomDays(Number(($event.target as HTMLInputElement).value))"
+                class="budget-slider w-full cursor-pointer h-1.5 rounded-lg"
+                :style="{
+                  background: `linear-gradient(to right, #10b981 0%, #10b981 ${sliderPercentage}%, #e2e8f0 ${sliderPercentage}%, #e2e8f0 100%)`,
+                }"
+              />
+              <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                <span>{{ t('budget.daysControl.dayMarks.one') }}</span>
+                <span>{{ t('budget.daysControl.dayMarks.twenty') }}</span>
+                <span>{{ t('budget.daysControl.dayMarks.classic') }}</span>
+                <span>{{ t('budget.daysControl.dayMarks.sixty') }}</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- 3. 自訂參考匯率控制列 (英文模式隱藏) -->
-        <div
-          v-if="locale !== 'en'"
-          class="p-3.5 sm:p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-between gap-3"
-        >
-          <div class="flex items-center gap-2">
-            <Info class="w-4 h-4 text-slate-400 shrink-0" />
-            <div>
-              <span class="text-sm text-slate-800 block">{{ t('budget.exchangeRate.title') }}</span>
-              <span class="text-[12px] text-slate-400">{{ t('budget.exchangeRate.hint') }}</span>
+          <!-- 3. 結算本幣與參考匯率控制列 -->
+          <div class="p-4 sm:p-5 flex flex-col gap-3">
+            <h2 class="text-base font-bold text-slate-900">
+              {{ t('budget.exchangeRate.title') }}
+            </h2>
+
+            <div class="flex items-center justify-between gap-3">
+              <label for="budget-home-currency" class="text-xs sm:text-sm text-slate-600">
+                {{ t('budget.exchangeRate.currencyLabel') }}
+              </label>
+              <select
+                id="budget-home-currency"
+                :value="effectiveHomeCurrency"
+                @change="budgetStore.setHomeCurrency(($event.target as HTMLSelectElement).value as HomeCurrencyCode)"
+                class="px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-900 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:ring-1 focus:ring-amber-500 outline-hidden cursor-pointer"
+              >
+                <option
+                  v-for="currency in HOME_CURRENCY_LIST"
+                  :key="currency.code"
+                  :value="currency.code"
+                >
+                  {{ locale.startsWith('en') ? currency.labelEn : currency.labelZh }}
+                </option>
+              </select>
             </div>
-          </div>
 
-          <div class="flex items-center gap-1.5">
-            <span class="text-xs text-slate-600 font-mono">{{ t('budget.exchangeRate.unit') }}</span>
-            <input
-              type="number"
-              step="0.1"
-              min="10"
-              max="100"
-              :value="budgetStore.eurToTwdRate"
-              @focus="handleInputFocus"
-              @change="budgetStore.setRate(Number(($event.target as HTMLInputElement).value))"
-              class="w-16 px-2 py-1 text-xs font-mono text-slate-900 border border-slate-200 rounded-lg bg-slate-50 text-right focus:bg-white focus:ring-1 focus:ring-amber-500 outline-hidden"
-            />
-            <span class="text-xs text-slate-600">TWD</span>
+            <div
+              v-if="effectiveHomeCurrency !== 'EUR'"
+              class="flex items-center justify-between gap-3 pt-1"
+            >
+              <span class="text-xs sm:text-sm text-slate-500">
+                {{ t('budget.exchangeRate.hint') }}
+              </span>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs text-slate-600 font-mono">{{ t('budget.exchangeRate.unit') }}</span>
+                <input
+                  type="number"
+                  :step="homeCurrencyConfig.rateStep"
+                  :min="homeCurrencyConfig.minRate"
+                  :max="homeCurrencyConfig.maxRate"
+                  :value="activeHomeRate"
+                  @focus="handleInputFocus"
+                  @change="handleRateChange"
+                  class="w-20 px-2 py-1 text-xs font-mono text-slate-900 border border-slate-200 rounded-lg bg-slate-50 text-right focus:bg-white focus:ring-1 focus:ring-amber-500 outline-hidden"
+                />
+                <span class="text-xs text-slate-600 font-mono">{{ effectiveHomeCurrency }}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -445,21 +437,18 @@ function handleInputFocus(event: FocusEvent) {
               <span>{{ t('budget.categories.fixed') }}</span>
             </h2>
             <span class="text-xs font-bold font-mono text-slate-900 shrink-0 whitespace-nowrap">
-              <template v-if="locale === 'en'">
-                {{ t('budget.categories.fixedSubtotal', { eur: fixedSubtotalEur.toLocaleString() }) }}
-              </template>
-              <template v-else>
-                {{ t('budget.categories.fixedSubtotal', { twd: budgetStore.summary.totalFixedTwd.toLocaleString() }) }}
-              </template>
+              {{ t('budget.categories.fixedSubtotal', { amount: formatHomeCurrency(fixedSubtotalHome, effectiveHomeCurrency) }) }}
             </span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs sm:text-sm font-medium text-slate-500 mb-1">{{ t('budget.categories.flight') }}</label>
+              <label class="block text-xs sm:text-sm font-medium text-slate-500 mb-1">
+                {{ t('budget.categories.flight', { symbol: homeCurrencyConfig.symbol }) }}
+              </label>
               <input
                 type="number"
-                :step="locale === 'en' ? 10 : 500"
+                :step="homeCurrencyConfig.inputStepLarge"
                 min="0"
                 :value="getDetailInputValue('flightTwd')"
                 @focus="handleInputFocus"
@@ -469,10 +458,12 @@ function handleInputFocus(event: FocusEvent) {
             </div>
 
             <div>
-              <label class="block text-xs sm:text-sm font-medium text-slate-500 mb-1">{{ t('budget.categories.gear') }}</label>
+              <label class="block text-xs sm:text-sm font-medium text-slate-500 mb-1">
+                {{ t('budget.categories.gear', { symbol: homeCurrencyConfig.symbol }) }}
+              </label>
               <input
                 type="number"
-                :step="locale === 'en' ? 10 : 500"
+                :step="homeCurrencyConfig.inputStepLarge"
                 min="0"
                 :value="getDetailInputValue('gearTwd')"
                 @focus="handleInputFocus"
@@ -482,10 +473,12 @@ function handleInputFocus(event: FocusEvent) {
             </div>
 
             <div>
-              <label class="block text-xs sm:text-sm font-medium text-slate-500 mb-1">{{ t('budget.categories.insuranceAndSim') }}</label>
+              <label class="block text-xs sm:text-sm font-medium text-slate-500 mb-1">
+                {{ t('budget.categories.insuranceAndSim', { symbol: homeCurrencyConfig.symbol }) }}
+              </label>
               <input
                 type="number"
-                :step="locale === 'en' ? 5 : 200"
+                :step="homeCurrencyConfig.inputStepSmall"
                 min="0"
                 :value="getDetailInputValue('insuranceAndSimTwd')"
                 @focus="handleInputFocus"
@@ -677,14 +670,6 @@ function handleInputFocus(event: FocusEvent) {
 
     <!-- 朝聖花費結構與省錢避坑攻略（提升頁面文字深度） -->
     <EditorialGuideSection i18n-prefix="editorial.budgetGuide" />
-
-    <!-- 朝聖預算規劃小提醒對話框 -->
-    <TipsModal
-      :is-open="isTipsModalOpen"
-      :title="t('budget.tipsTitle')"
-      :tips="budgetTips"
-      @close="isTipsModalOpen = false"
-    />
 
     <!-- A4 紙本列印對話框 -->
     <PrintBudgetModal

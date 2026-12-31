@@ -1,4 +1,36 @@
 /**
+ * 支援之結算本幣代碼（依朝聖者來源地與語系客群精選）
+ */
+export type HomeCurrencyCode =
+  | 'TWD'
+  | 'USD'
+  | 'EUR'
+  | 'GBP'
+  | 'CAD'
+  | 'AUD'
+  | 'KRW'
+  | 'JPY'
+  | 'HKD'
+  | 'SGD'
+
+/**
+ * 本幣設定規格
+ */
+export interface HomeCurrencyConfig {
+  code: HomeCurrencyCode
+  symbol: string
+  defaultRate: number
+  minRate: number
+  maxRate: number
+  rateStep: number
+  decimals: 0 | 2
+  inputStepLarge: number
+  inputStepSmall: number
+  labelZh: string
+  labelEn: string
+}
+
+/**
  * 預算風格型別
  * BUDGET: 極簡省錢型 (以公立/教區庇護所為核心，多超市自煮)
  * STANDARD: 經典平衡型 (公私立穿插，每日朝聖者套餐與咖啡)
@@ -83,4 +115,6 @@ export interface BudgetExportMeta extends BudgetSummary {
   routeName: string
   personaName: string
   createdAt: string
+  homeCurrency?: HomeCurrencyCode
+  homeRate?: number
 }

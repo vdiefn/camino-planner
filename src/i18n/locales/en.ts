@@ -433,16 +433,17 @@ export default {
       },
     },
     exchangeRate: {
-      title: "Reference Exchange Rate",
+      title: "Home Currency & Exchange Rate",
+      currencyLabel: "Home Currency",
       hint: "Adjustable to personal exchange costs",
       unit: "1 € ≈",
     },
     categories: {
       fixed: "1. Pre-trip Fixed Expenses",
-      fixedSubtotal: "Subtotal: €{eur}",
-      flight: "Round-trip Flights (€)",
-      gear: "Gear & Clothing (€)",
-      insuranceAndSim: "Travel Insurance & eSIM (€)",
+      fixedSubtotal: "Subtotal: {amount}",
+      flight: "Round-trip Flights ({symbol})",
+      gear: "Gear & Clothing ({symbol})",
+      insuranceAndSim: "Travel Insurance & eSIM ({symbol})",
       daily: "2. Daily Walking Expenses ({days} days)",
       dailySubtotalEur: "€{eur}",
       dailySubtotalTwd: "",
@@ -463,13 +464,6 @@ export default {
       emergencyFund: "Contingency Fund (€)",
       emergencyDesc: "Recommended contingency cash or credit line for unexpected medical needs, taxi fares, or emergency ticket rebooking due to strikes.",
     },
-    tipsTitle: "Camino Budget Planning Tips",
-    tips: [
-      "Municipal and parish albergues typically cost €10–€15/night (some are donation-based / Donativo), while private albergues or guesthouses range from €18–€45+.",
-      "Budgeting €15–€25/day for meals is comfortable: many towns offer a €12–€16 Pilgrim Menu (Menú del Peregrino) with starter, main, dessert, and drink.",
-      "Rural municipal albergues and small village bars often accept cash only. Carry €100–€150 in small bills and coins, and use cards for larger expenses.",
-      "Keep €200–€300 as an emergency contingency fund for unexpected medical care, luggage transfers, or transit rebooking due to weather or strikes.",
-    ],
     chart: {
       title: "Expense Breakdown by Category",
       fixed: "Pre-trip Fixed",
@@ -514,7 +508,7 @@ export default {
     collapseAll: "Collapse All",
     stepDuration: "Estimated Travel Time: {minutes} mins",
     stepCost: "Fare: €{min} ~ €{max}",
-    stepWarning: "Pro Tip: {tip}",
+    stepWarning: "Transfer Note: {tip}",
     bookOfficial: "Book on Official Site",
     badgeFrom: "From",
     badgeTo: "To",
@@ -546,7 +540,7 @@ export default {
     cities: {
       frances: {
         PARIS: {
-          name: "Paris (CDG Airport / Downtown)",
+          name: "Paris (CDG)",
           summary: "TGV High-speed + TER Scenic Regional Train (~6.5h)",
         },
         MADRID: {
@@ -592,38 +586,48 @@ export default {
       renfe: "Renfe (Spain)",
       cp: "CP (Portugal)",
       alsa: "ALSA Bus",
-      euskotren: "Euskotren",
+      euskotren: "Euskotren Regional Rail",
       omio: "Omio Compare",
     },
-    tips: {
-      frances: [
-        "TGV Early Bird Tickets: SNCF TGV INOUI tickets open up to 6 months in advance. Booking Paris to Bayonne/Hendaye early is recommended as peak fares rise quickly.",
-        "Pamplona to SJPP Bus: ALSA seasonal bus typically operates from March to October with a daily departure around 12:00 PM. No service in winter; verify schedules beforehand.",
-        "Taxi Carpooling: If you miss the Pamplona-SJPP bus, consider booking a taxi or carpooling with fellow pilgrims. Confirm fares and luggage capacity in advance.",
-        "SJPP Arrival Information: Visit the Pilgrim's Office on Rue de la Citadelle to pick up your Credencial, get your first stamp, and check weather conditions. If the Napoleon route is closed in winter, take the Valcarlos route instead.",
+    officialSources: {
+      title: "Official Carriers & Reference Sources",
+      subtitle: "Verify live timetables, seasonal closures, and official Pilgrim's Office rules directly through these primary websites.",
+      bookingGroupTitle: "Ticket Booking & Schedules",
+      agencyGroupTitle: "Official Pilgrim & Local Transit Info",
+      aenaBilbao: "Aena Bilbao Airport Bus",
+      metroPorto: "Metro do Porto",
+      aGuardaTourism: "A Guarda Tourism (River Crossing)",
+      xacobeoTransfer: "Xacobeo Transfer (Private Boat)",
+      taxiBoatPeregrinos: "Taxi Boat Peregrinos (Private Boat)",
+      sjppOffice: "SJPP Pilgrim Office",
+      oficinaPeregrino: "Pilgrim's Office (Santiago)",
+    },
+    francesTips: {
+      title: "Camino Francés (SJPP) · Arrival & Local Notes",
+      points: [
+        "Credencial pickup: After arriving in SJPP, visit the Pilgrim Office in the old town (Rue de la Citadelle) to pick up your Credencial, get your first stamp, and ask about the next day's weather and trail conditions across the Pyrenees. Check opening hours in advance so you don't miss it on arrival.",
+        "Winter route adjustment: In winter, the Route Napoléon is typically closed for safety reasons, and pilgrims must take the Valcarlos alternative route instead. Always check seasonal road closures and weather updates before setting off.",
+        "Buying trekking poles: If you prefer not to check trekking poles on your flight, consider buying a pair at outdoor shops in SJPP after arriving. Check shop opening hours ahead of time and allow buffer time for gear shopping.",
+        "Late-flight overnight stays: If your flight lands late and you cannot catch the final connection to SJPP that day, arrange an overnight stay in Bayonne or Pamplona and head to the trailhead the next morning without rushing.",
       ],
-      portugues: [
-        "Porto Airport Metro: Take Metro Line E (Violet line) from OPO Airport to Trindade station (approx. 27 mins). A single Z4 fare is €2.30 with an Andante card. Contactless Visa/Mastercard payments are also accepted at designated gates.",
-        "Credencial Pickup in Porto: Pick up your Pilgrim's Credencial and first stamp at Posto de Turismo da Sé near Porto Cathedral. Check opening hours in advance.",
-        "Central vs. Coastal Route: The Central and Coastal routes depart Porto in different directions. For the Coastal route, take the metro toward Matosinhos to start directly along the beach boardwalks.",
-        "Time Zone Difference: Mainland Portugal is 1 hour behind mainland Spain (UTC+0 vs UTC+1). When taking cross-border trains or buses, pay close attention to local departure times.",
-      ],
-      norte: [
-        "Paris TGV to Irún: Take the TGV from Paris Montparnasse to Hendaye (fastest travel time approx. 4h 40m). Walk to the nearby Euskotren Hendaia station and take Line E2 across the border to Irún.",
-        "Credencial Pickup in Irún: The most convenient location is the Jakobi Pilgrim Albergue (Calle Lesaka, 1), open daily 16:00–20:00 from February to November. Local churches and the town hall can also assist.",
-        "Euskotren Cross-border Transit: Hendaia to Irún on Line E2 takes only a few minutes. TGV and Euskotren are separate ticketing systems. Choose Ficoba or Irún Colón station based on your destination.",
-        "Cross-border Station Names: Hendaye (French) and Hendaia (Basque) refer to the same station. Verify schedules and allow ample time for transfers.",
+    },
+    norteTips: {
+      title: "Camino del Norte (Irún) · Arrival & Local Notes",
+      points: [
+        "Starting point: The classic reference in Irún is the Puente de Santiago border bridge—follow local Camino markers on-site to confirm the exact trailhead path.",
+        "Credencial pickup: Check current opening hours at Jakobi Pilgrim Albergue (Calle Lesaka, 1), local churches, or the town hall before departure.",
+        "Separate ticketing: TGV from Paris Montparnasse and Euskotren commuter rail use separate systems; Hendaye (French) and Hendaia (Basque) refer to the same border hub.",
+        "Station stops in Irún: Euskotren Line E2 stops at both Ficoba and Irún Colón—choose based on your lodging or starting point.",
       ],
     },
     coastalTips: {
-      title: "Camino de la Costa · Dedicated Transit Guide",
-      tip1Title: "Porto Downtown ➔ Matosinhos Coastal Trailhead Transit",
-      tip1Desc:
-        "The first 10km walking out of Porto Cathedral passes through busy roads and hard stone pavements. We recommend taking Metro Line A (Blue line) from Trindade station to Matosinhos Sul station (~25 mins, single ticket €2.15), stepping right onto Atlantic beaches and wooden boardwalks.",
-      tip2Title: "Caminha Cross-border Ferry / Taxi-Boat to A Guarda (Spain)",
-      tip2Desc:
-        "The Miño River divides Portugal and Spain. The official ferry (Ferry Xacobeo, ~€1.50) is heavily tide-dependent and frequently suspended at low tide. If suspended, take a Pilgrim Taxi-Boat at the pier (~€5~€6/person, 5-minute crossing directly to the opposite dock).",
-      tip2TimeNotice: "⏰ Reminder: Set your watch forward 1 hour upon crossing into Spain (Portugal UTC+0 ➔ Spain UTC+1).",
+      title: "Portuguese Way (Porto) · Arrival & Local Notes",
+      points: [
+        "Credencial pickup: Check opening hours and stamp services at Posto de Turismo da Sé near Porto Cathedral or other designated local offices.",
+        "Coastal trailhead option: The Central Way starts near Porto Cathedral; if choosing the Coastal Way from Matosinhos, take Metro Line A from Trindade to Matosinhos Sul (~25 mins, Andante zone fares).",
+        "Caminha river crossing: The traditional ferry ceased operating in October 2021; confirm seasonal timetables, bookings, and fares (commonly €6–€7/person) with private boat operators (e.g., Xacobeo Transfer, Taxi Boat Peregrinos).",
+        "Time zone difference: Mainland Portugal is 1 hour behind mainland Spain year-round (both switch summer/winter time together)—mind local departure times across the border.",
+      ],
     },
   },
   common: {
@@ -1179,34 +1183,86 @@ export default {
       ],
     },
     budgetGuide: {
-      title: "Camino Cost Breakdown & Smart Money Tips",
-      subtitle: "Plan realistic daily expenses across Spain and Portugal and avoid common cash and banking pitfalls",
+      title: "Daily Camino Expenses & Pre-Trip Budget Guide",
+      subtitle: "Understand lodging, meal, and transit costs across Spain and Portugal to plan your daily budget with extra flexibility for unexpected expenses.",
       blocks: [
         {
-          heading: "1. Daily Lodging & Meal Cost Structure",
+          heading: "1. How Much Do Daily Lodging and Meals Cost?",
           paragraphs: [
-            "Accommodation forms the largest daily variable. Municipal and parish albergues (Albergue Municipal / Parroquial) cost around €8–€15 per night (some operate on a donativo basis), cannot be booked in advance, and fill first-come, first-served. Private albergues range from €15–€25 per night, accept reservations, and typically offer larger bunks and better-equipped kitchens.",
-            "For meals, many bars and restaurants along the trail serve a three-course Pilgrim Menu (Menú del Peregrino) for €12–€16 including bread and a drink. Cooking simple dinners in albergue kitchens and buying breakfast or picnic lunches (fruit, cheese, jamón, bread) at local supermarkets can comfortably keep daily food spending around €15–€20.",
+            "Accommodation is typically one of your main daily expenses. Municipal and parish albergues (Albergue Municipal / Parroquial) are usually the most economical choice—budget roughly €10–€15 per night, while some parish albergues operate on a donation basis (Donativo). Beds are assigned according to on-site rules and cannot always be booked in advance, so arrive early during peak season.",
+            "Private albergues usually cost more—estimate €18–€45 or higher per night, while standard hotels or private rooms can run higher still. Actual rates vary by route, town, season, and room type, and many private albergues offer online reservations, shared kitchens, and more complete facilities.",
+            "For meals, €15–€25 per day is a sensible baseline reference. Many restaurants along the trail serve a Pilgrim Menu (Menú del Peregrino) for roughly €12–€18, typically including a starter, main course, and dessert, with drinks included at some venues depending on the restaurant.",
+            "To keep costs lower, buy bread, ham, cheese, fruit, and yogurt at local supermarkets for breakfast or lunch, and cook dinner when your accommodation has a shared kitchen. Adjust your daily allowance based on walking distance, town size, and dining options rather than eating out every day. Overall, staying in albergues with simple meals generally averages €30–€50 per day, while frequent restaurant dining or private rooms requires a higher budget.",
           ],
         },
         {
-          heading: "2. Hidden Costs & Pre-Trip Contingencies",
+          heading: "2. Often-Overlooked Extras & Emergency Contingency",
           paragraphs: [
-            "Beyond daily trail spending, remember to factor in international flights, domestic rail or bus transfers to your starting town, replacement gear, travel medical insurance, and extra nights in Santiago at the end of your walk. If you occasionally use backpack transfer services on steep stages, budget roughly €5–€8 per stage.",
-            "Setting aside a 10%–15% emergency buffer gives you peace of mind for pharmacy supplies (blister plasters, ibuprofen gel), unexpected taxi rides, or upgrading to a private room when albergues are full during peak season.",
+            "Beyond daily food and lodging, remember to include the following items in your total budget:",
+            "• Transit Costs: International flights plus rail or coach transfers in Europe to your trailhead, between routes, and back to the airport after finishing.",
+            "• Pre-Trip Gear: Hiking footwear, socks, backpack, sleeping bag, trekking poles, and personal essentials—you can trim this if you already own suitable gear.",
+            "• Travel Insurance: Overseas travel and medical coverage tailored to your trip length, activities, and personal needs.",
+            "• Luggage Transfer: If you prefer not to carry a full pack every day—or need temporary support due to fatigue or injury—factor in bag transfer fees. Budget €5–€10 or more per stage as a starting point, depending on operator, route, and number of bags.",
+            "• Post-Camino Stay: If you plan to spend one or more extra nights in Santiago de Compostela after finishing, budget separately for lodging, meals, and local transit.",
+            "In addition, set aside an emergency contingency fund of roughly €200–€300—or about 10%–15% of your total trip budget—adjusted for trip duration, accommodation style, and your personal risk tolerance.",
+            "This reserve covers hard-to-predict expenses such as clinic visits or pharmacy supplies for blisters and illness, rebooking transit due to weather or service disruptions, or upgrading to a hotel or private room when albergues fill up in peak season. Keeping this fund separate from daily spending gives your itinerary much more flexibility.",
           ],
         },
         {
-          heading: "3. Cash, Cards & Sunday Shop Closures",
+          heading: "3. Cash Withdrawals, Card Payments & Sunday Closures",
           paragraphs: [
-            "While urban supermarkets and private hostels widely accept contactless cards, rural bars, municipal albergues, vending machines, and donativo stops often require cash. Carry €50–€100 in small bills (€10, €20) and coins so small cafes can easily make change.",
-            "When withdrawing euros from local ATMs, decline Dynamic Currency Conversion (DCC) and always choose to be billed in EUR to avoid poor exchange rates. Also keep in mind that many small-town supermarkets and pharmacies in Spain close on Sundays and public holidays—stock up on Saturday afternoon for Sunday snacks and water.",
+            "Payment methods across Spain and Portugal vary by town size and business type. Major supermarkets, chain stores, and many restaurants accept credit or debit cards as well as mobile wallets like Apple Pay, whereas village bars, some municipal or parish albergues, donativo stops, and vending machines may still be cash-only.",
+            "Carry roughly €100–€150 as an everyday cash reserve, along with small bills and coins for minor purchases or cash-only venues. Adjust how much you hold based on upcoming lodging, meals, and ATM availability along your next stages rather than withdrawing too much at once.",
+            "When withdrawing cash at a local ATM, if the screen offers Dynamic Currency Conversion (DCC) asking whether you want to be charged in your home currency, it is usually best to choose the local currency (EUR) and decline the ATM's conversion service, letting your card issuer handle the exchange rate. Actual rates and fees still depend on your issuing bank and the ATM operator.",
+            "Finally, shops, supermarkets, and pharmacies in smaller Spanish and Portuguese towns may reduce hours or close completely on Sundays and public holidays. Check local opening hours ahead of time and pick up water, breakfast items, and trail snacks before weekends or long holidays.",
           ],
         },
       ],
       links: [
         { to: "/guides/budget-breakdown", label: "Read: Detailed Camino Budget Breakdown" },
         { to: "/guides/albergue-guide", label: "Read: Municipal vs Private Albergue Guide" },
+      ],
+    },
+    transportGuide: {
+      title: "Cross-Border Rail Booking, Pack Limits & Compostela Guide",
+      subtitle: "",
+      blocks: [
+        {
+          heading: "1. Cross-Border Rail Booking, Official Checks & Payment Fallbacks",
+          paragraphs: [
+            "Booking release windows, fares, and operational schedules on European rail networks (such as SNCF and Renfe) vary by operator, route, and ticket tier. Before departure, check each operator's official website for live timetables, fares, and booking rules for your exact travel date. For regional commuter lines like TER between Bayonne and SJPP or Euskotren between San Sebastián and Irún, you normally do not need to book months ahead like long-distance trains and can plan around daily timetables via official ticketing channels.",
+            "If an online card payment fails on a European carrier site, first verify that international transactions are enabled on your card or try another supported payment method. If checkout still fails, you can book via third-party platforms such as Omio, though keep in mind that service fees may apply and change/cancellation policies may differ from official channels.",
+            "When planning connections, allow sufficient buffer time depending on whether you are transferring within the same station, moving across different stations, or traveling on separate tickets. Delays on an earlier flight or train can disrupt downstream connections—especially when traveling on separate tickets across different operators, which do not automatically protect missed onward legs.",
+          ],
+        },
+        {
+          heading: "2. Trekking Poles, Baggage Limits & Pack Protection",
+          paragraphs: [
+            "Carry-on security rules vary by airline and departure airport. Even collapsible trekking poles may be prohibited from the cabin due to their pointed tips and rigid construction—plan to place them in checked luggage or purchase a pair after arriving at your trailhead. All liquids, gels, and aerosols in cabin baggage must likewise follow the container limits and screening rules at your departure airport.",
+            "When riding intercity coaches (such as ALSA), free baggage allowances, piece counts, and size limits vary by ticket tier and operator—check the rules before booking. Large trekking packs normally go into the under-bus luggage bay, so tighten external straps and buckles and slip on a rain cover or transit bag to reduce snags and abrasion during handling.",
+            "On high-speed and regional trains, overhead racks and end-of-car luggage areas have limited capacity, so board early and keep an eye on where your pack is stored. Regardless of transport mode, always keep your passport, cash, phone, and power bank in a small personal daypack separated from your main backpack.",
+          ],
+        },
+        {
+          heading: "3. Overnight Transit Hubs & Return Trips from Santiago",
+          paragraphs: [
+            "If your international flight lands in the evening or late at night and you cannot catch the final connection to your trailhead, stay overnight in a major transit hub and continue the next morning according to that day's schedule. Practical overnight hubs include Bayonne or Pamplona for the French Way, San Sebastián for the Northern Way, and downtown Porto for the Portuguese Way—choose based on your arrival airport, landing time, and next-day transit connections.",
+            "After finishing your Camino in Santiago de Compostela, return options depend on your departure airport. To reach Madrid, take a Renfe train from Santiago station to Madrid Chamartín (around 3 hours depending on the service) or an intercity bus. To reach Porto, international coaches connect to downtown Porto, with select services also stopping at Porto Airport (OPO). Always verify exact stops, travel times, and flight connection margins before booking so you do not mistake a city-center arrival for an airport arrival.",
+          ],
+        },
+        {
+          heading: "4. Credencial (Pilgrim Passport) vs. Compostela Certificate",
+          paragraphs: [
+            "First-time pilgrims often confuse the Credencial with the Compostela. The Credencial (Pilgrim Passport) is the stamp booklet obtained at designated offices before or during your walk to collect stamps (sellos) at albergues, churches, and other checkpoints along the Way. The Compostela, by contrast, is the official completion certificate issued by the Pilgrim's Office (Oficina del Peregrino) in Santiago de Compostela only when you meet official distance, stamp, and eligibility requirements.",
+            "Before setting off, check the Pilgrim's Office official channels for the latest requirements on minimum walking distance, daily stamp counts over the final 100 km, and application eligibility. Different modes of travel and pilgrimage formats may carry different rules—confirming them early and keeping your stamps intact prevents arriving in Santiago unable to claim your certificate.",
+          ],
+        },
+      ],
+      links: [
+        { to: "/routes/frances", label: "Compare Camino Route Difficulties & Trailheads" },
+        { to: "/guides/last-100km-and-compostela", label: "Read: Last 100 km Stamp Rules & Compostela Guide" },
+        { to: "/guides/footwear-and-luggage", label: "Read: Packing Light & Trekking Pole Guide" },
+        { to: "/calendar", label: "Check 2026–2027 Spain/Portugal Holidays & Peak Travel" },
       ],
     },
     weatherGuide: {

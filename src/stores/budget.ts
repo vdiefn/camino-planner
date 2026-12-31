@@ -5,11 +5,13 @@ import type {
   BudgetDetails,
   BudgetPersona,
   BudgetSummary,
+  HomeCurrencyCode,
 } from '@/types/budget'
 import {
   calculateBudgetSummary,
   DEFAULT_EUR_TWD_RATE,
   EMPTY_BUDGET_DETAILS,
+  getHomeCurrencyConfig,
   isDetailsMatchingPreset,
   MAX_BUDGET_DAYS,
   MIN_BUDGET_DAYS,
@@ -28,6 +30,8 @@ export const useBudgetStore = defineStore(
     const isSyncWithSchedule = ref<boolean>(true)
     const customDays = ref<number>(33)
     const eurToTwdRate = ref<number>(DEFAULT_EUR_TWD_RATE)
+    const homeCurrency = ref<HomeCurrencyCode | null>(null)
+    const homeRates = ref<Partial<Record<HomeCurrencyCode, number>>>({})
     const details = ref<BudgetDetails>({ ...PERSONA_PRESETS.STANDARD })
     // 是否曾使用/輸入過個人化試算 (未自訂前為 false，格子維持空，標籤顯示「個人化試算」)
     const hasCustomized = ref<boolean>(false)
@@ -125,6 +129,38 @@ export const useBudgetStore = defineStore(
       customDays.value = scheduleTotalDays.value
     }
 
+    // 取得目前生效之結算本幣（未手動選擇前依語系自動預設：en -> USD, zh-TW -> TWD）
+    function getEffectiveHomeCurrency(localeCode: string): HomeCurrencyCode {
+      if (homeCurrency.value) return homeCurrency.value
+      return localeCode.startsWith('en') ? 'USD' : 'TWD'
+    }
+
+    // 取得指定本幣之生效匯率 (1 EUR = ? 本幣)
+    function getHomeRate(currency: HomeCurrencyCode): number {
+      if (currency === 'TWD') return eurToTwdRate.value
+      if (currency === 'EUR') return 1
+      const custom = homeRates.value[currency]
+      const cfg = getHomeCurrencyConfig(currency)
+      return typeof custom === 'number' && custom > 0 ? custom : cfg.defaultRate
+    }
+
+    // 動作：切換結算本幣
+    function setHomeCurrency(currency: HomeCurrencyCode) {
+      homeCurrency.value = currency
+    }
+
+    // 動作：更新指定本幣之參考匯率
+    function setHomeRate(currency: HomeCurrencyCode, rate: number) {
+      if (currency === 'EUR') return
+      if (currency === 'TWD') {
+        setRate(rate)
+        return
+      }
+      const cfg = getHomeCurrencyConfig(currency)
+      const clamped = sanitizeBudgetNumber(rate, cfg.defaultRate, cfg.minRate, cfg.maxRate)
+      homeRates.value = { ...homeRates.value, [currency]: clamped }
+    }
+
     // 動作：更新自訂匯率
     function setRate(rate: number) {
       eurToTwdRate.value = sanitizeBudgetNumber(rate, DEFAULT_EUR_TWD_RATE, 10, 100)
@@ -165,6 +201,7 @@ export const useBudgetStore = defineStore(
       }
       isSyncWithSchedule.value = true
       eurToTwdRate.value = DEFAULT_EUR_TWD_RATE
+      homeRates.value = {}
     }
 
     return {
@@ -172,6 +209,8 @@ export const useBudgetStore = defineStore(
       isSyncWithSchedule,
       customDays,
       eurToTwdRate,
+      homeCurrency,
+      homeRates,
       details,
       hasCustomized,
       customDetails,
@@ -182,6 +221,10 @@ export const useBudgetStore = defineStore(
       summary,
       customDailyAvgEur,
       isMatchingCurrentPreset,
+      getEffectiveHomeCurrency,
+      getHomeRate,
+      setHomeCurrency,
+      setHomeRate,
       setPersona,
       setCustomDays,
       syncWithSchedule,
@@ -198,6 +241,8 @@ export const useBudgetStore = defineStore(
         'isSyncWithSchedule',
         'customDays',
         'eurToTwdRate',
+        'homeCurrency',
+        'homeRates',
         'details',
         'hasCustomized',
         'customDetails',

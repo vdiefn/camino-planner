@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   Dialog,
@@ -10,6 +10,10 @@ import {
 import { Printer, Copy, Check, X, AlertCircle } from 'lucide-vue-next'
 import type { BudgetExportMeta } from '@/types/budget'
 import { generateBudgetTextChecklist } from '@/utils/budgetExport'
+import {
+  formatHomeCurrency,
+  resolveExportHomeContext,
+} from '@/utils/budgetCalculator'
 import { usePrint } from '@/composables/usePrint'
 
 interface Props {
@@ -23,6 +27,20 @@ const emit = defineEmits<{
 }>()
 
 const { t, locale } = useI18n()
+
+const exportContext = computed(() => resolveExportHomeContext(props.meta, locale.value))
+
+function fmtHome(amount: number): string {
+  return formatHomeCurrency(amount, exportContext.value.homeCurrency)
+}
+
+function fmtEurWithHome(eurAmount: number, homeAmount: number): string {
+  if (exportContext.value.isEurOnly) {
+    return `€${eurAmount.toFixed(2)}`
+  }
+  const approxPrefix = exportContext.value.isEn ? '~' : '約 '
+  return `€${eurAmount.toFixed(2)} (${approxPrefix}${fmtHome(homeAmount)})`
+}
 
 // 剪貼簿狀態
 const isCopied = ref(false)
@@ -197,9 +215,11 @@ const { isPrinting, handlePrint } = usePrint({
                           </template>
                         </p>
                         <div class="flex items-center justify-between mt-1 text-[10px] sm:text-xs text-slate-400 font-mono">
-                          <span v-if="locale !== 'en'">參考匯率：1 EUR ≈ {{ props.meta.eurToTwdRate.toFixed(1) }} TWD</span>
-                          <span v-else>{{ t('budget.printModal.generatedDate') }}: {{ props.meta.createdAt }}</span>
-                          <span v-if="locale !== 'en'">製表：{{ props.meta.createdAt }}</span>
+                          <span v-if="!exportContext.isEurOnly">
+                            {{ exportContext.isEn ? 'Rate: ' : '參考匯率：' }}1 EUR ≈ {{ exportContext.homeRate }} {{ exportContext.homeCurrency }}
+                          </span>
+                          <span v-else>{{ t('budget.printModal.generatedDate') }}{{ exportContext.isEn ? ': ' : '：' }}{{ props.meta.createdAt }}</span>
+                          <span v-if="!exportContext.isEurOnly">{{ t('budget.printModal.generatedDate') }}{{ exportContext.isEn ? ': ' : '：' }}{{ props.meta.createdAt }}</span>
                         </div>
                       </div>
                     </div>
@@ -209,11 +229,7 @@ const { isPrinting, handlePrint } = usePrint({
                       <div class="p-1.5 sm:p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 text-center">
                         <span class="block text-[10px] sm:text-[11px] text-slate-500 mb-0.5 whitespace-nowrap">{{ t('budget.printModal.summaryGrandTotal') }}</span>
                         <div class="text-xs sm:text-base text-slate-900 font-mono font-bold whitespace-nowrap">
-                          {{
-                            locale === 'en'
-                              ? `€ ${(props.meta.totalEur + props.meta.totalFixedTwd / props.meta.eurToTwdRate).toFixed(2)}`
-                              : `NT$ ${props.meta.grandTotalTwd.toLocaleString()}`
-                          }}
+                          {{ fmtHome(exportContext.grandTotalHome) }}
                         </div>
                       </div>
 
@@ -243,49 +259,33 @@ const { isPrinting, handlePrint } = usePrint({
                           {{ t('budget.categories.fixed') }}
                         </h4>
                         <span class="text-xs font-mono font-bold text-slate-800">
-                          {{
-                            locale === 'en'
-                              ? `Subtotal: €${(props.meta.totalFixedTwd / props.meta.eurToTwdRate).toFixed(2)}`
-                              : `小計：NT$ ${props.meta.totalFixedTwd.toLocaleString()}`
-                          }}
+                          {{ t('budget.categories.fixedSubtotal', { amount: fmtHome(exportContext.fixedHome) }) }}
                         </span>
                       </div>
                       <table class="w-full border-collapse text-left text-xs mt-1">
                         <tbody class="divide-y divide-slate-100">
                           <tr>
                             <td class="py-1.5 px-2 text-slate-700">
-                              {{ locale === 'en' ? 'Round-trip Flights' : '台灣來回機票 (巴黎/馬德里/巴塞隆納)' }}
+                              {{ exportContext.isEn ? 'Round-trip Flights' : '來回機票 (巴黎/馬德里/巴塞隆納)' }}
                             </td>
                             <td class="py-1.5 px-2 text-right font-mono text-slate-900">
-                              {{
-                                locale === 'en'
-                                  ? `€${(props.meta.flightTwd / props.meta.eurToTwdRate).toFixed(2)}`
-                                  : `NT$ ${props.meta.flightTwd.toLocaleString()}`
-                              }}
+                              {{ fmtHome(exportContext.flightHome) }}
                             </td>
                           </tr>
                           <tr>
                             <td class="py-1.5 px-2 text-slate-700">
-                              {{ locale === 'en' ? 'Gear & Clothing' : '裝備增補採購 (背包、鞋襪、防雨裝備)' }}
+                              {{ exportContext.isEn ? 'Gear & Clothing' : '裝備增補採購 (背包、鞋襪、防雨裝備)' }}
                             </td>
                             <td class="py-1.5 px-2 text-right font-mono text-slate-900">
-                              {{
-                                locale === 'en'
-                                  ? `€${(props.meta.gearTwd / props.meta.eurToTwdRate).toFixed(2)}`
-                                  : `NT$ ${props.meta.gearTwd.toLocaleString()}`
-                              }}
+                              {{ fmtHome(exportContext.gearHome) }}
                             </td>
                           </tr>
                           <tr>
                             <td class="py-1.5 px-2 text-slate-700">
-                              {{ locale === 'en' ? 'Travel Insurance & eSIM' : '申根旅遊不便險與歐盟 eSIM 網卡' }}
+                              {{ exportContext.isEn ? 'Travel Insurance & eSIM' : '申根旅遊不便險與歐盟 eSIM 網卡' }}
                             </td>
                             <td class="py-1.5 px-2 text-right font-mono text-slate-900">
-                              {{
-                                locale === 'en'
-                                  ? `€${(props.meta.insuranceAndSimTwd / props.meta.eurToTwdRate).toFixed(2)}`
-                                  : `NT$ ${props.meta.insuranceAndSimTwd.toLocaleString()}`
-                              }}
+                              {{ fmtHome(exportContext.insHome) }}
                             </td>
                           </tr>
                         </tbody>
@@ -299,11 +299,7 @@ const { isPrinting, handlePrint } = usePrint({
                           {{ t('budget.categories.daily', { days: props.meta.totalDays }) }}
                         </h4>
                         <span class="text-xs font-mono font-bold text-slate-800">
-                          {{
-                            locale === 'en'
-                              ? `Subtotal: €${props.meta.totalDailyWalkingEur.toFixed(2)}`
-                              : `小計：€${props.meta.totalDailyWalkingEur.toFixed(2)} (約 NT$ ${props.meta.totalDailyWalkingTwd.toLocaleString()})`
-                          }}
+                          {{ fmtEurWithHome(props.meta.totalDailyWalkingEur, exportContext.dailyHome) }}
                         </span>
                       </div>
                       <table class="w-full border-collapse text-left text-xs mt-1">
@@ -343,11 +339,7 @@ const { isPrinting, handlePrint } = usePrint({
                           {{ t('budget.categories.transit') }}
                         </h4>
                         <span class="text-xs font-mono font-bold text-slate-800">
-                          {{
-                            locale === 'en'
-                              ? `Subtotal: €${props.meta.transitTotalEur.toFixed(2)}`
-                              : `小計：€${props.meta.transitTotalEur.toFixed(2)} (約 NT$ ${props.meta.transitTotalTwd.toLocaleString()})`
-                          }}
+                          {{ fmtEurWithHome(props.meta.transitTotalEur, exportContext.transitHome) }}
                         </span>
                       </div>
                       <table class="w-full border-collapse text-left text-xs mt-1">
@@ -375,11 +367,7 @@ const { isPrinting, handlePrint } = usePrint({
                           {{ t('budget.categories.emergency') }}
                         </h4>
                         <span class="text-xs font-mono font-bold text-slate-800">
-                          {{
-                            locale === 'en'
-                              ? `Subtotal: €${props.meta.emergencyFundEur.toFixed(2)}`
-                              : `小計：€${props.meta.emergencyFundEur.toFixed(2)} (約 NT$ ${props.meta.emergencyFundTwd.toLocaleString()})`
-                          }}
+                          {{ fmtEurWithHome(props.meta.emergencyFundEur, exportContext.emergencyHome) }}
                         </span>
                       </div>
                       <p class="text-[11px] text-slate-500 py-1.5 px-2">
