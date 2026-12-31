@@ -1,13 +1,265 @@
 import type {
   BudgetDetails,
+  BudgetExportMeta,
   BudgetPersona,
   BudgetSummary,
+  HomeCurrencyCode,
+  HomeCurrencyConfig,
 } from '@/types/budget'
 
 /**
  * 預設參考基準匯率 (1 EUR = 35.5 TWD)
  */
 export const DEFAULT_EUR_TWD_RATE = 35.5
+
+/**
+ * 10 種常用結算本幣規格表（依朝聖人數與本站客群精選）
+ */
+export const HOME_CURRENCY_LIST: readonly HomeCurrencyConfig[] = [
+  {
+    code: 'TWD',
+    symbol: 'NT$',
+    defaultRate: 35.5,
+    minRate: 10,
+    maxRate: 100,
+    rateStep: 0.1,
+    decimals: 0,
+    inputStepLarge: 500,
+    inputStepSmall: 200,
+    labelZh: 'TWD 新台幣',
+    labelEn: 'TWD - New Taiwan Dollar',
+  },
+  {
+    code: 'USD',
+    symbol: 'US$',
+    defaultRate: 1.08,
+    minRate: 0.5,
+    maxRate: 3,
+    rateStep: 0.01,
+    decimals: 2,
+    inputStepLarge: 50,
+    inputStepSmall: 10,
+    labelZh: 'USD 美元',
+    labelEn: 'USD - US Dollar',
+  },
+  {
+    code: 'EUR',
+    symbol: '€',
+    defaultRate: 1,
+    minRate: 1,
+    maxRate: 1,
+    rateStep: 1,
+    decimals: 2,
+    inputStepLarge: 50,
+    inputStepSmall: 10,
+    labelZh: 'EUR 歐元',
+    labelEn: 'EUR - Euro',
+  },
+  {
+    code: 'GBP',
+    symbol: '£',
+    defaultRate: 0.85,
+    minRate: 0.3,
+    maxRate: 2,
+    rateStep: 0.01,
+    decimals: 2,
+    inputStepLarge: 50,
+    inputStepSmall: 10,
+    labelZh: 'GBP 英鎊',
+    labelEn: 'GBP - British Pound',
+  },
+  {
+    code: 'CAD',
+    symbol: 'CA$',
+    defaultRate: 1.48,
+    minRate: 0.5,
+    maxRate: 4,
+    rateStep: 0.01,
+    decimals: 2,
+    inputStepLarge: 50,
+    inputStepSmall: 10,
+    labelZh: 'CAD 加幣',
+    labelEn: 'CAD - Canadian Dollar',
+  },
+  {
+    code: 'AUD',
+    symbol: 'A$',
+    defaultRate: 1.65,
+    minRate: 0.5,
+    maxRate: 4,
+    rateStep: 0.01,
+    decimals: 2,
+    inputStepLarge: 50,
+    inputStepSmall: 10,
+    labelZh: 'AUD 澳幣',
+    labelEn: 'AUD - Australian Dollar',
+  },
+  {
+    code: 'KRW',
+    symbol: '₩',
+    defaultRate: 1480,
+    minRate: 500,
+    maxRate: 3000,
+    rateStep: 10,
+    decimals: 0,
+    inputStepLarge: 10000,
+    inputStepSmall: 5000,
+    labelZh: 'KRW 韓元',
+    labelEn: 'KRW - South Korean Won',
+  },
+  {
+    code: 'JPY',
+    symbol: '¥',
+    defaultRate: 165,
+    minRate: 50,
+    maxRate: 350,
+    rateStep: 1,
+    decimals: 0,
+    inputStepLarge: 1000,
+    inputStepSmall: 500,
+    labelZh: 'JPY 日圓',
+    labelEn: 'JPY - Japanese Yen',
+  },
+  {
+    code: 'HKD',
+    symbol: 'HK$',
+    defaultRate: 8.4,
+    minRate: 2,
+    maxRate: 20,
+    rateStep: 0.1,
+    decimals: 0,
+    inputStepLarge: 100,
+    inputStepSmall: 50,
+    labelZh: 'HKD 港元',
+    labelEn: 'HKD - Hong Kong Dollar',
+  },
+  {
+    code: 'SGD',
+    symbol: 'S$',
+    defaultRate: 1.45,
+    minRate: 0.5,
+    maxRate: 4,
+    rateStep: 0.01,
+    decimals: 2,
+    inputStepLarge: 50,
+    inputStepSmall: 10,
+    labelZh: 'SGD 新加坡元',
+    labelEn: 'SGD - Singapore Dollar',
+  },
+] as const
+
+export const HOME_CURRENCY_MAP: Record<HomeCurrencyCode, HomeCurrencyConfig> =
+  Object.fromEntries(HOME_CURRENCY_LIST.map((c) => [c.code, c])) as Record<
+    HomeCurrencyCode,
+    HomeCurrencyConfig
+  >
+
+export function getHomeCurrencyConfig(
+  code: HomeCurrencyCode | null | undefined,
+  fallback: HomeCurrencyCode = 'TWD'
+): HomeCurrencyConfig {
+  if (code && HOME_CURRENCY_MAP[code]) {
+    return HOME_CURRENCY_MAP[code]
+  }
+  return HOME_CURRENCY_MAP[fallback]
+}
+
+export function convertTwdToHomeAmount(
+  twdAmount: number,
+  homeCurrency: HomeCurrencyCode,
+  homeRate: number,
+  baseEurTwdRate: number = DEFAULT_EUR_TWD_RATE
+): number {
+  if (homeCurrency === 'TWD') {
+    return Math.round(twdAmount)
+  }
+  const config = getHomeCurrencyConfig(homeCurrency)
+  const eur = twdAmount / (baseEurTwdRate > 0 ? baseEurTwdRate : DEFAULT_EUR_TWD_RATE)
+  const raw = eur * (homeRate > 0 ? homeRate : config.defaultRate)
+  return config.decimals === 0 ? Math.round(raw) : roundToTwoDecimals(raw)
+}
+
+export function convertHomeAmountToTwd(
+  homeAmount: number,
+  homeCurrency: HomeCurrencyCode,
+  homeRate: number,
+  baseEurTwdRate: number = DEFAULT_EUR_TWD_RATE
+): number {
+  if (homeCurrency === 'TWD') {
+    return Math.round(homeAmount)
+  }
+  const config = getHomeCurrencyConfig(homeCurrency)
+  const safeRate = homeRate > 0 ? homeRate : config.defaultRate
+  const eur = homeAmount / safeRate
+  // 保留浮點精度，避免非 TWD 本幣在雙向換算時因整數截斷產生 0.01 或 1 單位漂移
+  return eur * (baseEurTwdRate > 0 ? baseEurTwdRate : DEFAULT_EUR_TWD_RATE)
+}
+
+export function convertEurToHomeAmount(
+  eurAmount: number,
+  homeCurrency: HomeCurrencyCode,
+  homeRate: number
+): number {
+  const config = getHomeCurrencyConfig(homeCurrency)
+  const raw = eurAmount * (homeRate > 0 ? homeRate : config.defaultRate)
+  return config.decimals === 0 ? Math.round(raw) : roundToTwoDecimals(raw)
+}
+
+export function formatHomeCurrency(
+  amount: number,
+  homeCurrency: HomeCurrencyCode
+): string {
+  const config = getHomeCurrencyConfig(homeCurrency)
+  const formatted =
+    config.decimals === 0
+      ? Math.round(amount).toLocaleString()
+      : amount.toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })
+  return `${config.symbol} ${formatted}`
+}
+
+/**
+ * 統一解析列印預覽與純文字匯出所需之本幣與換算摘要（單一真相來源）
+ */
+export function resolveExportHomeContext(
+  meta: BudgetExportMeta,
+  locale: string = 'zh-TW'
+) {
+  const isEn = locale.startsWith('en')
+  const homeCurrency: HomeCurrencyCode = meta.homeCurrency || (isEn ? 'USD' : 'TWD')
+  const config = getHomeCurrencyConfig(homeCurrency)
+  const homeRate = meta.homeRate && meta.homeRate > 0 ? meta.homeRate : config.defaultRate
+  const baseRate = meta.eurToTwdRate
+
+  const fixedHome = convertTwdToHomeAmount(meta.totalFixedTwd, homeCurrency, homeRate, baseRate)
+  const flightHome = convertTwdToHomeAmount(meta.flightTwd, homeCurrency, homeRate, baseRate)
+  const gearHome = convertTwdToHomeAmount(meta.gearTwd, homeCurrency, homeRate, baseRate)
+  const insHome = convertTwdToHomeAmount(meta.insuranceAndSimTwd, homeCurrency, homeRate, baseRate)
+
+  const dailyHome = convertEurToHomeAmount(meta.totalDailyWalkingEur, homeCurrency, homeRate)
+  const transitHome = convertEurToHomeAmount(meta.transitTotalEur, homeCurrency, homeRate)
+  const emergencyHome = convertEurToHomeAmount(meta.emergencyFundEur, homeCurrency, homeRate)
+  const localHome = convertEurToHomeAmount(meta.totalEur, homeCurrency, homeRate)
+  const grandTotalHome = fixedHome + localHome
+
+  return {
+    isEn,
+    homeCurrency,
+    homeRate,
+    isEurOnly: homeCurrency === 'EUR',
+    fixedHome,
+    flightHome,
+    gearHome,
+    insHome,
+    dailyHome,
+    transitHome,
+    emergencyHome,
+    localHome,
+    grandTotalHome,
+  }
+}
 
 /**
  * 匯率安全夾擠邊界 (避免手滑輸入極端數值破圖)

@@ -13,21 +13,44 @@ import {
   Euro,
   Calendar,
   Compass,
-  MessageCircleWarning,
   ChevronDown,
+  ArrowRight,
 } from "lucide-vue-next";
 import { transportRoutes } from "@/data/transportRoutes";
 import type { OriginCity, TransportType, TransportTargetRoute } from "@/types/camino";
 import { useScheduleStore } from "@/stores/schedule";
 import GoogleAd from "@/components/common/GoogleAd.vue";
-import TipsModal from "@/components/common/TipsModal.vue";
-import { useStickySidebar } from "@/composables/useStickySidebar";
+import EditorialGuideSection from "@/components/common/EditorialGuideSection.vue";
 import { extractLocaleFromPath, localizePath } from "@/utils/localeRoute";
 
-const { t, locale } = useI18n();
+const { t, tm, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const scheduleStore = useScheduleStore();
+
+function getTipPoints(key: string): string[] {
+  const raw = tm(key);
+  return Array.isArray(raw) ? (raw as string[]) : [];
+}
+
+function splitTipPoint(point: string): { lead: string; body: string } {
+  const match = point.match(/^([^：:]+[：:])\s*(.*)$/);
+  if (!match) return { lead: "", body: point };
+  return { lead: `${match[1]} `, body: match[2] };
+}
+
+function formatStepDuration(minutes: number): string {
+  const isEn = locale.value.startsWith("en");
+  if (minutes < 60) {
+    return isEn ? `${minutes}m` : `${minutes} 分鐘`;
+  }
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  if (isEn) {
+    return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+  }
+  return mins > 0 ? `${hours} 小時 ${mins} 分` : `${hours} 小時`;
+}
 
 // 支援的三大朝聖起點路線定義 (響應式多國語系)
 const targetRouteOptions = computed<{
@@ -177,32 +200,6 @@ watch(selectedTargetRoute, (newRoute) => {
   }
 });
 
-// 各路線專屬貼心小提醒避坑攻略 (響應式多國語系)
-const routeTipsMap = computed<Record<TransportTargetRoute, string[]>>(() => ({
-  frances: [
-    t("transport.tips.frances.0"),
-    t("transport.tips.frances.1"),
-    t("transport.tips.frances.2"),
-    t("transport.tips.frances.3"),
-  ],
-  portugues: [
-    t("transport.tips.portugues.0"),
-    t("transport.tips.portugues.1"),
-    t("transport.tips.portugues.2"),
-    t("transport.tips.portugues.3"),
-  ],
-  norte: [
-    t("transport.tips.norte.0"),
-    t("transport.tips.norte.1"),
-    t("transport.tips.norte.2"),
-    t("transport.tips.norte.3"),
-  ],
-}));
-
-const currentTravelTips = computed(() => {
-  return routeTipsMap.value[selectedTargetRoute.value] || routeTipsMap.value.frances;
-});
-
 // 手機模式步驟卡片收合狀態管理
 const collapsedSteps = ref<Record<number, boolean>>({});
 
@@ -227,9 +224,6 @@ function toggleAllSteps() {
   });
 }
 
-// 手機與平板模式下的貼心小提醒 Modal 展開狀態
-const isTipsModalOpen = ref(false);
-
 // 官方購票平台快速連結設定 (響應式多國語系)
 const bookingPlatforms = computed(() => [
   { name: t("transport.platforms.sncf"), url: "https://www.sncf-connect.com/" },
@@ -238,6 +232,16 @@ const bookingPlatforms = computed(() => [
   { name: t("transport.platforms.alsa"), url: "https://www.alsa.es/" },
   { name: t("transport.platforms.euskotren"), url: "https://www.euskotren.eus/" },
   { name: t("transport.platforms.omio"), url: "https://www.omio.com/" },
+]);
+
+const officialReferenceSources = computed(() => [
+  { name: t("transport.officialSources.aenaBilbao"), url: "https://www.aena.es/en/bilbao/getting-there/bus.html" },
+  { name: t("transport.officialSources.metroPorto"), url: "https://www.metrodoporto.pt/" },
+  { name: t("transport.officialSources.aGuardaTourism"), url: "https://www.turismoaguarda.es/" },
+  { name: t("transport.officialSources.xacobeoTransfer"), url: "https://xacobeotransfer.com/" },
+  { name: t("transport.officialSources.taxiBoatPeregrinos"), url: "https://taxiboatperegrinos.com/" },
+  { name: t("transport.officialSources.sjppOffice"), url: "https://www.aucoeurduchemin.org/" },
+  { name: t("transport.officialSources.oficinaPeregrino"), url: "https://oficinadelperegrino.com/" },
 ]);
 
 // 當前選擇的交通路線資料
@@ -307,8 +311,11 @@ const handleScroll = () => {
   isScrolled.value = window.scrollY > 10;
 };
 
-const stickyHeaderRef = ref<HTMLElement | null>(null);
-const sidebarTopOffset = useStickySidebar(stickyHeaderRef);
+const currentRouteTipsPrefix = computed(() => {
+  if (selectedTargetRoute.value === "frances") return "transport.francesTips";
+  if (selectedTargetRoute.value === "norte") return "transport.norteTips";
+  return "transport.coastalTips";
+});
 
 onMounted(() => {
   window.addEventListener("scroll", handleScroll, { passive: true });
@@ -324,7 +331,6 @@ onUnmounted(() => {
   <div class="container mx-auto px-4 pt-0 pb-6 max-w-[1440px]">
     <!-- 頂部吸頂列：標題 ＋ 路線起點切換（Sticky 零位移、無底線、無陰影，滾動純毛玻璃） -->
     <div
-      ref="stickyHeaderRef"
       :class="[
         'sticky top-14 sm:top-16 z-30 -mx-4 px-4 py-2 sm:py-2.5 mb-1.5 sm:mb-3 transition-[background-color,backdrop-filter] duration-200',
         isScrolled
@@ -362,215 +368,162 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- 二欄式響應式佈局 (左:城市決策與實戰避坑 / 右:轉乘時間軸步驟) -->
-    <div
-      class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-start"
-    >
-      <!-- 左欄：出發城市切換、方案概況、實戰避坑與廣告 (md: 5 欄, lg: 4 欄) -->
-      <div
-        class="md:col-span-5 lg:col-span-4 space-y-3 sm:space-y-4 md:sticky"
-        :style="{ top: `${sidebarTopOffset}px` }"
-      >
-        <!-- 城市選擇卡片群 -->
-        <div
-          class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs"
-        >
-          <div
-            class="flex items-center justify-between md:justify-start md:gap-1.5 mb-3"
-          >
-            <h2
-              class="text-sm sm:text-sm md:font-normal text-slate-800"
-            >
+    <!-- 1440px 雙大卡整合工作台（與全站主要工具等寬，全面採用 gap 排版） -->
+    <div class="flex flex-col gap-6">
+      <!-- 大卡 1：整合式起點交通工作台（左 5 欄控制與注意事項 / 右 7 欄線性時間軸） -->
+      <section class="rounded-2xl border border-slate-200/80 bg-white shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+        <!-- 左半邊（lg:col-span-5）：出發城市切換 ＋ 起點報到注意事項 -->
+        <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-col gap-2.5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">
               {{ t('transport.selectOriginCity') }}
             </h2>
 
-            <!-- 貼心小提醒按鈕 (點擊開啟 Modal) -->
-            <button
-              type="button"
-              @click.stop="isTipsModalOpen = true"
-              class="p-1 rounded-full text-amber-500 hover:bg-amber-50 hover:text-amber-600 transition cursor-pointer flex items-center"
-              :title="t('transport.mobileTipsTitle')"
-              :aria-label="t('transport.mobileTipsAria')"
-            >
-              <MessageCircleWarning class="w-4 h-4" />
-            </button>
-          </div>
-
-          <!-- 手機模式：下拉式選單 (md:hidden) -->
-          <div class="md:hidden space-y-2">
-            <div class="relative">
+            <!-- 手機模式：下拉式選單 (md:hidden) -->
+            <div class="w-full md:hidden">
               <select
                 v-model="selectedCity"
-                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-hidden font-medium cursor-pointer transition-all"
+                class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:ring-2 focus:ring-amber-300 focus:border-amber-400 outline-hidden font-medium cursor-pointer transition-all"
                 :aria-label="t('transport.selectOriginCity')"
               >
                 <option
                   v-for="city in currentCityOptions"
-                  :key="city.id"
+                  :key="`${selectedTargetRoute}-${city.id}`"
                   :value="city.id"
                 >
                   {{ city.flag }} {{ city.name }}
                 </option>
               </select>
             </div>
-            <!-- 當前選擇城市之交通概況摘要微標籤 -->
-            <p class="text-xs md:text-sm text-slate-500 px-1 flex items-center gap-1.5">
-              {{ currentCityOptions.find((c) => c.id === selectedCity)?.summary }}
-            </p>
+
+            <!-- 平板與桌機版：垂直單選列（含左側 Radio 圓圈） -->
+            <div
+              class="hidden md:flex flex-col gap-2"
+              role="radiogroup"
+              :aria-label="t('transport.selectOriginCity')"
+            >
+              <button
+                v-for="city in currentCityOptions"
+                :key="`${selectedTargetRoute}-${city.id}`"
+                type="button"
+                role="radio"
+                :aria-checked="selectedCity === city.id"
+                :class="[
+                  'w-full flex items-center justify-start gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400/60',
+                  selectedCity === city.id
+                    ? 'border-amber-400/80 bg-amber-50/50 text-slate-900 font-semibold shadow-2xs'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 font-medium',
+                ]"
+                @click="selectedCity = city.id"
+              >
+                <span
+                  aria-hidden="true"
+                  :class="[
+                    'w-3.5 h-3.5 rounded-full bg-white shrink-0 transition-all',
+                    selectedCity === city.id
+                      ? 'border-[4.5px] border-amber-500'
+                      : 'border-2 border-slate-300',
+                  ]"
+                />
+                <span>{{ city.flag }}</span>
+                <span>{{ city.name }}</span>
+              </button>
+            </div>
           </div>
 
-          <!-- 平板與桌機版：維持大卡片按鈕群 (hidden md:block) -->
-          <div class="hidden md:block space-y-2">
-            <button
-              v-for="city in currentCityOptions"
-              :key="city.id"
-              type="button"
-              :class="[
-                'w-full flex items-center justify-between rounded-xl border p-3.5 text-left transition-all cursor-pointer',
-                selectedCity === city.id
-                  ? 'border-amber-300 bg-amber-50/70 shadow-xs ring-1 ring-amber-300'
-                  : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50',
-              ]"
-              @click="selectedCity = city.id"
-            >
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="text-base">{{ city.flag }}</span>
-                  <span class="text-slate-900 text-sm md:text-base font-medium">{{ city.name }}</span>
-                </div>
-                <p class="mt-0.5 text-xs md:text-sm text-slate-500">
-                  {{ city.summary }}
-                </p>
-              </div>
-              <div
-                :class="
-                  selectedCity === city.id
-                    ? 'text-amber-500 font-bold'
-                    : 'text-slate-300'
-                "
+          <!-- 該路線起點報到與在地注意事項 -->
+          <div class="pt-4 border-t border-slate-100 flex flex-col gap-3">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">
+              {{ t(`${currentRouteTipsPrefix}.title`) }}
+            </h2>
+
+            <ul class="flex flex-col gap-2.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+              <li
+                v-for="(point, pIdx) in getTipPoints(`${currentRouteTipsPrefix}.points`)"
+                :key="pIdx"
+                class="flex items-start gap-2.5"
               >
-                ●
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-1.5" />
+                <span>
+                  <strong v-if="splitTipPoint(point).lead" class="font-semibold text-slate-800">{{ splitTipPoint(point).lead }}</strong>{{ splitTipPoint(point).body }}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 右半邊（lg:col-span-7）：方案摘要 ＋ 線性垂直轉乘時間軸 -->
+        <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col gap-5">
+          <!-- 當前方案標題與指標摘要 -->
+          <div class="rounded-xl bg-slate-50/80 px-4 py-3.5 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 sm:whitespace-nowrap">
+                {{ locale === 'en' && currentRoute.titleEn ? currentRoute.titleEn : currentRoute.title }}
+              </h3>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm shrink-0">
+                <div class="flex items-center gap-1.5 text-slate-600">
+                  <Clock class="h-3.5 w-3.5 text-slate-400" />
+                  <span>{{ t('transport.durationLabel') }}</span>
+                  <span class="font-mono font-semibold text-slate-900">
+                    {{ t('transport.durationValue', { hours: currentRoute.totalDurationHours }) }}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-600">
+                  <Euro class="h-3.5 w-3.5 text-slate-400" />
+                  <span>{{ t('transport.costLabel') }}</span>
+                  <span class="font-mono font-semibold text-slate-900">
+                    {{ t('transport.costRange', { min: currentRoute.totalCostEur.min, max: currentRoute.totalCostEur.max }) }}
+                  </span>
+                </div>
               </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-slate-600 pt-2 border-t border-slate-200/60">
+              <Calendar class="h-3.5 w-3.5 shrink-0 text-amber-600" />
+              <span>{{ locale === 'en' && currentRoute.operatingMonthsEn ? currentRoute.operatingMonthsEn : currentRoute.operatingMonths }}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">
+              {{ t('transport.stepsCount', { count: currentRoute.steps.length }) }}
+            </h2>
+            <!-- 手機模式專屬：一鍵全部收合/展開切換按鈕 -->
+            <button
+              type="button"
+              @click="toggleAllSteps"
+              class="md:hidden text-xs sm:text-sm text-slate-700 hover:text-slate-800 font-medium cursor-pointer"
+            >
+              {{ isAllCollapsed ? t('transport.expandAll') : t('transport.collapseAll') }}
             </button>
           </div>
-        </div>
 
-        <!-- 平板與桌機：雙欄緊湊卡片（hidden md:block） -->
-        <div
-          class="hidden md:block rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
-        >
-          <h2
-            class="text-sm md:text-base font-medium text-slate-800 mb-2.5 flex items-center gap-1.5"
-          >
-            <span>{{ t('transport.bookingPlatformsTitle') }}</span>
-          </h2>
-          <div class="grid grid-cols-2 gap-2 text-xs md:text-sm">
-            <a
-              v-for="platform in bookingPlatforms"
-              :key="platform.name"
-              :href="platform.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-between rounded-lg border border-slate-200 p-2 font-medium text-slate-700 hover:border-amber-300 hover:bg-amber-50/50 hover:text-amber-900 cursor-pointer transition-all"
-            >
-              <span class="truncate">{{ platform.name }}</span>
-              <ExternalLink class="h-3.5 w-3.5 text-slate-400 shrink-0" />
-            </a>
-          </div>
-        </div>
-
-        <!-- 側邊商業廣告欄位 -->
-        <GoogleAd slot-id="transport-sidebar-ad" format="rectangle" />
-      </div>
-
-      <!-- 右欄：逐步轉乘時間軸步驟卡片 (md: 7 欄, lg: 8 欄) -->
-      <div class="md:col-span-7 lg:col-span-8 space-y-3 sm:space-y-4">
-        <!-- 當前方案指標概況卡片 (上下兩行排版) -->
-        <div
-          class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs space-y-2"
-        >
-          <!-- 第一行：路線名稱 ＋ 耗時與票價 -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-sm sm:text-base md:text-lg font-bold text-slate-900">
-              {{ locale === 'en' && currentRoute.titleEn ? currentRoute.titleEn : currentRoute.title }}
-            </h2>
-            <div class="flex items-center gap-4 text-sm sm:text-base">
-              <div class="flex items-center gap-1.5 text-slate-600">
-                <Clock class="h-3.5 w-3.5 text-slate-400" />
-                <span>{{ t('transport.durationLabel') }}</span>
-                <span class="font-mono text-slate-900">
-                  {{ t('transport.durationValue', { hours: currentRoute.totalDurationHours }) }}
-                </span>
-              </div>
-              <div class="flex items-center gap-1.5 text-slate-600">
-                <Euro class="h-3.5 w-3.5 text-slate-400" />
-                <span>{{ t('transport.costLabel') }}</span>
-                <span class="font-mono text-slate-900">
-                  {{ t('transport.costRange', { min: currentRoute.totalCostEur.min, max: currentRoute.totalCostEur.max }) }}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 第二行：補充資料（開行季節與營運提示） -->
-          <div
-            class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-700 border-t border-slate-100 pt-2"
-          >
-            <Calendar class="h-3.5 w-3.5 shrink-0 text-amber-600" />
-            <span>{{ locale === 'en' && currentRoute.operatingMonthsEn ? currentRoute.operatingMonthsEn : currentRoute.operatingMonths }}</span>
-          </div>
-
-          <!-- 第三行：官方購票快速傳送門（僅在手機模式 md:hidden 內嵌展示） -->
-          <div
-            class="md:hidden flex items-center gap-2 overflow-x-auto border-t border-slate-100 pt-2.5 text-xs"
-          >
-            <div class="flex items-center gap-1.5">
-              <a
-                v-for="platform in bookingPlatforms"
-                :key="platform.name"
-                :href="platform.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-900 transition-all shrink-0 font-medium cursor-pointer"
-              >
-                <span>{{ platform.name }}</span>
-                <ExternalLink class="h-3 w-3 text-slate-400" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between">
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">
-            {{ t('transport.stepsCount', { count: currentRoute.steps.length }) }}
-          </h2>
-          <!-- 手機模式專屬：一鍵全部收合/展開切換按鈕 -->
-          <button
-            type="button"
-            @click="toggleAllSteps"
-            class="md:hidden text-xs sm:text-sm text-slate-700 hover:text-slate-800 font-medium cursor-pointer"
-          >
-            {{ isAllCollapsed ? t('transport.expandAll') : t('transport.collapseAll') }}
-          </button>
-        </div>
-
-        <div class="space-y-4">
-          <div
-            v-for="step in currentRoute.steps"
-            :key="step.stepOrder"
-            class="relative rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs transition-all"
-          >
-            <!-- 步驟標頭（手機模式支援點擊切換折疊） -->
+          <div>
             <div
-              @click="toggleStep(step.stepOrder)"
-              class="flex items-center justify-between cursor-pointer md:cursor-default select-none gap-2"
+              v-for="(step, stepIdx) in currentRoute.steps"
+              :key="step.stepOrder"
+              :class="[
+                'relative pl-10 sm:pl-11',
+                stepIdx < currentRoute.steps.length - 1 ? 'pb-7' : 'pb-1',
+              ]"
             >
-              <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                <span
-                  class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-amber-400 font-mono text-xs sm:text-sm font-bold text-slate-700 shrink-0"
-                >
-                  {{ step.stepOrder }}
-                </span>
+              <!-- 垂直連接細線 -->
+              <span
+                v-if="stepIdx < currentRoute.steps.length - 1"
+                aria-hidden="true"
+                class="absolute left-[13px] top-7 bottom-0 w-px bg-slate-200"
+              />
+              <!-- 步驟圓形編號節點 -->
+              <span
+                class="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-amber-400 bg-white font-mono text-xs sm:text-sm font-bold text-slate-700"
+              >
+                {{ step.stepOrder }}
+              </span>
+
+              <!-- 步驟標頭（桌機右側整合車程、票價與訂票按鈕，手機版支援點擊折疊） -->
+              <div
+                @click="toggleStep(step.stepOrder)"
+                class="flex items-center justify-between cursor-pointer md:cursor-default select-none gap-2 min-h-[28px]"
+              >
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
                   <span
                     :class="[
@@ -584,142 +537,167 @@ onUnmounted(() => {
                     />
                     {{ getTransportBadge(step.type)?.label }}
                   </span>
-                  <span class="text-xs sm:text-sm text-slate-700 truncate font-medium">
+                  <span class="text-xs sm:text-sm text-slate-800 truncate font-semibold">
                     {{ locale === 'en' && step.carrierNameEn ? step.carrierNameEn : step.carrierName }}
                   </span>
                 </div>
+
+                <!-- 桌機版右側：僅保留車程與票價 -->
+                <div class="hidden md:flex items-center gap-4 shrink-0 text-xs sm:text-sm text-slate-600">
+                  <span class="inline-flex items-center gap-1.5">
+                    <Clock class="w-3.5 h-3.5 text-slate-400" />
+                    <span class="font-medium text-slate-700">{{ formatStepDuration(step.durationMinutes) }}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <Euro class="w-3.5 h-3.5 text-slate-400" />
+                    <span class="font-mono font-medium text-slate-700">{{ step.estimatedCostEur.min }}–{{ step.estimatedCostEur.max }}</span>
+                  </span>
+                </div>
+
+                <!-- 手機版右側折疊控制 Chevron（md:hidden） -->
+                <button
+                  type="button"
+                  class="md:hidden p-1 text-slate-400 hover:text-slate-600 transition shrink-0"
+                  :aria-expanded="isStepExpanded(step.stepOrder)"
+                  :aria-label="t('transport.toggleStepAria')"
+                >
+                  <ChevronDown
+                    class="w-4 h-4 transition-transform duration-200"
+                    :class="[isStepExpanded(step.stepOrder) ? 'rotate-180' : '']"
+                  />
+                </button>
               </div>
 
-              <!-- 右側折疊控制 Chevron（md:hidden） -->
-              <button
-                type="button"
-                class="md:hidden p-1 text-slate-400 hover:text-slate-600 transition shrink-0"
-                :aria-expanded="isStepExpanded(step.stepOrder)"
-                :aria-label="t('transport.toggleStepAria')"
+              <!-- 步驟內容區（橫向排列起訖點 ＋ 避坑提示） -->
+              <div
+                :class="[
+                  'mt-2.5 space-y-2',
+                  isStepExpanded(step.stepOrder) ? 'block' : 'hidden md:block',
+                ]"
               >
-                <ChevronDown
-                  class="w-4 h-4 transition-transform duration-200"
-                  :class="[isStepExpanded(step.stepOrder) ? 'rotate-180' : '']"
-                />
-              </button>
-            </div>
-
-            <!-- 步驟內容區（手機版受折疊狀態控制，桌機版 md:block 強制展開） -->
-            <div
-              :class="[
-                'mt-3.5 space-y-3',
-                isStepExpanded(step.stepOrder) ? 'block' : 'hidden md:block',
-              ]"
-            >
-              <!-- 起訖點標示（垂直置中對齊，車站名稱採精緻小字級 text-xs sm:text-sm） -->
-              <div class="space-y-2 text-sm sm:text-base">
-                <div class="flex items-center gap-2">
-                  <span
-                    class="px-1.5 py-0.5 rounded text-xs font-normal bg-slate-100 text-slate-600 border border-slate-200 shrink-0"
-                  >
-                    {{ t('transport.badgeFrom') }}
-                  </span>
-                  <span class="font-medium text-slate-800 leading-snug flex-1">
-                    {{ locale === 'en' && step.fromEn ? step.fromEn : step.from }}
-                  </span>
+                <!-- 橫向起訖點流（桌機單行，手機自動折行） -->
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm">
+                  <div class="inline-flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+                      {{ t('transport.badgeFrom') }}
+                    </span>
+                    <span class="font-medium text-slate-800">
+                      {{ locale === 'en' && step.fromEn ? step.fromEn : step.from }}
+                    </span>
+                  </div>
+                  <ArrowRight class="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:inline" />
+                  <div class="inline-flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+                      {{ t('transport.badgeTo') }}
+                    </span>
+                    <span class="font-medium text-slate-800">
+                      {{ locale === 'en' && step.toEn ? step.toEn : step.to }}
+                    </span>
+                  </div>
                 </div>
 
-                <div class="flex items-center gap-2">
-                  <span
-                    class="px-1.5 py-0.5 rounded text-xs font-normal bg-slate-100 text-slate-600 border border-slate-200 shrink-0"
-                  >
-                    {{ t('transport.badgeTo') }}
+                <!-- 手機版補充顯示車程與票價 -->
+                <div class="flex flex-wrap items-center gap-3 md:hidden text-xs text-slate-600 pt-0.5">
+                  <span class="inline-flex items-center gap-1">
+                    <Clock class="w-3.5 h-3.5 text-slate-400" />
+                    {{ formatStepDuration(step.durationMinutes) }}
                   </span>
-                  <span class="font-medium text-slate-800 leading-snug flex-1">
-                    {{ locale === 'en' && step.toEn ? step.toEn : step.to }}
+                  <span class="inline-flex items-center gap-1 font-mono">
+                    <Euro class="w-3.5 h-3.5 text-slate-400" />
+                    {{ step.estimatedCostEur.min }}–{{ step.estimatedCostEur.max }}
                   </span>
                 </div>
-              </div>
 
-              <!-- 步驟詳細資訊（預估車程、票價、避坑提示統一以點條列） -->
-              <div class="space-y-1.5 text-xs sm:text-sm text-slate-600 pt-2 border-t border-slate-100">
-                <div class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0 mt-1.5"></span>
-                  <span>{{ t('transport.stepDuration', { minutes: step.durationMinutes }) }}</span>
-                </div>
-                <div class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0 mt-1.5"></span>
-                  <span>
-                    {{ t('transport.stepCost', { min: step.estimatedCostEur.min, max: step.estimatedCostEur.max }) }}
-                  </span>
-                </div>
-                <div
+                <!-- 轉乘提醒 -->
+                <p
                   v-if="step.warningTip"
-                  class="flex items-start gap-2 leading-relaxed"
+                  class="text-xs sm:text-sm text-slate-500 leading-relaxed"
                 >
-                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0 mt-1.5"></span>
-                  <span>
-                    {{ t('transport.stepWarning', { tip: locale === 'en' && step.warningTipEn ? step.warningTipEn : step.warningTip }) }}
-                  </span>
+                  {{ t('transport.stepWarning', { tip: locale === 'en' && step.warningTipEn ? step.warningTipEn : step.warningTip }) }}
+                </p>
+
+                <!-- 前往官方預訂（置於轉乘提醒右下方） -->
+                <div v-if="step.bookingUrl" class="flex justify-end pt-0.5">
+                  <a
+                    :href="step.bookingUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-amber-600 hover:text-amber-700 transition-colors"
+                  >
+                    <span>{{ t('transport.bookOfficial') }}</span>
+                    <ArrowRight class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </a>
                 </div>
               </div>
-
-              <!-- 官方訂票按鈕 -->
-              <div v-if="step.bookingUrl" class="pt-1 flex justify-end">
-                <a
-                  :href="step.bookingUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs sm:text-sm font-medium hover:bg-amber-600 transition shadow-2xs cursor-pointer"
-                >
-                  <span>{{ t('transport.bookOfficial') }}</span>
-                  <ExternalLink class="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
           </div>
-
-          <!-- 葡萄牙海岸線 (Camino de la Costa) 專屬起點接駁與跨境渡輪避坑專區 -->
-          <div
-            v-if="selectedTargetRoute === 'portugues'"
-            class="rounded-xl border border-sky-200 bg-sky-50/60 p-4 sm:p-5 shadow-xs space-y-3"
-          >
-            <div class="text-sm sm:text-base font-bold text-sky-950">
-              {{ t('transport.coastalTips.title') }}
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm leading-relaxed text-slate-700">
-              <!-- 錦囊 1：波多出城地鐵接駁 -->
-              <div class="bg-white/90 p-3.5 rounded-lg border border-sky-100 space-y-1.5">
-                <div class="font-bold text-sky-900 flex items-center gap-1.5 text-xs sm:text-sm">
-                  <Train class="w-3.5 h-3.5 text-sky-600" />
-                  <span>{{ t('transport.coastalTips.tip1Title') }}</span>
-                </div>
-                <p class="text-slate-600">
-                  {{ t('transport.coastalTips.tip1Desc') }}
-                </p>
-              </div>
-
-              <!-- 錦囊 2：Caminha 跨國渡輪與計程快艇 -->
-              <div class="bg-white/90 p-3.5 rounded-lg border border-sky-100 space-y-1.5">
-                <div class="font-bold text-sky-900 flex items-center gap-1.5 text-xs sm:text-sm">
-                  <Compass class="w-3.5 h-3.5 text-sky-600" />
-                  <span>{{ t('transport.coastalTips.tip2Title') }}</span>
-                </div>
-                <p class="text-slate-600">
-                  {{ t('transport.coastalTips.tip2Desc') }}
-                </p>
-                <p class="text-xs sm:text-sm text-amber-700 font-medium">
-                  {{ t('transport.coastalTips.tip2TimeNotice') }}
-                </p>
-              </div>
-            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- 貼心小提醒對話框 -->
-    <TipsModal
-      :is-open="isTipsModalOpen"
-      :title="t('transport.tipsSectionTitle', { route: targetRouteOptions.find(r => r.id === selectedTargetRoute)?.name })"
-      :tips="currentTravelTips"
-      @close="isTipsModalOpen = false"
-    />
+      </section>
+
+      <!-- 商業廣告欄位（自適應橫幅呈現） -->
+      <GoogleAd slot-id="transport-sidebar-ad" format="auto" />
+
+      <!-- 大卡 2：頁面底部深度攻略（2×2 四宮格吃滿 1440px） -->
+      <EditorialGuideSection i18n-prefix="editorial.transportGuide" :columns="2" no-top-margin />
+
+      <!-- 大卡 3：獨立官方購票平台與參考資料來源（不隨路線變動） -->
+      <section class="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-5">
+        <header class="flex flex-col gap-1">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">
+            {{ t('transport.officialSources.title') }}
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            {{ t('transport.officialSources.subtitle') }}
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-5">
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <h3 class="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+              {{ t('transport.officialSources.bookingGroupTitle') }}
+            </h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2.5">
+              <li
+                v-for="platform in bookingPlatforms"
+                :key="platform.name"
+              >
+                <a
+                  :href="platform.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-amber-600 transition-colors cursor-pointer sm:whitespace-nowrap"
+                >
+                  <span>{{ platform.name }}</span>
+                  <ExternalLink class="h-3.5 w-3.5 text-slate-400 shrink-0 transition-all group-hover:text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-3 pt-4 border-t border-slate-100 lg:pt-0 lg:border-t-0 lg:border-l lg:border-slate-100 lg:pl-5">
+            <h3 class="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+              {{ t('transport.officialSources.agencyGroupTitle') }}
+            </h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2.5">
+              <li
+                v-for="source in officialReferenceSources"
+                :key="source.name"
+              >
+                <a
+                  :href="source.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:text-amber-600 transition-colors cursor-pointer sm:whitespace-nowrap"
+                >
+                  <span>{{ source.name }}</span>
+                  <ExternalLink class="h-3.5 w-3.5 text-slate-400 shrink-0 transition-all group-hover:text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
 </template>

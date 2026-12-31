@@ -407,12 +407,13 @@ onUnmounted(() => {
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div
+            <LocaleLink
               v-for="item in ROUTES_GUIDE_LIST"
               :key="`overview-${item.id}`"
-              class="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-2xs flex flex-col justify-between gap-4"
+              :to="`/routes/${item.id}`"
+              class="group rounded-2xl bg-white border border-slate-200/90 p-5 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between gap-4"
             >
-              <div class="space-y-2.5">
+              <div class="flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="text-base font-bold text-slate-900">
                     {{ locale === 'en' && item.nameEn ? item.nameEn : item.name }}
@@ -432,14 +433,13 @@ onUnmounted(() => {
                   {{ locale === 'en' && item.targetAudienceEn ? item.targetAudienceEn : item.targetAudience }}
                 </p>
               </div>
-              <LocaleLink
-                :to="`/routes/${item.id}`"
-                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-600 hover:text-amber-700"
-              >
-                <span>{{ t('routesGuide.viewDetail') }}</span>
-                <ArrowRight class="w-3.5 h-3.5" />
-              </LocaleLink>
-            </div>
+              <div class="pt-3 border-t border-slate-100 flex justify-end">
+                <span class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-slate-500 group-hover:text-amber-600 transition-colors">
+                  <span>{{ t('routesGuide.viewDetail') }}</span>
+                  <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </LocaleLink>
           </div>
         </section>
       </div>

@@ -194,6 +194,18 @@ const STATIC_ROUTE_SEO: Record<string, StaticSeoConfig> = {
         'Practical Camino de Santiago guides covering best seasons, crossing the Pyrenees, the last 100 km rules, albergue etiquette, footwear, and daily costs.',
     },
   },
+  changelog: {
+    'zh-TW': {
+      title: '網站更新日誌與版本紀錄 | Camino Plan',
+      description:
+        '追蹤 Camino Plan 朝聖之路規劃工具的重大功能上線、全路線庇護所資料校對、朝聖統計與西葡假日日曆更新紀錄。',
+    },
+    en: {
+      title: 'Changelog & Release Notes | Camino Plan',
+      description:
+        'Follow major feature launches, multi-route albergue data audits, pilgrim stats updates, and experience improvements on Camino Plan.',
+    },
+  },
 }
 
 const router = createRouter({
@@ -327,6 +339,16 @@ const router = createRouter({
           },
         },
         {
+          path: 'changelog',
+          name: 'changelog',
+          component: () => import('@/views/ChangelogView.vue'),
+          meta: {
+            title: '網站更新日誌與版本紀錄 | Camino Plan',
+            description:
+              '追蹤 Camino Plan 朝聖之路規劃工具的重大功能上線、全路線庇護所資料校對、朝聖統計與西葡假日日曆更新紀錄。',
+          },
+        },
+        {
           path: 'contact',
           name: 'contact',
           component: () => import('@/views/ContactView.vue'),
@@ -368,7 +390,10 @@ const router = createRouter({
       },
     },
   ],
-  scrollBehavior() {
+  scrollBehavior(to, from) {
+    if (to.name === from.name && (to.name === 'transport' || to.name === 'schedule')) {
+      return false
+    }
     return { top: 0 }
   },
 })
@@ -614,7 +639,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
     'calendar',
     'stats',
   ])
-  const BREADCRUMB_ONLY_ROUTES = new Set(['guides', 'history', 'faq', 'about', 'contact'])
+  const BREADCRUMB_ONLY_ROUTES = new Set(['guides', 'history', 'faq', 'about', 'contact', 'changelog'])
   const routeName = String(activeRoute.name)
   const isWebAppRoute = WEBAPP_SCHEMA_ROUTES.has(routeName)
   const isBreadcrumbOnlyRoute = BREADCRUMB_ONLY_ROUTES.has(routeName)

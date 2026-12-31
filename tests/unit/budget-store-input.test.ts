@@ -122,4 +122,31 @@ describe('Budget Store 完整輸入流與零值隔離測試', () => {
     expect(store.customDailyAvgEur).toBe(0)
     expect(store.summary.grandTotalTwd).toBe(0)
   })
+
+  it('7. 支援多本幣預設判斷、切換本幣與自訂匯率夾擠防呆', () => {
+    const store = useBudgetStore()
+    // 尚未手動指定前，依語系自動預設
+    expect(store.getEffectiveHomeCurrency('zh-TW')).toBe('TWD')
+    expect(store.getEffectiveHomeCurrency('en')).toBe('USD')
+    expect(store.getHomeRate('TWD')).toBe(35.5)
+    expect(store.getHomeRate('USD')).toBe(1.08)
+
+    // 切換為日圓並設定自訂匯率
+    store.setHomeCurrency('JPY')
+    expect(store.getEffectiveHomeCurrency('zh-TW')).toBe('JPY')
+    store.setHomeRate('JPY', 172)
+    expect(store.getHomeRate('JPY')).toBe(172)
+
+    // 極端數值夾擠防呆（JPY 上限 350）
+    store.setHomeRate('JPY', 9999)
+    expect(store.getHomeRate('JPY')).toBe(350)
+
+    // 純歐元模式匯率鎖定為 1
+    store.setHomeCurrency('EUR')
+    expect(store.getHomeRate('EUR')).toBe(1)
+
+    // 重設回預設值時，自訂匯率同步歸位
+    store.resetToDefaults()
+    expect(store.getHomeRate('JPY')).toBe(165)
+  })
 })
