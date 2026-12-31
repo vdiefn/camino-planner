@@ -38,6 +38,43 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-31-budget-currency-and-transport-update',
+    date: '2026-12-31',
+    importance: 'major',
+    title: {
+      'zh-TW': '預算試算支援多國本幣與起點交通版面調整',
+      en: 'Multi-Currency Budget Planner & Trailhead Transit Refinement',
+    },
+    summary: {
+      'zh-TW': '預算試算新增 10 種常用結算本幣切換與獨立匯率設定，並調整起點交通頁面版面與指南內容。',
+      en: 'Added 10-currency support and custom exchange rates to the budget planner, alongside updated trailhead transit layouts and guides.',
+    },
+    items: [
+      {
+        category: 'feature',
+        text: {
+          'zh-TW': '預算試算支援多國本幣：新增 10 種常用結算本幣切換與獨立匯率設定',
+          en: 'Multi-currency budget support: added 10 common home currencies with independent exchange rate settings',
+        },
+        link: {
+          to: '/budget',
+          label: { 'zh-TW': '前往預算試算', en: 'Open Budget Planner' },
+        },
+      },
+      {
+        category: 'improvement',
+        text: {
+          'zh-TW': '調整起點交通頁面版面與官方參考來源排版，並補齊跨國訂票、背包尺寸與完步證書指南內容',
+          en: 'Refined trailhead transit page layout and official sources, and expanded rail booking, baggage, and Compostela guides',
+        },
+        link: {
+          to: '/transport/frances',
+          label: { 'zh-TW': '查看起點交通', en: 'View Trailhead Transit' },
+        },
+      },
+    ],
+  },
+  {
     id: '2026-12-29-packing-redesign',
     date: '2026-12-29',
     importance: 'major',
