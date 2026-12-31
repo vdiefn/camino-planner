@@ -48,33 +48,33 @@ function loadGuideRoutes() {
  */
 const PUBLIC_ROUTES = [
   // 網站核心首頁
-  { path: '/', lastmod: '2026-12-02' },
+  { path: '/', lastmod: '2026-12-31' },
   // 行程規劃三大路線專屬著陸頁
   { path: '/schedule/frances', lastmod: '2026-12-02' },
   { path: '/schedule/portugues', lastmod: '2026-12-02' },
   { path: '/schedule/portugues/costa', lastmod: '2026-12-02' },
   { path: '/schedule/norte', lastmod: '2026-12-02' },
   // 起點交通三大路線專屬著陸頁
-  { path: '/transport/frances', lastmod: '2026-11-23' },
-  { path: '/transport/portugues', lastmod: '2026-11-23' },
-  { path: '/transport/portugues/costa', lastmod: '2026-11-23' },
-  { path: '/transport/norte', lastmod: '2026-11-23' },
+  { path: '/transport/frances', lastmod: '2026-12-31' },
+  { path: '/transport/portugues', lastmod: '2026-12-31' },
+  { path: '/transport/portugues/costa', lastmod: '2026-12-31' },
+  { path: '/transport/norte', lastmod: '2026-12-31' },
   // 核心工具與知識庫
   { path: '/packing', lastmod: '2026-12-29' },
-  { path: '/budget', lastmod: '2026-11-23' },
-  { path: '/faq', lastmod: '2026-12-02' },
+  { path: '/budget', lastmod: '2026-12-31' },
+  { path: '/faq', lastmod: '2026-12-31' },
   { path: '/history', lastmod: '2026-12-02' },
-  { path: '/routes/frances', lastmod: '2026-11-23' },
-  { path: '/routes/portugues', lastmod: '2026-11-23' },
-  { path: '/routes/norte', lastmod: '2026-11-23' },
+  { path: '/routes/frances', lastmod: '2026-12-31' },
+  { path: '/routes/portugues', lastmod: '2026-12-31' },
+  { path: '/routes/norte', lastmod: '2026-12-31' },
   // 實戰攻略文章專區（列表頁 + 自動掃描攻略文章）
-  { path: '/guides', lastmod: '2026-11-23' },
+  { path: '/guides', lastmod: '2026-12-31' },
   ...loadGuideRoutes(),
   { path: '/weather', lastmod: '2026-11-23' },
   { path: '/calendar', lastmod: '2026-12-02' },
   { path: '/stats', lastmod: '2026-12-29' },
   // 關於、更新日誌、聯絡與隱私權
-  { path: '/about', lastmod: '2026-11-23' },
+  { path: '/about', lastmod: '2026-12-31' },
   { path: '/changelog', lastmod: loadLatestChangelogDate() },
   { path: '/contact', lastmod: '2026-11-23' },
   { path: '/privacy', lastmod: '2026-11-23' },

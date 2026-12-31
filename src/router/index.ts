@@ -390,7 +390,10 @@ const router = createRouter({
       },
     },
   ],
-  scrollBehavior() {
+  scrollBehavior(to, from) {
+    if (to.name === from.name && (to.name === 'transport' || to.name === 'schedule')) {
+      return false
+    }
     return { top: 0 }
   },
 })
@@ -636,7 +639,7 @@ export function updateDocumentSeo(to?: RouteLocationNormalized) {
     'calendar',
     'stats',
   ])
-  const BREADCRUMB_ONLY_ROUTES = new Set(['guides', 'history', 'faq', 'about', 'contact'])
+  const BREADCRUMB_ONLY_ROUTES = new Set(['guides', 'history', 'faq', 'about', 'contact', 'changelog'])
   const routeName = String(activeRoute.name)
   const isWebAppRoute = WEBAPP_SCHEMA_ROUTES.has(routeName)
   const isBreadcrumbOnlyRoute = BREADCRUMB_ONLY_ROUTES.has(routeName)

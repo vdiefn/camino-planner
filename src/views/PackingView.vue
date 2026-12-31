@@ -340,7 +340,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="container mx-auto px-4 pt-0 pb-6 max-w-7xl">
+  <div class="container mx-auto px-4 pt-0 pb-6 max-w-[1440px]">
     <!-- 頂部吸頂列：標題 ＋ 功能按鈕群（Sticky 零位移、無底線、無陰影，滾動純毛玻璃） -->
     <div
       :class="[
@@ -718,9 +718,9 @@ onUnmounted(() => {
                 >
                   <GripVertical class="h-4 w-4" />
                 </div>
-                <h4 class="text-md font-medium text-slate-900">
+                <h3 class="text-base font-medium text-slate-900">
                   {{ cat.label }}
-                </h4>
+                </h3>
                 <ChevronDown
                   class="h-4 w-4 text-slate-400 transition-transform duration-200"
                   :class="{ '-rotate-90': collapsedCategories[cat.id] }"
