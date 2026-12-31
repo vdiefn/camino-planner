@@ -220,8 +220,9 @@ function handleRouteSelect(routeId: RouteId) {
 
               <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-700">
                 <span class="text-slate-600 font-mono">{{ route.distanceKm }}</span>
-                <span class="inline-flex items-center gap-1 text-slate-500 group-hover:text-slate-800 transition-colors">
-                  {{ $t('landing.featuredRoutes.takeFirstStep') }} <ArrowRight class="w-3.5 h-3.5" />
+                <span class="inline-flex items-center gap-1 font-semibold text-slate-500 group-hover:text-amber-600 transition-colors">
+                  {{ $t('landing.featuredRoutes.takeFirstStep') }}
+                  <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
             </LocaleLink>
@@ -302,7 +303,7 @@ function handleRouteSelect(routeId: RouteId) {
                     {{ $t('editorial.landingGuides.readMin', { min: guide.readingMinutes }) }}
                   </span>
                 </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-amber-700 transition-colors leading-snug">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
                   {{ isEn ? guide.titleEn : guide.title }}
                 </h3>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
@@ -312,7 +313,7 @@ function handleRouteSelect(routeId: RouteId) {
               <div class="pt-3 border-t border-slate-100 flex items-center justify-end text-xs font-semibold text-slate-500 group-hover:text-amber-600 transition-colors">
                 <span class="inline-flex items-center gap-1">
                   {{ $t('editorial.landingGuides.readMore') }}
-                  <ArrowRight class="w-3.5 h-3.5" />
+                  <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
             </LocaleLink>

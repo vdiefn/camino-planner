@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
+  ChevronDown,
   ShieldAlert,
 } from 'lucide-vue-next'
 import AppHeader from '@/components/common/AppHeader.vue'
@@ -93,7 +94,7 @@ const displayedCategories = computed(() => {
               v-for="(cat, cIdx) in displayedCategories"
               :key="cat.id"
               :class="[cIdx > 0 ? 'pt-6 border-t border-slate-100' : '']"
-              class="space-y-3.5"
+              class="flex flex-col gap-3"
             >
               <!-- 分類小標題 -->
               <div class="flex items-center gap-2 text-slate-900">
@@ -109,23 +110,20 @@ const displayedCategories = computed(() => {
                 </span>
               </div>
 
-              <!-- 問題列表手風琴 -->
-              <div class="space-y-2.5">
+              <!-- 問題列表手風琴（無巢狀外框，以細灰線分隔） -->
+              <div class="divide-y divide-slate-100 border-t border-slate-100">
                 <details
                   v-for="faq in cat.faqs"
                   :key="faq.id"
-                  class="group rounded-xl border border-slate-200/70 bg-slate-50/50 p-4 transition-colors hover:border-slate-300 hover:bg-slate-50/80"
+                  class="group py-3.5 sm:py-4"
                 >
-                  <summary class="flex cursor-pointer list-none items-start justify-between gap-3 text-xs sm:text-sm md:text-base font-semibold text-slate-800 select-none">
+                  <summary class="flex cursor-pointer list-none items-start justify-between gap-3 text-xs sm:text-sm md:text-base font-semibold text-slate-800 group-hover:text-slate-900 select-none">
                     <span class="leading-snug">{{ locale === 'en' && faq.questionEn ? faq.questionEn : faq.question }}</span>
-                    <span class="mt-0.5 shrink-0 rounded-md bg-white border border-slate-200/80 px-2 py-0.5 text-xs font-medium text-slate-500 group-open:bg-emerald-50 group-open:text-emerald-700 group-open:border-emerald-200">
-                      <span class="group-open:hidden">{{ t('faq.expand') }}</span>
-                      <span class="hidden group-open:inline">{{ t('faq.collapse') }}</span>
-                    </span>
+                    <ChevronDown class="w-4 h-4 text-slate-400 shrink-0 mt-0.5 transition-transform duration-200 group-open:rotate-180 group-open:text-amber-600" />
                   </summary>
 
                   <!-- 解答段落 -->
-                  <div class="mt-3 pt-3 border-t border-slate-200/60 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2">
+                  <div class="pt-2.5 pr-6 text-xs sm:text-sm text-slate-600 leading-relaxed flex flex-col gap-2">
                     <p
                       v-for="(para, pIdx) in (locale === 'en' && faq.paragraphsEn?.length ? faq.paragraphsEn : faq.paragraphs)"
                       :key="pIdx"

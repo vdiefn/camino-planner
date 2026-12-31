@@ -66,12 +66,13 @@ const filteredArticles = computed(() => {
 
         <!-- 攻略文章卡片列表 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <article
+          <LocaleLink
             v-for="article in filteredArticles"
             :key="article.slug"
-            class="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs flex flex-col justify-between gap-5 hover:border-amber-300 transition-colors"
+            :to="`/guides/${article.slug}`"
+            class="group rounded-2xl bg-white border border-slate-200/90 p-6 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between gap-5"
           >
-            <div class="space-y-3">
+            <div class="flex flex-col gap-3">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span
                   class="px-2.5 py-0.5 rounded-full font-semibold"
@@ -86,12 +87,7 @@ const filteredArticles = computed(() => {
               </div>
 
               <h2 class="text-lg font-bold text-slate-900 leading-snug">
-                <LocaleLink
-                  :to="`/guides/${article.slug}`"
-                  class="hover:text-amber-600 transition-colors"
-                >
-                  {{ isEn ? article.titleEn : article.title }}
-                </LocaleLink>
+                {{ isEn ? article.titleEn : article.title }}
               </h2>
 
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -99,19 +95,16 @@ const filteredArticles = computed(() => {
               </p>
             </div>
 
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[11px] text-slate-400">
                 {{ t('guides.updatedLabel') }}{{ article.updatedAt }}
               </span>
-              <LocaleLink
-                :to="`/guides/${article.slug}`"
-                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-600 hover:text-amber-700"
-              >
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-500 group-hover:text-amber-600 transition-colors">
                 <span>{{ t('guides.readArticle') }}</span>
-                <ArrowRight class="w-4 h-4" />
-              </LocaleLink>
+                <ArrowRight class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
             </div>
-          </article>
+          </LocaleLink>
         </div>
       </div>
     </main>

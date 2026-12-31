@@ -16,12 +16,15 @@ interface EditorialLink {
 interface Props {
   /** i18n 鍵值前綴，例如 "editorial.packingGuide" */
   i18nPrefix: string
-  /** 內文區塊欄數：預設單欄，設為 3 時於桌機呈現橫向三欄重點卡 */
-  columns?: 1 | 3
+  /** 內文區塊欄數：預設單欄，設為 2 或 3 時於桌機呈現多欄網格 */
+  columns?: 1 | 2 | 3
+  /** 是否移除頂部預設外距（供外層已使用 gap 排列的頁面使用） */
+  noTopMargin?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   columns: 1,
+  noTopMargin: false,
 })
 const { t, tm } = useI18n()
 
@@ -38,7 +41,10 @@ const links = computed<EditorialLink[]>(() => {
 
 <template>
   <article
-    class="mt-8 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4"
+    :class="[
+      'rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs flex flex-col gap-4',
+      noTopMargin ? '' : 'mt-8',
+    ]"
   >
     <header class="space-y-1.5 border-b border-slate-100 pb-3">
       <h2 class="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -57,7 +63,9 @@ const links = computed<EditorialLink[]>(() => {
       :class="
         columns === 3
           ? 'grid grid-cols-1 md:grid-cols-3 divide-y divide-slate-100 md:divide-y-0 md:divide-x'
-          : 'space-y-6'
+          : columns === 2
+            ? 'grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6'
+            : 'flex flex-col gap-6'
       "
     >
       <section
@@ -65,8 +73,10 @@ const links = computed<EditorialLink[]>(() => {
         :key="block.heading"
         :class="
           columns === 3
-            ? 'py-3 first:pt-0 last:pb-0 md:py-0 md:px-4 first:md:pl-0 last:md:pr-0 space-y-2'
-            : 'space-y-2.5'
+            ? 'py-3 first:pt-0 last:pb-0 md:py-0 md:px-4 first:md:pl-0 last:md:pr-0 flex flex-col gap-2'
+            : columns === 2
+              ? 'flex flex-col gap-2 md:even:border-l md:even:border-slate-100 md:even:pl-8'
+              : 'flex flex-col gap-2.5'
         "
       >
         <h3 class="text-sm sm:text-base font-bold text-slate-800">
